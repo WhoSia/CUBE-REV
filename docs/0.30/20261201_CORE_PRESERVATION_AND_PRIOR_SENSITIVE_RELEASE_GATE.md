@@ -46,7 +46,9 @@ The theorem is accepted within a disclosed computational trust boundary, not as 
 - joint_routes_checked;
 - pair_actions_match.
 
-The ordinary Lean proof uses propext, Classical.choice, and Quot.sound; the five finite checks additionally use native evaluation. Independent certificate, route, mutation-negative-control and physical-action audits were connected to the read-only workflow in commit 905df27 and reported successful in CI #45997189889. Those audits strengthen the evidence but do not erase the declared native-evaluation boundary. Publication acceptance, exhaustive prior-art priority, and independent human mathematical review remain separate.
+The ordinary Lean proof uses propext, Classical.choice, and Quot.sound; the five finite checks additionally use native evaluation. Independent certificate, route, mutation-negative-control and physical-action audits were connected to the read-only workflow in commit 905df27 and reported successful in CI #45997189889.  Those audits strengthen the evidence but do not erase the declared native-evaluation boundary. Publication acceptance, exhaustive prior-art priority, and independent human mathematical review remain separate.
+
+**CUBE-REV45 lineage reconciliation.** The 2026-11-21 AU/AT stage correctly recorded the tagged first-11/continuation-8 abstraction, fail-closed frozen-root selection, and a 60-module Lean success, while leaving the ordered-prefix gauge, physical route, and full paired theorem open at that date. Those historical OPEN labels were superseded by the later 0.29 acceptance at 1a720ad; they must not be copied forward as the current status. Abadi–Lamport refinement mappings are relevant to semantic refinement and auxiliary history variables, but prophecy variables do not authorize the controller to use a future color before the simultaneous frame response arrives. Non-anticipativity remains part of the physical model.
 
 ## 4. What the 0.30 cube-derived branch adds
 
