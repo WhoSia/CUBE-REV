@@ -25,6 +25,15 @@ This is a computer-assisted exact theorem with disclosed evaluation dependencies
 
 The 0.30 general theory is a research program, not yet a claimed general optimality theorem.
 
+### Core preservation and prior-sensitive invariant release (2026-12-01)
+
+The physical cube remains the scientific anchor: one edge and one corner color per frame, both addresses chosen before either response, legal face turns free, and the target is the original 48-sticker coloring. The 0.29 exact 19-frame theorem is accepted within its disclosed five-native-evaluation trust boundary; do not conflate that status with the optional 0.30 recurrences or expected-cost calculations.
+
+The load-bearing structure is the legal-state fiber product of the edge and corner factors over their shared permutation sign. The corner channel can reveal information *within* a sign fiber, so the label-only auxiliary-query capacity theorems are separate abstractions, not direct cube results. A transfer requires explicit state, observation, timing, leakage, and joint-routing maps.
+
+Research compass and next gate: [Core preservation note](docs/0.30/20261201_CORE_PRESERVATION_AND_PRIOR_SENSITIVE_RELEASE_GATE.md). Prioritize the symmetry conditions under which delayed sign disclosure is lossless, and how nonuniform priors change the release-time regret. Preserve the distinction between ideal observation, physical turn cost, and human cognitive evidence.
+
+
 ### Structural bounds and separating examples
 
 The terminal-label model distinguishes four costs: maximum state-specific separating certificate, early-label adaptive depth, delayed-label adaptive depth, and fixed separating query-set size. In that order the costs are nondecreasing (unit-cost deterministic static queries).
