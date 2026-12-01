@@ -112,3 +112,50 @@ This direction keeps the actual cube, its coupled edge/corner invariant, and its
 - Do not conflate observation frames, HTM turns, solving moves, runtime, or human time.
 - Do not repeat a finite census unless it tests a stated theorem, a proof obligation, or a falsifier.
 - Keep the 0.29 accepted result immutable while optional 0.30 extensions are independently checked.
+
+
+## 9. Prior-sensitive theorem and a physical counterexample (2026-12-01)
+
+### Conditional factorization under adaptive observations
+
+Let the legal state set be A x_K B = {(a,b): k(a)=k(b)}. Suppose the prior has the form P(a,b)=w_k u_k(a)v_k(b) within each common-label fiber. At a fixed feasible transcript h of a deterministic paired controller, the query addresses are fixed by earlier replies. Its consistency event is exactly (A_h x B_h) intersected with the legal state set: all local replies are predicates on their own factor. This holds even when both selected addresses depend on both previous response streams, by induction along the transcript. With private randomized choices, condition on the controller's realized random seed. Therefore, given k and h, the posterior remains a product of the two truncated conditional priors. The posterior weight of label k is proportional to w_k u_k(A_h) v_k(B_h). In particular the other factor's transcript affects the marginal through its label likelihood, not through an additional within-label correlation.
+
+This proves a sufficient representation for Bayesian inference, not that separately greedy policies are optimal. The same rectangle argument applies to the actual cube once the known turns are pulled back to original addresses. For a random-turn distribution, conditional factorization is not automatic. Let Q be the conditionally independent prior with P's label weights and conditional marginals. Then D_KL(P||Q)=I_P(A;B|K), with natural logarithms, by expanding the ratio in each fiber. This isolates cross-factor correlation from the legal shared invariant. Conversely, if every complete observation of B gives no extra information about A conditional on k, then the conditional joint law factors (assuming the local queries separate full states).
+
+### Lossless release and quantitative robustness
+
+At an ambiguous posterior with neither label sector terminal, assume that for each candidate first query q a bijection exchanges sectors, fixes q, transports all future feasible queries and costs, and carries the normalized conditional prior of one sector to the other. A known-label policy forced to begin with q transports to a policy with equal expected cost in the other sector. Hence the two forced-cost functions agree, and their minimizers coincide. If this holds at every reachable pre-release posterior with both sectors nonterminal, backward induction gives zero delay regret. Arbitrary sector mixture weights are allowed; invariance of the support alone is insufficient.
+
+For any fixed finite zero-error policy class (all legal inputs must be recovered, including zero-prior states), with path costs in [l,H], each expected policy cost is (H-l)-Lipschitz in total variation. Taking the infimum over policies preserves this Lipschitz constant. Let V_early and V_delayed be optimal means for nested feasible policy classes with the same bounds. Their nonnegative difference R satisfies
+
+    |R(P)-R(Q)| <= 2(H-l) TV(P,Q).
+
+In particular, near any prior Q with zero delay regret, R(P)<=2(H-l) TV(P,Q). Proof: subtract the two optimal-value inequalities; the elementary expectation inequality follows by separating the positive and negative parts of P-Q. For the actual noiseless full-cube or early-sign edge comparison restricted to cap19, every successful path has length at least17 (previous statewise lemma), so H-l=2, yielding 4 TV. For the full physical policy class alone, the optimal cost difference between P and its conditional-product projection Q is at most 2 TV(P,Q) <= sqrt(2 I_P(A;B|K)) by Pinsker. These are bounds, not an exact optimal correlated-prior policy or a claim that all random-turn priors factor.
+
+### Exact arbitrarily small prior perturbation breaks losslessness
+
+Use the four actual U-layer edge labels UR, UF, UL, UB, with eight other labels and orientations already resolved in their fixed positions. Choose consistent residual sign and flip conventions (the remaining flip sum is zero). The four blank rows admit 4! * 2^3 = 192 states, 96 per residual permutation parity. Each state is represented by its eight ordered sticker colors; the query is one of these eight physical addresses. A parity disclosure is modeled as a free label before any query (early) or immediately after the first edge query (delayed). All 192 inputs remain feasible and require exact reconstruction, even with a reweighted prior. This is a genuine residual edge subproblem; no assertion about the timing of the corner channel of a full physical policy is made.
+
+Weight each state 1, except the following four in each sector, which have weight 1+epsilon:
+
+- even: FURUBULU, LUUBURFU, LURUUFUB, LUBURUFU;
+- odd: ULUFRUBU, RUUFBUUL, URUFUBUL, ULFURUUB.
+
+For each first address q=0,...,7 the exact minimum unnormalized conditional-sector cost, including that first read, is 348 + epsilon times the corresponding entry of
+
+    even: [12,14,12,13,13,12,12,13]
+    odd:  [13,12,13,12,12,13,13,12].
+
+This holds for every 0<=epsilon<=1, with hard cap5, and also without that cap (cap8 suffices for all distinct reads). The direct bitset oracle enumerates literal states and partitions by literal sticker colors, without the large K222 quotient. For a fixed forced root it computes the optimal total at epsilon=0 via lexicographic minimization of (base total, extra weighted total), and at epsilon=1 via scalar minimization of their sum. The lexicographic optimizer attains both endpoint optima. Every policy has affine cost in epsilon, so its cost is at least the line joining the endpoint optima; the common optimizer attains the line throughout [0,1]. Repeated or constant queries can be omitted after disclosure; the first query splits both sectors. No sector is initially terminal.
+
+The minimizing first-address sets are disjoint at every epsilon>0. Early total is 696+24epsilon; delayed total is 696+25epsilon, using one common first address and then separately optimal sector continuations. The prior has normalizer 192+8epsilon. Hence the exact gap is
+
+    R(epsilon)=epsilon/(192+8epsilon).
+
+At epsilon=0 both means are 3.625; at epsilon=1 early mean 3.600 and delayed mean 3.605. The total variation from the uniform prior is 23epsilon/[24(24+epsilon)], so losslessness is not an open property in the full-support prior simplex even at a uniform symmetric physical residual. The regret nevertheless vanishes continuously with the perturbation. This is a counterexample to support-only losslessness, not to the prior-invariant sufficient theorem, and not a minimality claim.
+
+Executable raw JavaScript oracle: scripts/cuberev-observation/audit_r030_prior_release_residual.mjs, commit bed36fd4389fb6cf98c253a82c8e4f9317ee4b09. Local Python literal-state bitset DP independently written in this turn gave identical tables for both caps; both versions use the same elementary recurrence, no independent human review or Lean verification. Exploratory three-edge star tests found no conflict in tested priors; no general three-edge impossibility or global minimality claimed.
+
+### Paper direction and prior-art boundary
+
+The paper should organize the physical 19-frame result, conditional factorization, symmetry of information timing and prior sensitivity around one question: when can physically coupled partial observations be combined without losing decision value? The finite four-edge example is a falsifier for a tempting generalization of the uniform cube result, not the paper's only contribution. Conditional-product updating, total-variation expectation bounds, Pinsker and decision-theoretic value of information are classical. Golovin, Krause and Ray (2010), Near-Optimal Bayesian Active Learning with Noisy Observations, arXiv:1010.3091, develops equivalence-class active learning and an expected-cost approximation criterion. Simchowitz et al. (2021), Bayesian decision-making under misspecified priors with applications to meta-learning, arXiv:2107.01509, addresses prior sensitivity in sequential Bayesian algorithms, not this exact zero-error delayed parity witness. Abstract/introduction and relevant extracted passages reviewed, not complete original-paper custody or novelty review. No new global cube optimum under a nonuniform prior, no new Lean build, no version promotion.
