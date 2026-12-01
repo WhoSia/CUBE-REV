@@ -63,8 +63,8 @@ function raw(word,mask,q,sign){
  }
  dfs(0,0,0,0);return counts
 }
-let prefix=0,forced=0,rawCounts=0,forcedNonoptimal=0,maxForcedRegret=0,rawBranches=0;
-for(let h=0;h<H;h++)if(sum[h]===11&&(mass(h,all,0,0)+mass(h,all,0,1))){prefix++;if(!Number.isFinite(unknown(h,all,0)))throw Error("prefix infeasible")}
+let prefixTotal=0,prefixCost=0,maxPrefixMass=0,maxTargetMass=0;const fact=n=>n<2?1:n*fact(n-1);let prefix=0,forced=0,rawCounts=0,forcedNonoptimal=0,maxForcedRegret=0,rawBranches=0;
+for(let h=0;h<H;h++)if(sum[h]===11&&(mass(h,all,0,0)+mass(h,all,0,1))){prefix++;let z0=mass(h,all,0,0),z1=mass(h,all,0,1),w=fact(11);for(let c=0;c<6;c++)w/=fact(digits[h*6+c]);let u=unknown(h,all,0);if(!Number.isFinite(u)||u!==cost(h,all,0,0)+cost(h,all,0,1)||z0!==z1)throw Error("prefix not lossless");prefixTotal+=w*(z0+z1);prefixCost+=w*(11*(z0+z1)+u);maxPrefixMass=Math.max(maxPrefixMass,z0,z1)}
 if(prefix!==1362)throw Error("prefix count");
 for(let j=0;j<targets.length;j++){
  const {face,k,word}=targets[j],path=paths[j];let mask=0;
@@ -73,6 +73,7 @@ for(let j=0;j<targets.length;j++){
   const q=path[t];
   if(t>=11){
    const {h,m,r,p,rows,singleRows}=normState(word,mask),known=t>=14;
+   if(t===11)maxTargetMass=Math.max(maxTargetMass,mass(h,m,r,0),mass(h,m,r,1));
    const i=q>>1,ss=q&1,j=rows.findIndex(x=>x.i===i),ch=[];
    if(j<0)throw Error("repeat");
    if(j>=singleRows.length){for(let c=0;c<6;c++)if(digits[h*6+c]<caps[m*6+c])ch.push([h+gp[c],m,r^ss,(greater[h*6+c]+j-singleRows.length)&1,c])}
@@ -93,7 +94,8 @@ for(let j=0;j<targets.length;j++){
  }
  const z=normState(word,mask);if(mass(z.h,z.m,z.r,z.p)!==1||raw(word,mask,null,k%2)[0][0]!==1)throw Error("terminal");
 }
-return {prefixHistograms:prefix,targetPaths:paths.length,forcedNodes:forced,rawBranchCounts:rawBranches,rawStateOccurrences:rawCounts,forcedNonoptimal,maxForcedRegret}
+if(prefixTotal!==980995276800||prefixCost!==17253524534400)throw Error("mean regression");
+return {prefixTotal,prefixCost,maxPrefixMass,maxTargetMass,uniformRegretBound:2*maxTargetMass/490497638400,prefixHistograms:prefix,targetPaths:paths.length,forcedNodes:forced,rawBranchCounts:rawBranches,rawStateOccurrences:rawCounts,forcedNonoptimal,maxForcedRegret}
 }
 
 console.log(JSON.stringify(auditCap19(solver(E,6,19,14,"oracle")),null,2));
