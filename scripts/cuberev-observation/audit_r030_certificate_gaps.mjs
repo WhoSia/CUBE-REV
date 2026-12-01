@@ -1189,6 +1189,7 @@ function solveGraphClockMean(E,v,cap,release,trace=false,firstTouch=false,massMo
   if(t>=cap)return Infinity;let k=key(h,m,r,0)/2;if(U[k])return U[k]-1;uc++;let best=Infinity;
   actions(h,m,r,false,ch=>{let tot=z,ms=0;for(const [x,l,t] of ch){let w=mass(x,l,t,0)+mass(x,l,t,1);ms+=w;if(w)tot+=unknown(x,l,t)}if(ms!==z)throw Error("unknown mass");best=Math.min(best,tot)});
   U[k]=best+1;return best}
+ if(trace==="oracle")return {mass,cost,unknown,actions,gp,digits,pop,sum,less,greater,side,cm,caps,n,v,all,H};
  let z=[mass(0,all,0,0),mass(0,all,0,1)],costs=[cost(0,all,0,0),cost(0,all,0,1)],clock=release?unknown(0,all,0):costs[0]+costs[1];
 
 
