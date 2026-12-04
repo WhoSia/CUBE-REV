@@ -908,8 +908,10 @@
     "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
     "papers/0.30/20261204_ALL_MINIMAL_CERTIFICATES_AND_FIXED_PREFIX_GAP.md",
     "papers/0.30/20261204_BINARY_CERTIFICATE_CONFLICT_AND_PRIORITY_COST.md",
+    "papers/0.30/20261204_EARLY_SUCCESS_MINIMAX_AND_PRIOR_SHIFT.md",
     "papers/0.30/20261204_EXACT_TWO_BLOCK_CERTIFICATE_INCIDENCE.md",
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
+    "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
@@ -6193,5 +6195,13 @@
       "papers/0.30/20261204_EXACT_TWO_BLOCK_CERTIFICATE_INCIDENCE.md"
     ],
     "scope": "Written orbit incidence proof; separate generic finite separability Lean lemma."
+  },
+  "active_set_reconciliation_20261204_r030_portfolio_and_robustness": {
+    "source_head": "e78f0e8ce62e8033df34ddd816e24aa6bdfe92d8",
+    "registered": [
+      "papers/0.30/20261204_EARLY_SUCCESS_MINIMAX_AND_PRIOR_SHIFT.md",
+      "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md"
+    ],
+    "scope": "Scored research portfolio and separate prior-robustness consequence; no human experiments or version promotion."
   }
 }
