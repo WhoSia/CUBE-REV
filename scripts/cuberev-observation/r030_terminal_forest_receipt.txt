@@ -1,0 +1,2 @@
+marked_triangle_tree_count=1200 rooted_forests=160 path_incidence=328,80,12 dags_per_sink_pair=750 duplicate_signed_sectors=18000
+PASS: determinant and raw parent-map counts agree

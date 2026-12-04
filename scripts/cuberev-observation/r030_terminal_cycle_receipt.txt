@@ -1,0 +1,5 @@
+t=16 b=0 sectors=219270 raw=1924776 singleton=0 b0=0 b1dup=0 b1distinct=0
+t=16 b=1 sectors=218400 raw=1706640 singleton=0 b0=0 b1dup=0 b1distinct=0
+t=17 b=0 sectors=188928 raw=840192 singleton=8928 b0=8928 b1dup=0 b1distinct=0
+t=17 b=1 sectors=141792 raw=529200 singleton=19200 b0=0 b1dup=18000 b1distinct=1200
+PASS: raw row assignments agree with cycle criteria

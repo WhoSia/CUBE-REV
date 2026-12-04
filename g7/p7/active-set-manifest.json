@@ -1188,6 +1188,8 @@
     "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
     "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
     "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
+    "scripts/cuberev-observation/audit_r030_terminal_cycle_structure.cpp",
+    "scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp",
     "scripts/cuberev-observation/audit_r10_physical_feedback_lift.py",
     "scripts/cuberev-observation/audit_r11_corner13_collision_witness.py",
     "scripts/cuberev-observation/audit_r11_corner13_with_parity.py",
@@ -1310,6 +1312,8 @@
     "scripts/cuberev-observation/r030_binary_conflict_receipt.txt",
     "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
+    "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
+    "scripts/cuberev-observation/r030_terminal_forest_receipt.txt",
     "scripts/cuberev-observation/replay_027_p22_shallow_bridge.py",
     "scripts/cuberev-observation/reproduce_erasure5_milp.py",
     "scripts/cuberev-observation/reversible_pair_audit.py",
@@ -6125,5 +6129,15 @@
       ".github/workflows/cuberev030-compatibility.yml"
     ],
     "scope": "Read-only separate abstract Lean checks and native C++ replay; does not alter 0.29 baseline or default Lake targets."
+  },
+  "active_set_reconciliation_20261204_r030_terminal_cycle_audits": {
+    "source_head": "68660ee35c14c37852d43ee98ac0cf3a58e994d5",
+    "registered": [
+      "scripts/cuberev-observation/audit_r030_terminal_cycle_structure.cpp",
+      "scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp",
+      "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
+      "scripts/cuberev-observation/r030_terminal_forest_receipt.txt"
+    ],
+    "scope": "Independent literal assignment enumeration and determinant/parent-map structural counts; no weakening of active-set audit."
   }
 }
