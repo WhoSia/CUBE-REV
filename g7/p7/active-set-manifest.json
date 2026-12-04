@@ -674,6 +674,7 @@
     "formal/029/.gitignore",
     "formal/029/AdaptiveLowerBound.lean",
     "formal/029/BinaryCertificateCapacity.lean",
+    "formal/029/BlockChoice.lean",
     "formal/029/CertificateCompatibility.lean",
     "formal/029/ColorGraphCharacter.lean",
     "formal/029/CornerConservation.lean",
@@ -907,6 +908,7 @@
     "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
     "papers/0.30/20261204_ALL_MINIMAL_CERTIFICATES_AND_FIXED_PREFIX_GAP.md",
     "papers/0.30/20261204_BINARY_CERTIFICATE_CONFLICT_AND_PRIORITY_COST.md",
+    "papers/0.30/20261204_EXACT_TWO_BLOCK_CERTIFICATE_INCIDENCE.md",
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
     "scripts/cube/full-notation-normal-form.mjs",
@@ -6183,5 +6185,13 @@
       "scripts/cuberev-observation/r030_two_block_receipt.txt"
     ],
     "scope": "Two-block incidence audit with explicit blank-side gauge and raw conditional controls."
+  },
+  "active_set_reconciliation_20261204_r030_block_choice_proof": {
+    "source_head": "3784e70dd81a808754ae8ac58a423e2ed7c23f6f",
+    "registered": [
+      "formal/029/BlockChoice.lean",
+      "papers/0.30/20261204_EXACT_TWO_BLOCK_CERTIFICATE_INCIDENCE.md"
+    ],
+    "scope": "Written orbit incidence proof; separate generic finite separability Lean lemma."
   }
 }
