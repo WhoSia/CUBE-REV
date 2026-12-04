@@ -165,6 +165,7 @@
     ".github/workflows/cuberev-r14-p86-20-frame-constructive-upper.yml",
     ".github/workflows/cuberev-r14-p89-lean-observation-covariance.yml",
     ".github/workflows/cuberev029-lean.yml",
+    ".github/workflows/cuberev030-compatibility.yml",
     ".github/workflows/g7-p10-r1-support-choice.yml",
     ".github/workflows/g7-p10-r2-lb7-local-contrast.yml",
     ".github/workflows/g7-p10-r3-batch4-leverage.yml",
@@ -6117,5 +6118,12 @@
       "scripts/cuberev-observation/r030_binary_conflict_receipt.txt"
     ],
     "scope": "Binary obstruction and exact priority cost; independent C++ audit and Lean capacity draft, no proof promotion."
+  },
+  "active_set_reconciliation_20261204_r030_isolated_ci": {
+    "source_head": "7283b8f068800438562326f3d584ceb989d5817e",
+    "registered": [
+      ".github/workflows/cuberev030-compatibility.yml"
+    ],
+    "scope": "Read-only separate abstract Lean checks and native C++ replay; does not alter 0.29 baseline or default Lake targets."
   }
 }

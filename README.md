@@ -604,6 +604,10 @@ General multiway identification admits arbitrarily large minimal incompatible fa
 
 Language direction: Lean proof-first, Rust/C++ independent algorithms, JS regression, preserve reliable Python helpers. STreeD (NeurIPS2023) separability/Pareto DP is prior general theory, not claimed novel. PDF custody remains pending; do not infer holdings from HTML. No new human experiment, accepted theorem promotion, or release change.
 
+### Binary obstruction and exact priority cost (2026-12-04)
+
+[Written proof](papers/0.30/20261204_BINARY_CERTIFICATE_CONFLICT_AND_PRIORITY_COST.md): finite field F2^k plus an all-one dummy, nonzero linear queries. Each base state certificate k; every proper subset of the 2^k-1 nonzero targets achieves all certificates on a cap(k+1) mean-optimal tree, the full set cannot on ANY exact deterministic tree (root reply-one capacity saturation). Unrestricted mean k+2/(2^k+1). Forcing dummy depth d in 3..k+1 under cap(k+1) gives exact total k*2^k+d+2^(k-d+1), average penalty at d=3 tends to 1/4 although its probability vanishes. [C++ raw partition audit](scripts/cuberev-observation/audit_r030_binary_conflict.cpp) passed 56 omitted-target witnesses and 10 exact deadlines k=2..5. [Lean capacity draft](formal/029/BinaryCertificateCapacity.lean) and prior compatibility draft are checked by [isolated read-only workflow](.github/workflows/cuberev030-compatibility.yml), separate from 0.29. Compiler result pending until actual run checked; finite-field transfer remains written proof. No cube-specific obstruction claim, no version promotion.
+
 ## Reproduce
 
 Use Lean 4.34.1 (pinned by the package) and Python 3:

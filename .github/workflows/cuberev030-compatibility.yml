@@ -1,0 +1,50 @@
+name: CUBE-REV 0.30 compatibility (read-only)
+on:
+  push:
+    branches: [research/current]
+    paths:
+      - formal/029/CertificateCompatibility.lean
+      - formal/029/BinaryCertificateCapacity.lean
+      - formal/029/lean-toolchain
+      - scripts/cuberev-observation/audit_r030_binary_conflict.cpp
+      - scripts/cuberev-observation/r030_binary_conflict_receipt.txt
+      - .github/workflows/cuberev030-compatibility.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  abstract-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: formal/029
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Check isolated abstract proof drafts and inspect axioms
+        working-directory: formal/029
+        run: |
+          set -euo pipefail
+          lake env lean CertificateCompatibility.lean | tee /tmp/compatibility-axioms.txt
+          lake env lean BinaryCertificateCapacity.lean | tee /tmp/binary-capacity-axioms.txt
+          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt; then exit 1; fi
+  native-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and replay raw binary response partitions
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_binary_conflict.cpp -o /tmp/binary-conflict
+          /tmp/binary-conflict | tee /tmp/binary-conflict-receipt.txt
+          diff -u r030_binary_conflict_receipt.txt /tmp/binary-conflict-receipt.txt
