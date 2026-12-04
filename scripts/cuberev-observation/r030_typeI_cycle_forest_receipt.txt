@@ -1,0 +1,4 @@
+cycle_length=3 directed_cycles=16 rooted_forests=800 A_base=7200 A_excluded=1152 A_good=6048 B_good=1440
+cycle_length=5 directed_cycles=48 rooted_forests=192 A_base=576 A_excluded=0 A_good=576 B_good=864
+deletion_pairs_A=6624 deletion_pairs_B=2304 orientations=4464 signed_sectors=8928
+PASS: determinant/path counts agree with raw cycle tests

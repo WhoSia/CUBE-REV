@@ -1,0 +1,3 @@
+fixed_masks_by_blank=101376,177408,63360,3960
+certificates_by_type=4464,9000,1200 total=14664
+PASS: all 346104 masks of solved edge state checked
