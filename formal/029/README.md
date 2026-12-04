@@ -4,6 +4,8 @@
 
 **0.30 extension.** [DelayedInvariantIdentification.lean](DelayedInvariantIdentification.lean), namespace `CubeRev030`, reuses `Policy`, `Fits`, and posterior semantics without importing the cube certificates. Its abstract model discloses a label at the terminal leaf; physical label availability must be separately proved. The new winning/losing characterization and timing-overhead proof are tracked independently of the frozen 0.29 result. Consult exact-commit CI before claiming their acceptance.
 
+**0.30 compatibility proof draft (2026-12-04).** [CertificateCompatibility.lean](CertificateCompatibility.lean) isolates the multiway certificate conflict construction and additive binary Bellman excess lemmas. No Lean kernel run was available at authoring time; it is intentionally not a default Lake library. Compile separately with `lake env lean CertificateCompatibility.lean` and inspect its axiom output before registering it. The exact numerical coverage endpoints remain computer-assisted, not a new Lean proof.
+
 The earlier entries below are historical proof-development records, not current status. In particular, statements that the unconditional 19-frame theorem was still open are superseded by the accepted baseline above.
 
 ---
