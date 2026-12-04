@@ -1,0 +1,5 @@
+k=2 states=5 forbidden=3 optimum=12 forced_dummy_costs=3:12 
+k=3 states=9 forbidden=7 optimum=29 forced_dummy_costs=3:29 4:29 
+k=4 states=17 forbidden=15 optimum=70 forced_dummy_costs=3:71 4:70 5:70 
+k=5 states=33 forbidden=31 optimum=167 forced_dummy_costs=3:171 4:168 5:167 6:167 
+PASS: 56 omitted-target witnesses; 10 exact dummy-depth costs
