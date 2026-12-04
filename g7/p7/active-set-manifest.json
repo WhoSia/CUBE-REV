@@ -749,6 +749,7 @@
     "formal/029/SemanticControls.lean",
     "formal/029/SemanticGraph.lean",
     "formal/029/SemanticInput.lean",
+    "formal/029/SignedCycleCharge.lean",
     "formal/029/SignedPairedPosterior.lean",
     "formal/029/SignedPolicyTranscript.lean",
     "formal/029/SignedRepresentativePolicy.lean",
@@ -905,6 +906,7 @@
     "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
     "papers/0.30/20261204_BINARY_CERTIFICATE_CONFLICT_AND_PRIORITY_COST.md",
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
+    "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
     "scripts/cube/simple-face-word-normal-form.mjs",
@@ -6139,5 +6141,13 @@
       "scripts/cuberev-observation/r030_terminal_forest_receipt.txt"
     ],
     "scope": "Independent literal assignment enumeration and determinant/parent-map structural counts; no weakening of active-set audit."
+  },
+  "active_set_reconciliation_20261204_r030_terminal_cycle_proof": {
+    "source_head": "a37f37762c0da4b4f8fdedadc1d28a96a16f9ced",
+    "registered": [
+      "formal/029/SignedCycleCharge.lean",
+      "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md"
+    ],
+    "scope": "Written signed matching and depth-17 structural characterization; isolated Lean charge lemmas. Full graph transfer not kernel-certified."
   }
 }
