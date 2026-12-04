@@ -5,9 +5,14 @@ on:
     paths:
       - formal/029/CertificateCompatibility.lean
       - formal/029/BinaryCertificateCapacity.lean
+      - formal/029/SignedCycleCharge.lean
       - formal/029/lean-toolchain
       - scripts/cuberev-observation/audit_r030_binary_conflict.cpp
       - scripts/cuberev-observation/r030_binary_conflict_receipt.txt
+      - scripts/cuberev-observation/audit_r030_terminal_cycle_structure.cpp
+      - scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp
+      - scripts/cuberev-observation/r030_terminal_cycle_receipt.txt
+      - scripts/cuberev-observation/r030_terminal_forest_receipt.txt
       - .github/workflows/cuberev030-compatibility.yml
   workflow_dispatch:
 permissions:
@@ -33,7 +38,8 @@ jobs:
           set -euo pipefail
           lake env lean CertificateCompatibility.lean | tee /tmp/compatibility-axioms.txt
           lake env lean BinaryCertificateCapacity.lean | tee /tmp/binary-capacity-axioms.txt
-          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt; then exit 1; fi
+          lake env lean SignedCycleCharge.lean | tee /tmp/signed-cycle-axioms.txt
+          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt /tmp/signed-cycle-axioms.txt; then exit 1; fi
   native-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -48,3 +54,13 @@ jobs:
           g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_binary_conflict.cpp -o /tmp/binary-conflict
           /tmp/binary-conflict | tee /tmp/binary-conflict-receipt.txt
           diff -u r030_binary_conflict_receipt.txt /tmp/binary-conflict-receipt.txt
+      - name: Check terminal matching-cycle and matrix-tree counts
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_terminal_cycle_structure.cpp -o /tmp/terminal-cycles
+          /tmp/terminal-cycles | tee /tmp/terminal-cycles.txt
+          diff -u r030_terminal_cycle_receipt.txt /tmp/terminal-cycles.txt
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_terminal_forest_counts.cpp -o /tmp/terminal-forests
+          /tmp/terminal-forests | tee /tmp/terminal-forests.txt
+          diff -u r030_terminal_forest_receipt.txt /tmp/terminal-forests.txt
