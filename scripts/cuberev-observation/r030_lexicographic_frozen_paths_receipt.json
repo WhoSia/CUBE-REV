@@ -1,0 +1,17 @@
+{
+  "source_commit": "f951297abe25b90bfdfbc4c1541e97db52e93d82",
+  "method": "Frozen 45th-session paths verified with lexicographic Bellman continuation; character mass oracle plus literal row assignments",
+  "maximum_depth17_count": 417186000000,
+  "minimum_depth17_count": 415766736000,
+  "edge_count": 980995276800,
+  "mean_cost_sum": 17253524534400,
+  "per_objective": {
+    "prefix_histograms": 1362,
+    "target_paths": 18,
+    "guided_nodes": 108,
+    "nonempty_response_branches": 364,
+    "raw_state_occurrences": 93530,
+    "nonoptimal_guided_nodes": 0
+  },
+  "executed_in": "2026-12-04 connected JavaScript evaluation using pinned source strings; historical receipt, independent full action recurrence and Lean not certified"
+}
