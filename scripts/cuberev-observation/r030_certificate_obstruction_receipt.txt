@@ -1,0 +1,12 @@
+n=2 optimum=5 minimal forbidden size=2 subsets=4
+n=3 optimum=6 minimal forbidden size=3 subsets=8
+n=4 optimum=7 minimal forbidden size=4 subsets=16
+n=5 optimum=8 minimal forbidden size=5 subsets=32
+n=6 optimum=9 minimal forbidden size=6 subsets=64
+n=7 optimum=10 minimal forbidden size=7 subsets=128
+n=8 optimum=11 minimal forbidden size=8 subsets=256
+n=9 optimum=12 minimal forbidden size=9 subsets=512
+n=10 optimum=13 minimal forbidden size=10 subsets=1024
+n=11 optimum=14 minimal forbidden size=11 subsets=2048
+n=12 optimum=15 minimal forbidden size=12 subsets=4096
+PASS: 8188 subsets
