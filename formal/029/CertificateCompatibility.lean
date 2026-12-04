@@ -99,7 +99,8 @@ theorem telescoping (t : AuditTree) : t.total - t.potential = t.excess := by
   induction t with
   | leaf p => simp [AuditTree.total, AuditTree.potential, AuditTree.excess]
   | node p c l r ihl ihr =>
-      simp only [AuditTree.total, AuditTree.potential, AuditTree.excess]
+      change c + l.total + r.total - p =
+        (c + l.potential + r.potential - p) + l.excess + r.excess
       omega
 
 theorem excess_nonnegative (t : AuditTree) (h : t.localNonnegative) : 0 ≤ t.excess := by
