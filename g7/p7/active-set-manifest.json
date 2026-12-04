@@ -619,6 +619,7 @@
     "docs/0.29/20261123_BM_SIGNED_FROZEN_DECODER_AND_LIRA_AUDIT.md",
     "docs/0.29/BW_CONSTRUCTIVE_TERMINAL_DECODER.md",
     "docs/0.29/TEN_STATE_QUERY_COST.md",
+    "docs/0.30/20261201_CORE_PRESERVATION_AND_PRIOR_SENSITIVE_RELEASE_GATE.md",
     "docs/observation-generalization/ALGORITHM_REUSE_AND_BOUND_STATUS.md",
     "docs/observation-generalization/CUBEREV028_SHORT_SUPPORT_PHASE_DIAGRAM_20261031.md",
     "docs/observation-generalization/CUBEREV028_TWO_CORNER_ERASURE_THRESHOLD_20261031.md",
@@ -671,6 +672,7 @@
     "formal/028/lean-toolchain",
     "formal/029/.gitignore",
     "formal/029/AdaptiveLowerBound.lean",
+    "formal/029/CertificateCompatibility.lean",
     "formal/029/ColorGraphCharacter.lean",
     "formal/029/CornerConservation.lean",
     "formal/029/CornerPairDecoder.lean",
@@ -892,6 +894,14 @@
     "papers/0.29/20261121_AT_REFLECTED_SECTOR_POLICY_WORKING_MANUSCRIPT.md",
     "papers/0.29/20261121_AU_CAUSAL_REFINEMENT_TAGGED_NINETEEN_WORKING_CHAPTER.md",
     "papers/0.29/20261122_AX_LEAN_FIRST_PHYSICAL_IDENTIFICATION_WORKING.md",
+    "papers/0.30/20261130_HETEROGENEOUS_CAPACITY_THEOREM.md",
+    "papers/0.30/20261130_PARALLEL_CHANNEL_THRESHOLD_AND_DEADLINES.md",
+    "papers/0.30/20261201_INSTANCE_CERTIFICATES_AND_SUPPORT_UNCERTAINTY.md",
+    "papers/0.30/20261201_SYNCHRONOUS_SCRAMBLING_AND_OBSERVABILITY.md",
+    "papers/0.30/20261202_EXACT_TRIPLE_OPTIMALITY_AND_PRIOR_FAMILY.md",
+    "papers/0.30/20261202_ROBUST_INSTANCE_OPTIMAL_OBSERVABILITY.md",
+    "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
+    "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
     "scripts/cube/simple-face-word-normal-form.mjs",
@@ -1165,7 +1175,15 @@
     "scripts/cuberev-observation/audit_r029_w_worked_route.py",
     "scripts/cuberev-observation/audit_r029_x_end_to_end.py",
     "scripts/cuberev-observation/audit_r029_x_negative.py",
+    "scripts/cuberev-observation/audit_r030_alpha_extrema.mjs",
+    "scripts/cuberev-observation/audit_r030_certificate_and_error_frontier.mjs",
     "scripts/cuberev-observation/audit_r030_certificate_gaps.mjs",
+    "scripts/cuberev-observation/audit_r030_certificate_obstruction.cpp",
+    "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
+    "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
+    "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
+    "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
+    "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
     "scripts/cuberev-observation/audit_r10_physical_feedback_lift.py",
     "scripts/cuberev-observation/audit_r11_corner13_collision_witness.py",
     "scripts/cuberev-observation/audit_r11_corner13_with_parity.py",
@@ -1253,6 +1271,7 @@
     "scripts/cuberev-observation/construct_color_p48_21_frame_legality_scan.py",
     "scripts/cuberev-observation/construct_color_p48_22_frame_parity_scan.py",
     "scripts/cuberev-observation/construct_color_p48_24_frame_scanner.py",
+    "scripts/cuberev-observation/construct_r030_capacity.mjs",
     "scripts/cuberev-observation/dictionary_coverage.py",
     "scripts/cuberev-observation/discover_b5_adjacent_p48_mitm.cpp",
     "scripts/cuberev-observation/dual_priced_columns.py",
@@ -1284,6 +1303,8 @@
     "scripts/cuberev-observation/orbit_column_generation.py",
     "scripts/cuberev-observation/physical_edges.py",
     "scripts/cuberev-observation/physical_set_cover.py",
+    "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
+    "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
     "scripts/cuberev-observation/replay_027_p22_shallow_bridge.py",
     "scripts/cuberev-observation/reproduce_erasure5_milp.py",
     "scripts/cuberev-observation/reversible_pair_audit.py",
@@ -5946,5 +5967,141 @@
       "formal/029/DelayedInvariantIdentification.lean"
     ],
     "scope": "0.30 abstract terminal-label model, reusing 0.29 Policy and Fits; no modification of frozen certificates or final theorem dependencies"
+  },
+  "active_set_reconciliation_20261204_r030_endpoint_and_compatibility": {
+    "source_head": "3c0d137bcdcf174f6e6b38095ef7937accdee80d",
+    "prior_allowed_count": 1510,
+    "tracked_count": 1531,
+    "registered": [
+      "docs/0.30/20261201_CORE_PRESERVATION_AND_PRIOR_SENSITIVE_RELEASE_GATE.md",
+      "formal/029/CertificateCompatibility.lean",
+      "papers/0.30/20261130_HETEROGENEOUS_CAPACITY_THEOREM.md",
+      "papers/0.30/20261130_PARALLEL_CHANNEL_THRESHOLD_AND_DEADLINES.md",
+      "papers/0.30/20261201_INSTANCE_CERTIFICATES_AND_SUPPORT_UNCERTAINTY.md",
+      "papers/0.30/20261201_SYNCHRONOUS_SCRAMBLING_AND_OBSERVABILITY.md",
+      "papers/0.30/20261202_EXACT_TRIPLE_OPTIMALITY_AND_PRIOR_FAMILY.md",
+      "papers/0.30/20261202_ROBUST_INSTANCE_OPTIMAL_OBSERVABILITY.md",
+      "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
+      "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
+      "scripts/cuberev-observation/audit_r030_alpha_extrema.mjs",
+      "scripts/cuberev-observation/audit_r030_certificate_and_error_frontier.mjs",
+      "scripts/cuberev-observation/audit_r030_certificate_obstruction.cpp",
+      "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
+      "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
+      "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
+      "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
+      "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
+      "scripts/cuberev-observation/construct_r030_capacity.mjs",
+      "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
+      "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json"
+    ],
+    "registered_blob_receipts": [
+      {
+        "path": "docs/0.30/20261201_CORE_PRESERVATION_AND_PRIOR_SENSITIVE_RELEASE_GATE.md",
+        "original_blob_sha": "78a7cf4aadd86a20fa1a84eee92d972ec235b1dc",
+        "mode": "100644"
+      },
+      {
+        "path": "formal/029/CertificateCompatibility.lean",
+        "original_blob_sha": "2a223f6c5429c6f97fa9416c3d7cb5a3caa106b4",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261130_HETEROGENEOUS_CAPACITY_THEOREM.md",
+        "original_blob_sha": "7b2eecba10a7fa33d2a27e632f7072ca3d417053",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261130_PARALLEL_CHANNEL_THRESHOLD_AND_DEADLINES.md",
+        "original_blob_sha": "4cd05f408bcb5c754315fe3fc1fa3d01cbd048da",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261201_INSTANCE_CERTIFICATES_AND_SUPPORT_UNCERTAINTY.md",
+        "original_blob_sha": "293827143db37ef4700d8ae71ff73ee4707d8c1a",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261201_SYNCHRONOUS_SCRAMBLING_AND_OBSERVABILITY.md",
+        "original_blob_sha": "6985de89a39a9d61d66637966c399893b5d45d92",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261202_EXACT_TRIPLE_OPTIMALITY_AND_PRIOR_FAMILY.md",
+        "original_blob_sha": "3bd14676d31875a8c6bb25837a9e409aca138d0c",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261202_ROBUST_INSTANCE_OPTIMAL_OBSERVABILITY.md",
+        "original_blob_sha": "5b9fe1a25e05b147a3386d43986f84edfcdfa642",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
+        "original_blob_sha": "4cf961a3c5628123999370cec2d3e4085c03329d",
+        "mode": "100644"
+      },
+      {
+        "path": "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
+        "original_blob_sha": "e3bf63aedad016ad11a5aa1d80b6a56151f39849",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_alpha_extrema.mjs",
+        "original_blob_sha": "c270cb550563ea8bcbdbfb422021efc317f05b34",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_certificate_and_error_frontier.mjs",
+        "original_blob_sha": "4669a8233d47a8de9528ba470788e0c38daceed8",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_certificate_obstruction.cpp",
+        "original_blob_sha": "ffe2d711a36a3397ab5465e41bc33cb6e74f80e0",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
+        "original_blob_sha": "6f5d2645484f2f8dde9b214be9d16288f42a9d5a",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
+        "original_blob_sha": "7e42462a8937801c774040b698e9bbb097217ee8",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
+        "original_blob_sha": "f38bf930565f11fb64032954c63c26586eed372a",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
+        "original_blob_sha": "706015b9c3218753cd9f5cb8d1b095c6cd23efb7",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
+        "original_blob_sha": "b1d22536610342514bdb8d782296094b277df540",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/construct_r030_capacity.mjs",
+        "original_blob_sha": "fcc46477eb5dfbdcdcd04bacdb8df7ef21afc534",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
+        "original_blob_sha": "8850545a446da94ea8f108486f849eb7ff15fb66",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
+        "original_blob_sha": "30b53b0f23fd447172f97e341b21633527652c34",
+        "mode": "100644"
+      }
+    ],
+    "scope": "Explicit active 0.30 mathematical proof notes, current solver/audit dependencies, raw verification receipts, and isolated unverified Lean draft. Reconcile 14 previously unlisted 0.30 files plus 7 December 4 additions; no deletion, wildcard rules, or weakening of fail-closed audit. No proof status promotion."
   }
 }
