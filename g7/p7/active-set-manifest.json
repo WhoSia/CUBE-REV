@@ -702,6 +702,7 @@
     "formal/029/ExportTurnSlots.lean",
     "formal/029/FaceTurns.lean",
     "formal/029/FiftyTwoRootReceipt.lean",
+    "formal/029/FixedCertificateArithmetic.lean",
     "formal/029/FrozenJsonSectorParser.lean",
     "formal/029/FrozenNormalizationParityTransport.lean",
     "formal/029/FrozenPolicyInterpreter.lean",
@@ -904,6 +905,7 @@
     "papers/0.30/20261202_EXACT_TRIPLE_OPTIMALITY_AND_PRIOR_FAMILY.md",
     "papers/0.30/20261202_ROBUST_INSTANCE_OPTIMAL_OBSERVABILITY.md",
     "papers/0.30/20261202_SYMMETRY_MINIMAX_AND_LITERATURE_POSITIONING.md",
+    "papers/0.30/20261204_ALL_MINIMAL_CERTIFICATES_AND_FIXED_PREFIX_GAP.md",
     "papers/0.30/20261204_BINARY_CERTIFICATE_CONFLICT_AND_PRIORITY_COST.md",
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
@@ -6163,5 +6165,13 @@
       "scripts/cuberev-observation/r030_typeI_cycle_forest_receipt.txt"
     ],
     "scope": "Matrix-tree/path count and independent solved-state fixed mask check; exact byte receipts, no audit relaxation."
+  },
+  "active_set_reconciliation_20261204_r030_fixed_prefix_gap": {
+    "source_head": "04a50d9341db5d5554ed75fc7a9a10958a1b6cd2",
+    "registered": [
+      "formal/029/FixedCertificateArithmetic.lean",
+      "papers/0.30/20261204_ALL_MINIMAL_CERTIFICATES_AND_FIXED_PREFIX_GAP.md"
+    ],
+    "scope": "Type I cycle-forest formula, mask incidence regularity and exact fixed-prefix success comparison; isolated Lean arithmetic."
   }
 }
