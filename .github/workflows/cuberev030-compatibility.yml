@@ -6,6 +6,7 @@ on:
       - formal/029/CertificateCompatibility.lean
       - formal/029/BinaryCertificateCapacity.lean
       - formal/029/SignedCycleCharge.lean
+      - formal/029/FixedCertificateArithmetic.lean
       - formal/029/lean-toolchain
       - scripts/cuberev-observation/audit_r030_binary_conflict.cpp
       - scripts/cuberev-observation/r030_binary_conflict_receipt.txt
@@ -13,6 +14,10 @@ on:
       - scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp
       - scripts/cuberev-observation/r030_terminal_cycle_receipt.txt
       - scripts/cuberev-observation/r030_terminal_forest_receipt.txt
+      - scripts/cuberev-observation/audit_r030_typeI_cycle_forest.cpp
+      - scripts/cuberev-observation/audit_r030_fixed_certificate_masks.cpp
+      - scripts/cuberev-observation/r030_typeI_cycle_forest_receipt.txt
+      - scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt
       - .github/workflows/cuberev030-compatibility.yml
   workflow_dispatch:
 permissions:
@@ -39,7 +44,8 @@ jobs:
           lake env lean CertificateCompatibility.lean | tee /tmp/compatibility-axioms.txt
           lake env lean BinaryCertificateCapacity.lean | tee /tmp/binary-capacity-axioms.txt
           lake env lean SignedCycleCharge.lean | tee /tmp/signed-cycle-axioms.txt
-          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt /tmp/signed-cycle-axioms.txt; then exit 1; fi
+          lake env lean FixedCertificateArithmetic.lean | tee /tmp/fixed-certificate-axioms.txt
+          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt /tmp/signed-cycle-axioms.txt /tmp/fixed-certificate-axioms.txt; then exit 1; fi
   native-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -64,3 +70,13 @@ jobs:
           g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_terminal_forest_counts.cpp -o /tmp/terminal-forests
           /tmp/terminal-forests | tee /tmp/terminal-forests.txt
           diff -u r030_terminal_forest_receipt.txt /tmp/terminal-forests.txt
+      - name: Check complete certificate geometry and fixed masks
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_typeI_cycle_forest.cpp -o /tmp/typeI
+          /tmp/typeI | tee /tmp/typeI.txt
+          diff -u r030_typeI_cycle_forest_receipt.txt /tmp/typeI.txt
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_fixed_certificate_masks.cpp -o /tmp/fixed-masks
+          /tmp/fixed-masks | tee /tmp/fixed-masks.txt
+          diff -u r030_fixed_certificate_masks_receipt.txt /tmp/fixed-masks.txt
