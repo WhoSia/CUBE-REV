@@ -1,0 +1,8 @@
+prefix_masks=24576 histograms=1362 positive_histograms=1266 positive_action_classes=26760 tied_histograms=834 asymmetric_blank_side_classes=3672
+certificate_prefix_pairs=1357056,576000,76800 total=2009856
+best_blank_choice_histograms=852,183,33,198
+two_block_optimum=89401/221184 decimal=0.404193
+blank_untouched_optimum=37105/221184 decimal=0.167756
+exactly_one_blank_side_optimum=37547/110592 decimal=0.339509
+raw_conditional_controls=20 raw_candidate_occurrences=31344
+PASS: exact two-block incidence aggregation

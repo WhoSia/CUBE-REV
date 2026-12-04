@@ -1195,6 +1195,7 @@
     "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
     "scripts/cuberev-observation/audit_r030_terminal_cycle_structure.cpp",
     "scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp",
+    "scripts/cuberev-observation/audit_r030_two_block.cpp",
     "scripts/cuberev-observation/audit_r030_typeI_cycle_forest.cpp",
     "scripts/cuberev-observation/audit_r10_physical_feedback_lift.py",
     "scripts/cuberev-observation/audit_r11_corner13_collision_witness.py",
@@ -1321,6 +1322,7 @@
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_forest_receipt.txt",
+    "scripts/cuberev-observation/r030_two_block_receipt.txt",
     "scripts/cuberev-observation/r030_typeI_cycle_forest_receipt.txt",
     "scripts/cuberev-observation/replay_027_p22_shallow_bridge.py",
     "scripts/cuberev-observation/reproduce_erasure5_milp.py",
@@ -6173,5 +6175,13 @@
       "papers/0.30/20261204_ALL_MINIMAL_CERTIFICATES_AND_FIXED_PREFIX_GAP.md"
     ],
     "scope": "Type I cycle-forest formula, mask incidence regularity and exact fixed-prefix success comparison; isolated Lean arithmetic."
+  },
+  "active_set_reconciliation_20261204_r030_two_block": {
+    "source_head": "1923f98c59cd9d69cd99156653a1995b753b8569",
+    "registered": [
+      "scripts/cuberev-observation/audit_r030_two_block.cpp",
+      "scripts/cuberev-observation/r030_two_block_receipt.txt"
+    ],
+    "scope": "Two-block incidence audit with explicit blank-side gauge and raw conditional controls."
   }
 }
