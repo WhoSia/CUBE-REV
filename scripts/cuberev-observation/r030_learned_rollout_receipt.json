@@ -1,0 +1,254 @@
+[
+  {
+    "mode": "learned",
+    "ball": 262,
+    "prefixes": 32,
+    "localStates": 54,
+    "base": [
+      984,
+      9,
+      19
+    ],
+    "roll": [
+      972,
+      17,
+      19
+    ],
+    "globalBase": 2919816,
+    "globalRoll": 2916489,
+    "outOfPriorBranches": 2012,
+    "unsafeActions": 377,
+    "actions": 8304,
+    "maxCandidates": 6400,
+    "states": 162016,
+    "scrambled": false,
+    "train": [
+      3240,
+      42807
+    ],
+    "before": 0.67699,
+    "after": 0.441524,
+    "weights": [
+      -0.325755,
+      -0.290487,
+      10.377939,
+      1.234101,
+      -1.934253,
+      0.043832
+    ],
+    "top8Hits": 14,
+    "top8Count": 256,
+    "predictedBase": 21014,
+    "predictedRoll": 20399
+  },
+  {
+    "mode": "mismatch",
+    "ball": 262,
+    "prefixes": 32,
+    "localStates": 54,
+    "base": [
+      984,
+      9,
+      19
+    ],
+    "roll": [
+      980,
+      9,
+      19
+    ],
+    "globalBase": 2919816,
+    "globalRoll": 2919045,
+    "outOfPriorBranches": 2138,
+    "unsafeActions": 344,
+    "actions": 8674,
+    "maxCandidates": 6400,
+    "states": 162016,
+    "scrambled": false,
+    "train": [
+      3240,
+      42807
+    ],
+    "before": 0.67699,
+    "after": 0.441524,
+    "weights": [
+      -0.325755,
+      -0.290487,
+      10.377939,
+      1.234101,
+      -1.934253,
+      0.043832
+    ],
+    "top8Hits": 3,
+    "top8Count": 256,
+    "predictedBase": 20982,
+    "predictedRoll": 20385
+  },
+  {
+    "mode": "oracle",
+    "ball": 262,
+    "prefixes": 32,
+    "localStates": 54,
+    "base": [
+      984,
+      9,
+      19
+    ],
+    "roll": [
+      954,
+      19,
+      19
+    ],
+    "globalBase": 2919816,
+    "globalRoll": 2916141,
+    "outOfPriorBranches": 831,
+    "unsafeActions": 108,
+    "actions": 2790,
+    "maxCandidates": 6400,
+    "states": 162016,
+    "scrambled": false,
+    "train": [
+      3240,
+      42807
+    ],
+    "before": 0.67699,
+    "after": 0.441524,
+    "weights": [
+      -0.325755,
+      -0.290487,
+      10.377939,
+      1.234101,
+      -1.934253,
+      0.043832
+    ],
+    "top8Hits": 14,
+    "top8Count": 256,
+    "predictedBase": 984,
+    "predictedRoll": 954
+  },
+  {
+    "mode": "learned",
+    "ball": 262,
+    "prefixes": 32,
+    "localStates": 32,
+    "base": [
+      557,
+      19,
+      19
+    ],
+    "roll": [
+      548,
+      28,
+      19
+    ],
+    "globalBase": 2899728,
+    "globalRoll": 2892236,
+    "outOfPriorBranches": 1413,
+    "unsafeActions": 13,
+    "actions": 6870,
+    "maxCandidates": 6400,
+    "states": 164352,
+    "scrambled": true,
+    "train": [
+      3240,
+      42807
+    ],
+    "before": 0.67699,
+    "after": 0.441524,
+    "weights": [
+      -0.325755,
+      -0.290487,
+      10.377939,
+      1.234101,
+      -1.934253,
+      0.043832
+    ],
+    "top8Hits": 31,
+    "top8Count": 256,
+    "predictedBase": 20082,
+    "predictedRoll": 19763
+  },
+  {
+    "mode": "mismatch",
+    "ball": 262,
+    "prefixes": 32,
+    "localStates": 32,
+    "base": [
+      557,
+      19,
+      19
+    ],
+    "roll": [
+      552,
+      24,
+      19
+    ],
+    "globalBase": 2899728,
+    "globalRoll": 2889616,
+    "outOfPriorBranches": 2025,
+    "unsafeActions": 11,
+    "actions": 8010,
+    "maxCandidates": 6400,
+    "states": 164352,
+    "scrambled": true,
+    "train": [
+      3240,
+      42807
+    ],
+    "before": 0.67699,
+    "after": 0.441524,
+    "weights": [
+      -0.325755,
+      -0.290487,
+      10.377939,
+      1.234101,
+      -1.934253,
+      0.043832
+    ],
+    "top8Hits": 9,
+    "top8Count": 256,
+    "predictedBase": 20199,
+    "predictedRoll": 19773
+  },
+  {
+    "mode": "oracle",
+    "ball": 262,
+    "prefixes": 32,
+    "localStates": 32,
+    "base": [
+      557,
+      19,
+      19
+    ],
+    "roll": [
+      548,
+      28,
+      19
+    ],
+    "globalBase": 2899728,
+    "globalRoll": 2889032,
+    "outOfPriorBranches": 586,
+    "unsafeActions": 1,
+    "actions": 1848,
+    "maxCandidates": 6400,
+    "states": 164352,
+    "scrambled": true,
+    "train": [
+      3240,
+      42807
+    ],
+    "before": 0.67699,
+    "after": 0.441524,
+    "weights": [
+      -0.325755,
+      -0.290487,
+      10.377939,
+      1.234101,
+      -1.934253,
+      0.043832
+    ],
+    "top8Hits": 31,
+    "top8Count": 256,
+    "predictedBase": 557,
+    "predictedRoll": 548
+  }
+]

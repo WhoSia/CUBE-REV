@@ -920,6 +920,7 @@
     "papers/0.30/20261207_EXECUTABLE_OBSERVATION_POLICY.md",
     "papers/0.30/20261207_GUARDED_NEIGHBORHOOD_ROLLOUT.md",
     "papers/0.30/20261207_LANDMARK_AND_GROUP_RETRIEVAL.md",
+    "papers/0.30/20261207_LEARNED_EDGE_ROLLOUT.md",
     "papers/0.30/20261207_LEARNED_PROXIMITY_RANKING.md",
     "papers/0.30/20261207_NEIGHBORHOOD_RETRIEVAL_AND_CERTIFIED_RECOVERY.md",
     "papers/0.30/20261207_VERTEX_COVER_GLOBAL_COST_BOUND.md",
@@ -1211,6 +1212,7 @@
     "scripts/cuberev-observation/audit_r030_hybrid_policy.mjs",
     "scripts/cuberev-observation/audit_r030_landmark_index.mjs",
     "scripts/cuberev-observation/audit_r030_learned_ranker.mjs",
+    "scripts/cuberev-observation/audit_r030_learned_rollout.mjs",
     "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
     "scripts/cuberev-observation/audit_r030_neighborhood.cpp",
     "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
@@ -1349,6 +1351,7 @@
     "scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt",
     "scripts/cuberev-observation/r030_guarded_rollout_receipt.jsonl",
     "scripts/cuberev-observation/r030_learned_ranker_receipt.json",
+    "scripts/cuberev-observation/r030_learned_rollout_receipt.json",
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
     "scripts/cuberev-observation/r030_neighborhood_receipt.txt",
     "scripts/cuberev-observation/r030_online_greedy_receipt.txt",
@@ -6339,5 +6342,14 @@
       "scripts/cuberev-observation/r030_learned_ranker_receipt.json"
     ],
     "scope": "Actual pairwise learned ranker, fixed rank fusion, exact neighborhood recall controls; no ANN or integrated policy claim."
+  },
+  "active_set_reconciliation_20261207_r030_learned_rollout": {
+    "source_head": "be6a6d5bf66f98fb1f66106e7c5de541ea802033",
+    "registered": [
+      "papers/0.30/20261207_LEARNED_EDGE_ROLLOUT.md",
+      "scripts/cuberev-observation/audit_r030_learned_rollout.mjs",
+      "scripts/cuberev-observation/r030_learned_rollout_receipt.json"
+    ],
+    "scope": "Edge-only learned rank proposal integrated into raw cap19 guarded rollout; conditional six-way benchmark."
   }
 }
