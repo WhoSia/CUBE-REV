@@ -17,14 +17,17 @@ theorem certificate_iff_covers {X Q R : Type} (observe : Q → X → R)
   classical
   constructor
   · intro h y hy
-    by_contra hn
+    apply Classical.byContradiction
+    intro hn
     apply hy
     apply h y
     intro q hq
-    by_contra hne
+    apply Classical.byContradiction
+    intro hne
     exact hn ⟨q, hq, hne⟩
   · intro h y hy
-    by_contra hne
+    apply Classical.byContradiction
+    intro hne
     obtain ⟨q, hq, hd⟩ := h y hne
     exact hd (hy q hq)
 
