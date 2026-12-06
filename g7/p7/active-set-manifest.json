@@ -914,6 +914,7 @@
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
     "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
+    "papers/0.30/20261207_APPLICATION_PORTFOLIO_ACTION_ORBIT_ERROR.md",
     "papers/0.30/20261207_CONNECTED_GRAPH_CERTIFICATES_AND_HARDNESS_BOUNDARY.md",
     "papers/0.30/20261207_CYCLE_RANK_CERTIFICATES_AND_FPT_COUNTING.md",
     "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
@@ -1197,6 +1198,8 @@
     "scripts/cuberev-observation/audit_r029_w_worked_route.py",
     "scripts/cuberev-observation/audit_r029_x_end_to_end.py",
     "scripts/cuberev-observation/audit_r029_x_negative.py",
+    "scripts/cuberev-observation/audit_r030_action_labels.mjs",
+    "scripts/cuberev-observation/audit_r030_action_shortlist.mjs",
     "scripts/cuberev-observation/audit_r030_alpha_extrema.mjs",
     "scripts/cuberev-observation/audit_r030_binary_conflict.cpp",
     "scripts/cuberev-observation/audit_r030_certificate_and_error_frontier.mjs",
@@ -1218,6 +1221,7 @@
     "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
     "scripts/cuberev-observation/audit_r030_relative_retrieval.mjs",
     "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
+    "scripts/cuberev-observation/audit_r030_sliding_transfer.mjs",
     "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
     "scripts/cuberev-observation/audit_r030_terminal_cycle_structure.cpp",
     "scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp",
@@ -1344,6 +1348,7 @@
     "scripts/cuberev-observation/physical_edges.py",
     "scripts/cuberev-observation/physical_set_cover.py",
     "scripts/cuberev-observation/plan_r030_online_greedy.cpp",
+    "scripts/cuberev-observation/r030_action_shortlist_receipt.json",
     "scripts/cuberev-observation/r030_binary_conflict_receipt.txt",
     "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
     "scripts/cuberev-observation/r030_connected_graph_receipt.txt",
@@ -1356,6 +1361,7 @@
     "scripts/cuberev-observation/r030_neighborhood_receipt.txt",
     "scripts/cuberev-observation/r030_online_greedy_receipt.txt",
     "scripts/cuberev-observation/r030_retrieval_index_receipt.jsonl",
+    "scripts/cuberev-observation/r030_sliding_transfer_receipt.json",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_forest_receipt.txt",
     "scripts/cuberev-observation/r030_two_block_receipt.txt",
@@ -6351,5 +6357,17 @@
       "scripts/cuberev-observation/r030_learned_rollout_receipt.json"
     ],
     "scope": "Edge-only learned rank proposal integrated into raw cap19 guarded rollout; conditional six-way benchmark."
+  },
+  "active_set_reconciliation_20261207_r030_application_portfolio": {
+    "source_head": "7f0932f60970b6e0b6bf6bd851b25b621c177808",
+    "registered": [
+      "papers/0.30/20261207_APPLICATION_PORTFOLIO_ACTION_ORBIT_ERROR.md",
+      "scripts/cuberev-observation/audit_r030_action_labels.mjs",
+      "scripts/cuberev-observation/audit_r030_action_shortlist.mjs",
+      "scripts/cuberev-observation/audit_r030_sliding_transfer.mjs",
+      "scripts/cuberev-observation/r030_action_shortlist_receipt.json",
+      "scripts/cuberev-observation/r030_sliding_transfer_receipt.json"
+    ],
+    "scope": "Direct action cost shortlist training and independent sliding puzzle orbit/certificate/error audit."
   }
 }

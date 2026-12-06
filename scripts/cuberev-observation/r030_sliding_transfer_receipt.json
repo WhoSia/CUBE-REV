@@ -1,0 +1,97 @@
+{
+  "fixedError": {
+    "schemes": 262144,
+    "feasible": 6304,
+    "optimal": 13,
+    "optimalCount": 1
+  },
+  "states": 181440,
+  "orbitCount": 3,
+  "orbitBalls": [
+    [
+      7,
+      31,
+      268,
+      1850
+    ],
+    [
+      9,
+      33,
+      291,
+      2021
+    ],
+    [
+      13,
+      37,
+      337,
+      2389
+    ]
+  ],
+  "pairs": 6531840,
+  "triples": 15240960,
+  "cert": [
+    3225600,
+    2499840
+  ],
+  "errors": 13063680,
+  "parityCorrected": 11450880,
+  "needsReread": 1612800,
+  "distanceChecks": 1632960,
+  "neighborChecks": 36864,
+  "tests": [
+    {
+      "blank": 0,
+      "orbit": 0,
+      "radius8": 268,
+      "maxDistance": 31
+    },
+    {
+      "blank": 1,
+      "orbit": 1,
+      "radius8": 291,
+      "maxDistance": 31
+    },
+    {
+      "blank": 2,
+      "orbit": 0,
+      "radius8": 268,
+      "maxDistance": 31
+    },
+    {
+      "blank": 3,
+      "orbit": 1,
+      "radius8": 291,
+      "maxDistance": 31
+    },
+    {
+      "blank": 4,
+      "orbit": 2,
+      "radius8": 337,
+      "maxDistance": 30
+    },
+    {
+      "blank": 5,
+      "orbit": 1,
+      "radius8": 291,
+      "maxDistance": 31
+    },
+    {
+      "blank": 6,
+      "orbit": 0,
+      "radius8": 268,
+      "maxDistance": 31
+    },
+    {
+      "blank": 7,
+      "orbit": 1,
+      "radius8": 291,
+      "maxDistance": 31
+    },
+    {
+      "blank": 8,
+      "orbit": 0,
+      "radius8": 268,
+      "maxDistance": 31
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "trainRecords": 48,
+  "testRecords": 24,
+  "pairs": 2577,
+  "anchorStats": [
+    {
+      "states": 61296,
+      "local": 28
+    },
+    {
+      "states": 55808,
+      "local": 12
+    },
+    {
+      "states": 28800,
+      "local": 13
+    },
+    {
+      "states": 62496,
+      "local": 12
+    },
+    {
+      "states": 62352,
+      "local": 12
+    },
+    {
+      "states": 65856,
+      "local": 13
+    }
+  ],
+  "reports": {
+    "regression": {
+      "1": {
+        "records": 24,
+        "cost": 15147,
+        "actual": 437,
+        "evaluated": 40,
+        "rejected": 0,
+        "match": 6,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "2": {
+        "records": 24,
+        "cost": 15047,
+        "actual": 434,
+        "evaluated": 61,
+        "rejected": 0,
+        "match": 8,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "4": {
+        "records": 24,
+        "cost": 14974,
+        "actual": 431,
+        "evaluated": 105,
+        "rejected": 0,
+        "match": 13,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      }
+    },
+    "pairwise": {
+      "1": {
+        "records": 24,
+        "cost": 15144,
+        "actual": 437,
+        "evaluated": 41,
+        "rejected": 0,
+        "match": 6,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "2": {
+        "records": 24,
+        "cost": 15084,
+        "actual": 435,
+        "evaluated": 61,
+        "rejected": 0,
+        "match": 7,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "4": {
+        "records": 24,
+        "cost": 14974,
+        "actual": 431,
+        "evaluated": 105,
+        "rejected": 0,
+        "match": 13,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      }
+    },
+    "weighted_gini": {
+      "1": {
+        "records": 24,
+        "cost": 15134,
+        "actual": 437,
+        "evaluated": 43,
+        "rejected": 0,
+        "match": 6,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "2": {
+        "records": 24,
+        "cost": 15088,
+        "actual": 435,
+        "evaluated": 65,
+        "rejected": 0,
+        "match": 7,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "4": {
+        "records": 24,
+        "cost": 14991,
+        "actual": 432,
+        "evaluated": 110,
+        "rejected": 0,
+        "match": 11,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      }
+    },
+    "unweighted_gini": {
+      "1": {
+        "records": 24,
+        "cost": 15211,
+        "actual": 439,
+        "evaluated": 24,
+        "rejected": 0,
+        "match": 4,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "2": {
+        "records": 24,
+        "cost": 15031,
+        "actual": 430,
+        "evaluated": 48,
+        "rejected": 0,
+        "match": 6,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      },
+      "4": {
+        "records": 24,
+        "cost": 14977,
+        "actual": 431,
+        "evaluated": 96,
+        "rejected": 0,
+        "match": 10,
+        "teacher": 14845,
+        "base": 15211,
+        "baseActual": 439,
+        "teacherActual": 427
+      }
+    },
+    "direct": {
+      "records": 24,
+      "cost": 15174,
+      "actual": 440,
+      "evaluated": 24,
+      "rejected": 0,
+      "match": 5,
+      "teacher": 14845,
+      "base": 15211,
+      "baseActual": 439,
+      "teacherActual": 427
+    }
+  },
+  "weights": [
+    -0.809429,
+    0.769336,
+    0.411902,
+    0.670595,
+    0.459486,
+    -0.189944,
+    0.287514,
+    -0.011953,
+    0.013774,
+    0
+  ],
+  "pairWeights": [
+    0,
+    0,
+    3.161404,
+    3.205032,
+    2.273654,
+    -0.273089,
+    -0.965177,
+    -0.051698,
+    0.514314,
+    0
+  ]
+}
