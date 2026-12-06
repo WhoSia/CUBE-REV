@@ -28,6 +28,9 @@ on:
       - scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt
       - scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs
       - scripts/cuberev-observation/audit_r030_vertex_cover_bound.mjs
+      - scripts/cuberev-observation/plan_r030_online_greedy.cpp
+      - scripts/cuberev-observation/r030_online_greedy_receipt.txt
+      - scripts/cuberev-observation/audit_r030_hybrid_policy.mjs
       - scripts/cuberev-observation/r030_connected_graph_receipt.txt
       - scripts/cuberev-observation/audit_r030_certificate_gaps.mjs
       - .github/workflows/cuberev030-compatibility.yml
@@ -140,3 +143,18 @@ jobs:
           diff -u r030_disconnected_cycle_rank_receipt.txt /tmp/disconnected-cycle-rank.txt
           node audit_r030_forest_policy_extremes.mjs audit_r030_certificate_gaps.mjs
           node audit_r030_vertex_cover_bound.mjs audit_r030_certificate_gaps.mjs
+  executable-policy-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native planner and hybrid residual policy
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror plan_r030_online_greedy.cpp -o /tmp/planner
+          /tmp/planner --audit | tee /tmp/planner-receipt.txt
+          diff -u r030_online_greedy_receipt.txt /tmp/planner-receipt.txt
+          node audit_r030_hybrid_policy.mjs audit_r030_certificate_gaps.mjs
