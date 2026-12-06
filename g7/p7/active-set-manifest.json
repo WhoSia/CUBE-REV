@@ -918,6 +918,7 @@
     "papers/0.30/20261207_CYCLE_RANK_CERTIFICATES_AND_FPT_COUNTING.md",
     "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
     "papers/0.30/20261207_EXECUTABLE_OBSERVATION_POLICY.md",
+    "papers/0.30/20261207_NEIGHBORHOOD_RETRIEVAL_AND_CERTIFIED_RECOVERY.md",
     "papers/0.30/20261207_VERTEX_COVER_GLOBAL_COST_BOUND.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
@@ -6293,5 +6294,12 @@
       "scripts/cuberev-observation/r030_neighborhood_receipt.txt"
     ],
     "scope": "Exact local reversible state graph, pattern-database distance filter, and global certificate extension audit."
+  },
+  "active_set_reconciliation_20261207_r030_neighborhood_paper": {
+    "source_head": "4c3bea9444017189cfcbc03d56d209753a0772d7",
+    "registered": [
+      "papers/0.30/20261207_NEIGHBORHOOD_RETRIEVAL_AND_CERTIFIED_RECOVERY.md"
+    ],
+    "scope": "Written retrieval/certificate synthesis, evidence boundaries, and proposed expected-observation-savings ranking."
   }
 }
