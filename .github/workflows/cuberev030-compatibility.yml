@@ -22,6 +22,9 @@ on:
       - scripts/cuberev-observation/audit_r030_two_block.cpp
       - scripts/cuberev-observation/r030_two_block_receipt.txt
       - scripts/cuberev-observation/audit_r030_deadline_first.mjs
+      - formal/029/CertificateCover.lean
+      - scripts/cuberev-observation/audit_r030_connected_graph.cpp
+      - scripts/cuberev-observation/r030_connected_graph_receipt.txt
       - scripts/cuberev-observation/audit_r030_certificate_gaps.mjs
       - .github/workflows/cuberev030-compatibility.yml
   workflow_dispatch:
@@ -51,7 +54,8 @@ jobs:
           lake env lean SignedCycleCharge.lean | tee /tmp/signed-cycle-axioms.txt
           lake env lean FixedCertificateArithmetic.lean | tee /tmp/fixed-certificate-axioms.txt
           lake env lean BlockChoice.lean | tee /tmp/block-choice-axioms.txt
-          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt /tmp/signed-cycle-axioms.txt /tmp/fixed-certificate-axioms.txt /tmp/block-choice-axioms.txt; then exit 1; fi
+          lake env lean CertificateCover.lean | tee /tmp/certificate-cover-axioms.txt
+          if grep -E 'sorryAx|native_decide' /tmp/compatibility-axioms.txt /tmp/binary-capacity-axioms.txt /tmp/signed-cycle-axioms.txt /tmp/fixed-certificate-axioms.txt /tmp/block-choice-axioms.txt /tmp/certificate-cover-axioms.txt; then exit 1; fi
   native-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -109,3 +113,17 @@ jobs:
           node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 17 17 --character
           node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 14 19
           node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 14 19 --character
+  connected-graph-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Literal signed state and spanning tree certificates
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_connected_graph.cpp -o /tmp/connected-graph
+          /tmp/connected-graph | tee /tmp/connected-graph.txt
+          diff -u r030_connected_graph_receipt.txt /tmp/connected-graph.txt
