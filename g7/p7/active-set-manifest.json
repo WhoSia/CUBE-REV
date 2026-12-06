@@ -1330,12 +1330,14 @@
     "scripts/cuberev-observation/orbit_column_generation.py",
     "scripts/cuberev-observation/physical_edges.py",
     "scripts/cuberev-observation/physical_set_cover.py",
+    "scripts/cuberev-observation/plan_r030_online_greedy.cpp",
     "scripts/cuberev-observation/r030_binary_conflict_receipt.txt",
     "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
     "scripts/cuberev-observation/r030_connected_graph_receipt.txt",
     "scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt",
     "scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt",
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
+    "scripts/cuberev-observation/r030_online_greedy_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_forest_receipt.txt",
     "scripts/cuberev-observation/r030_two_block_receipt.txt",
@@ -6263,5 +6265,13 @@
       "scripts/cuberev-observation/audit_r030_vertex_cover_bound.mjs"
     ],
     "scope": "Graph vertex-cover lower-bound proof and small normalized/literal threshold controls."
+  },
+  "active_set_reconciliation_20261207_r030_online_greedy": {
+    "source_head": "c4a06145ea8bc64c8d16a7208925c20ff0089bea",
+    "registered": [
+      "scripts/cuberev-observation/plan_r030_online_greedy.cpp",
+      "scripts/cuberev-observation/r030_online_greedy_receipt.txt"
+    ],
+    "scope": "Independent C++ interactive edge-address planner and exact uniform policy replay; no full cube UI or release promotion."
   }
 }

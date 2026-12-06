@@ -1,0 +1,4 @@
+depth=17 mass=320407164000
+depth=18 mass=643157776800
+depth=19 mass=17430336000
+total=980995276800 cost=17354938154400 prefixes=1362 raw_candidates=3215616 max_prefix_candidates=6400 policy_nodes=2746326
