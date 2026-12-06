@@ -676,6 +676,7 @@
     "formal/029/BinaryCertificateCapacity.lean",
     "formal/029/BlockChoice.lean",
     "formal/029/CertificateCompatibility.lean",
+    "formal/029/CertificateCover.lean",
     "formal/029/ColorGraphCharacter.lean",
     "formal/029/CornerConservation.lean",
     "formal/029/CornerPairDecoder.lean",
@@ -913,6 +914,7 @@
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
     "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
+    "papers/0.30/20261207_CONNECTED_GRAPH_CERTIFICATES_AND_HARDNESS_BOUNDARY.md",
     "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
@@ -6223,5 +6225,13 @@
       "scripts/cuberev-observation/r030_connected_graph_receipt.txt"
     ],
     "scope": "Independent literal signed-state enumeration and linear spanning-tree witness check; no change to accepted physical theorem."
+  },
+  "active_set_reconciliation_20261207_r030_certificate_cover": {
+    "source_head": "2c0bb19a8b87b1a6465d35d37e79760deabb7ec6",
+    "registered": [
+      "formal/029/CertificateCover.lean",
+      "papers/0.30/20261207_CONNECTED_GRAPH_CERTIFICATES_AND_HARDNESS_BOUNDARY.md"
+    ],
+    "scope": "Graph certificate written theorem, graph-family vs arbitrary-test hardness boundary and generic certificate/cover proof."
   }
 }
