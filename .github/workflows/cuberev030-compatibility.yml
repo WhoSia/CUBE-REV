@@ -24,6 +24,9 @@ on:
       - scripts/cuberev-observation/audit_r030_deadline_first.mjs
       - formal/029/CertificateCover.lean
       - scripts/cuberev-observation/audit_r030_connected_graph.cpp
+      - scripts/cuberev-observation/audit_r030_disconnected_cycle_rank.cpp
+      - scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt
+      - scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs
       - scripts/cuberev-observation/r030_connected_graph_receipt.txt
       - scripts/cuberev-observation/audit_r030_certificate_gaps.mjs
       - .github/workflows/cuberev030-compatibility.yml
@@ -127,3 +130,11 @@ jobs:
           g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_connected_graph.cpp -o /tmp/connected-graph
           /tmp/connected-graph | tee /tmp/connected-graph.txt
           diff -u r030_connected_graph_receipt.txt /tmp/connected-graph.txt
+      - name: Disconnected graphs and cycle-rank candidate counts
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_disconnected_cycle_rank.cpp -o /tmp/disconnected-cycle-rank
+          /tmp/disconnected-cycle-rank | tee /tmp/disconnected-cycle-rank.txt
+          diff -u r030_disconnected_cycle_rank_receipt.txt /tmp/disconnected-cycle-rank.txt
+          node audit_r030_forest_policy_extremes.mjs audit_r030_certificate_gaps.mjs
