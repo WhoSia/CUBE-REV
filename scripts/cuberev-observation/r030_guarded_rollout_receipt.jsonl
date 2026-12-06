@@ -1,0 +1,3 @@
+{"ball":262,"prefixes":193,"base":[4774,56,19],"roll":[4620,108,19],"globalBase":17443320,"globalRoll":17440520,"outOfPriorBranches":4331,"unsafeActions":558,"actions":14242,"maxCandidates":6400,"states":968320,"weight":0,"scrambled":false}
+{"ball":262,"prefixes":193,"base":[4774,56,19],"roll":[4622,106,19],"globalBase":17443320,"globalRoll":17420427,"outOfPriorBranches":4301,"unsafeActions":562,"actions":14254,"maxCandidates":6400,"states":968320,"weight":3696,"scrambled":false}
+{"ball":262,"prefixes":260,"base":[4565,153,19],"roll":[4492,224,19],"globalBase":23755812,"globalRoll":23744460,"outOfPriorBranches":4899,"unsafeActions":6,"actions":15116,"maxCandidates":6400,"states":1348352,"weight":0,"scrambled":true}
