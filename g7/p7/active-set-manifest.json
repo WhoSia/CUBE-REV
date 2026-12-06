@@ -1196,6 +1196,7 @@
     "scripts/cuberev-observation/audit_r030_certificate_obstruction.cpp",
     "scripts/cuberev-observation/audit_r030_connected_graph.cpp",
     "scripts/cuberev-observation/audit_r030_deadline_first.mjs",
+    "scripts/cuberev-observation/audit_r030_disconnected_cycle_rank.cpp",
     "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
     "scripts/cuberev-observation/audit_r030_fixed_certificate_masks.cpp",
     "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
@@ -1328,6 +1329,7 @@
     "scripts/cuberev-observation/r030_binary_conflict_receipt.txt",
     "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
     "scripts/cuberev-observation/r030_connected_graph_receipt.txt",
+    "scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt",
     "scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt",
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
@@ -6233,5 +6235,13 @@
       "papers/0.30/20261207_CONNECTED_GRAPH_CERTIFICATES_AND_HARDNESS_BOUNDARY.md"
     ],
     "scope": "Graph certificate written theorem, graph-family vs arbitrary-test hardness boundary and generic certificate/cover proof."
+  },
+  "active_set_reconciliation_20261207_r030_disconnected_cycle_rank": {
+    "source_head": "97b425fe10d6f6220660f66bb68e094835c2d55d",
+    "registered": [
+      "scripts/cuberev-observation/audit_r030_disconnected_cycle_rank.cpp",
+      "scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt"
+    ],
+    "scope": "Literal disconnected graph certificate audit and independent cycle-rank parameterized candidate counting controls."
   }
 }

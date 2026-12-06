@@ -1,0 +1,3 @@
+disconnected_cyclic_graphs=410 raw_states=7691520 rank_hist=295,100,15,0,0,0,0
+mass_control_graphs=66 positive_histograms=5081 zero_histograms=1716
+PASS: disconnected certificate formula and chord enumeration mass agree with raw controls
