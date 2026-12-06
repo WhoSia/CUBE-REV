@@ -34,6 +34,8 @@ on:
       - scripts/cuberev-observation/audit_r030_neighborhood.cpp
       - scripts/cuberev-observation/audit_r030_guarded_rollout.mjs
       - scripts/cuberev-observation/audit_r030_landmark_index.mjs
+      - scripts/cuberev-observation/audit_r030_learned_ranker.mjs
+      - scripts/cuberev-observation/r030_learned_ranker_receipt.json
       - scripts/cuberev-observation/audit_r030_relative_retrieval.mjs
       - scripts/cuberev-observation/r030_retrieval_index_receipt.jsonl
       - scripts/cuberev-observation/r030_guarded_rollout_receipt.jsonl
@@ -215,3 +217,16 @@ jobs:
             node audit_r030_relative_retrieval.mjs
           } | tee /tmp/retrieval-index.jsonl
           diff -u r030_retrieval_index_receipt.jsonl /tmp/retrieval-index.jsonl
+  learned-ranker-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce learned ranking and exact recall
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          node audit_r030_learned_ranker.mjs > /tmp/learned-ranker.json
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const a=JSON.parse(fs.readFileSync("/tmp/learned-ranker.json","utf8")), b=JSON.parse(fs.readFileSync("r030_learned_ranker_receipt.json","utf8")); for(const k of ["train","trainAnchors","epochs","results"])assert.deepEqual(a[k],b[k]); assert(a.after[0]<a.before[0]&&a.after[1]<a.before[1]); console.log(JSON.stringify(a.results));'

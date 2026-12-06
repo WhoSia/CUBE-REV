@@ -651,6 +651,10 @@ Language direction: Lean proof-first, Rust/C++ independent algorithms, JS regres
 
 [Comparison and proof](papers/0.30/20261207_LANDMARK_AND_GROUP_RETRIEVAL.md): 80-coordinate projected landmark embedding is an admissible L-infinity lower bound; custom k-d tree exact range search + relative reranking retains all true neighbors, but bounded16/64-leaf traversal has low recall. Corpus46733, eight omitted depth4 and eight depth5 queries, radii2/3. At radius3, exact truth697, landmark survivors558742, relative PDB forward899, forward+inverse731, all true retained. Translation-hash retrieval requires only reusable B_r and corpus membership:4192/56032 probes at radii2/3 for16 queries vs747728 scan candidates. Counts are not time speedups. Two standalone JS scripts and exact JSONL receipt, no HNSW or neural training. Previous guarded rollout CI47703436527 succeeded. New retrieval CI pending; no release promotion.
 
+### Learned proximity ranking (2026-12-07 KST)
+
+[Proof boundary and benchmark](papers/0.30/20261207_LEARNED_PROXIMITY_RANKING.md), [training/replay](scripts/cuberev-observation/audit_r030_learned_ranker.mjs): 4096 exact relative triplets with disjoint absolute training and evaluation states, 12 epochs, nonnegative weighted distance and 8-hidden-unit neural pairwise ranker. 32 held-out queries, 46733 corpus, 1109 true radius3 neighbor occurrences. At K64/256/1024 landmark recovers233/406/595, neural163/372/739, equal rank fusion254/501/758. New depth5 cohort confirms fusion vs landmark but neural alone leads at K1024 there. Full scan/sort, output budget not runtime, no ANN or integrated rollout. Exact group search and PDB bounds remain correctness layer. Previous retrieval CI47704137606 passed; new training replay CI pending. No version promotion.
+
 ## Reproduce
 
 Use Lean 4.34.1 (pinned by the package) and Python 3:
