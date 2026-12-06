@@ -1,0 +1,17 @@
+shells=1,18,243,3240,43239, ball=46741 certs=14664 corner_pair_controls=192
+radius=1 true=19 hamming_lb_survivors=1819 pdb_lb_survivors=19
+radius=2 true=262 hamming_lb_survivors=46741 pdb_lb_survivors=262
+radius=3 true=3502 hamming_lb_survivors=46741 pdb_lb_survivors=4779
+hamming_depth3_max=32 hamming_depth4_min=12 exact_hamming_lb=238 exact_pdb_lb=45464
+nonidentity_anchor_translation=3502 PASS
+support=46741
+adaptive local=183310/46741 max=8 certified=794597/46741 max=17 nodes=12707 action_scores=5542205
+offline_fixed_greedy local=215122/46741 max=15 certified=794644/46741 max=19 nodes=15 action_scores=4615
+support=3502
+adaptive local=10321/3502 max=4 certified=59534/3502 max=17 nodes=832 action_scores=403024
+offline_fixed_greedy local=11653/3502 max=6 certified=59534/3502 max=17 nodes=6 action_scores=2791
+support=46741
+adaptive local=173193/46741 max=7 certified=794597/46741 max=17 nodes=13560 action_scores=6026345
+offline_fixed_greedy local=190308/46741 max=11 certified=794600/46741 max=18 nodes=11 action_scores=4081
+out_of_ball=24 empty_support=11 proposal_rejected=13 fallback_frames=24 in_ball_online_controls=6
+PASS: exact neighborhoods, admissible pattern bounds, conditional policies and global certificate extensions

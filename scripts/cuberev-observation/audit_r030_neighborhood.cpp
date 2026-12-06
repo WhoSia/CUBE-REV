@@ -1,0 +1,69 @@
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <queue>
+#include <set>
+#include <string>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using I=uint64_t;
+using Vec=array<int,3>;
+using State=array<unsigned char,48>; // original sticker -> current sticker position
+struct Hash {size_t operator()(const State& x) const {size_t h=1469598103934665603ULL;for(auto c:x)h=(h^c)*1099511628211ULL;return h;}};
+struct Sticker{Vec p,n;int color;};
+struct Node{State s,colors;int d,parent,move;};
+struct Cube {
+ vector<Sticker> a;vector<State> moves;vector<vector<int>> rows;State id{};
+ Cube(){for(int type:{2,3})for(int x=-1;x<=1;++x)for(int y=-1;y<=1;++y)for(int z=-1;z<=1;++z){Vec p{x,y,z};if((x!=0)+(y!=0)+(z!=0)!=type)continue;vector<int> row;for(int k=0;k<3;++k)if(p[k]){Vec n{};n[k]=p[k];row.push_back(a.size());a.push_back({p,n,2*k+(p[k]>0)});}rows.push_back(row);}assert(a.size()==48&&rows.size()==20);iota(id.begin(),id.end(),0);
+  for(int axis=0;axis<3;++axis)for(int face:{-1,1}){State m=id;for(int i=0;i<48;++i)if(a[i].p[axis]==face){auto rot=[&](Vec v){int j=(axis+1)%3,k=(axis+2)%3;int t=v[j];v[j]=-v[k];v[k]=t;return v;};auto p=rot(a[i].p),n=rot(a[i].n);auto it=find_if(a.begin(),a.end(),[&](auto& s){return s.p==p&&s.n==n;});assert(it!=a.end());m[i]=it-a.begin();}moves.push_back(m);moves.push_back(compose(m,m));moves.push_back(compose(m,moves.back()));assert(compose(m,moves.back())==id);}
+  set<State> unique(moves.begin(),moves.end());assert(unique.size()==18);
+ }
+ static State compose(const State& m,const State& s){State z{};for(int i=0;i<48;++i)z[i]=m[s[i]];return z;}
+ State colors(const State& s)const{State z{};for(int i=0;i<48;++i)z[s[i]]=a[i].color;return z;}
+};
+struct Ball{vector<Node> nodes;unordered_map<State,int,Hash> idx;};
+Ball ball(const Cube& c,int radius,const State& start){Ball b;b.nodes.push_back({start,c.colors(start),0,-1,-1});b.idx.emplace(start,0);for(size_t i=0;i<b.nodes.size();++i){auto u=b.nodes[i];if(u.d==radius)continue;for(int q=0;q<18;++q){auto s=Cube::compose(c.moves[q],u.s);int j=b.nodes.size();if(b.idx.emplace(s,j).second)b.nodes.push_back({s,c.colors(s),u.d+1,int(i),q});}}return b;}
+struct Pattern{array<int,3> ids;vector<unsigned char> dist;static int key(int a,int b,int c){return (a*48+b)*48+c;}Pattern(const Cube& cube,array<int,3> i):ids(i),dist(48*48*48,255){int k=key(i[0],i[1],i[2]);dist[k]=0;vector<int> q{k};for(size_t j=0;j<q.size();++j){int x=q[j],a=x/(48*48),b=x/48%48,c=x%48;for(auto& m:cube.moves){int y=key(m[a],m[b],m[c]);if(dist[y]==255){dist[y]=dist[x]+1;q.push_back(y);}}}}int get(const State& s)const{return dist[key(s[ids[0]],s[ids[1]],s[ids[2]])];}};
+int hamming(const State& a,const State& b){int n=0;for(int i=0;i<48;++i)n+=a[i]!=b[i];return n;}
+// Previous signed-cycle theorem, expressed in the coordinate generator's edge order.
+int certificate(const Cube& c,unsigned mask){array<int,6> h{};array<vector<pair<int,int>>,6> adj;int blank=-1,b=0;for(int i=0;i<12;++i){int u=c.a[2*i].color,v=c.a[2*i+1].color;unsigned z=mask>>(2*i)&3;if(z==3)continue;if(!z){blank=i;++b;continue;}if(z==2)swap(u,v);++h[u];adj[u].push_back({v,i});}if(b>=2)return 0;int dup=0;for(int k:h){if(k>=3)return 0;dup+=k==2;}if(dup>=2)return 0;set<unsigned> cs;for(int s=0;s<6;++s){auto dfs=[&](auto&& f,int a,unsigned seen,unsigned em)->void{for(auto [v,i]:adj[a]){unsigned x=em|(1u<<i);if(v==s){cs.insert(x);continue;}if(!(seen>>v&1))f(f,v,seen|(1u<<v),x);}};dfs(dfs,s,1u<<s,0);}if(!b){assert(dup==1);for(unsigned x:cs){if(popcount(x)%2==0)return 0;for(unsigned y:cs)if(!(x&y))return 0;}return 1;}if(!cs.empty())return 0;int u=c.a[2*blank].color,v=c.a[2*blank+1].color;if(dup)return !h[u]&&!h[v]?2:0;if(!h[u]||!h[v])return 0;int w=find(h.begin(),h.end(),0)-h.begin();assert(w<6);auto points=[&](int x){return adj[x].size()==1&&adj[x][0].first==w;};return points(u)&&points(v)?3:0;}
+vector<unsigned> certs(const Cube& c){vector<unsigned> v;array<int,4> a{};for(unsigned m=0;m<(1u<<24);++m)if(popcount(m)==17){int t=certificate(c,m);if(t){v.push_back(m);++a[t];}}assert((a==array<int,4>{0,4464,9000,1200}));return v;}
+void verify_corner_pairs(const Cube& c){array<array<set<pair<int,int>>,3>,8> sets;for(int row=12;row<20;++row){auto ids=c.rows[row];Pattern p(c,{ids[0],ids[1],ids[2]});for(int k=0;k<int(p.dist.size());++k)if(p.dist[k]!=255){array<int,3> pos{k/(48*48),k/48%48,k%48};auto where=find_if(c.rows.begin()+12,c.rows.end(),[&](auto& r){return find(r.begin(),r.end(),pos[0])!=r.end();});assert(where!=c.rows.end());int j=where-c.rows.begin()-12;array<int,3> col{};for(int i=0;i<3;++i){auto it=find(where->begin(),where->end(),pos[i]);assert(it!=where->end());col[it-where->begin()]=c.a[ids[i]].color;}for(int i=0;i<3;++i)assert(sets[j][i].emplace(col[(i+1)%3],col[(i+2)%3]).second);}}for(auto& r:sets)for(auto& s:r)assert(s.size()==24);}
+// Maximum overlap with any globally valid size-17 edge certificate; map observed positions
+// back to the original solved sticker IDs via the proposed full state.
+unsigned edge_target(const vector<unsigned>& cert,const State& s,unsigned used){unsigned rel=0;for(int i=0;i<24;++i)if(used>>s[i]&1)rel|=1u<<i;int best=-1;unsigned chosen=0;for(auto x:cert){int n=popcount(x&rel);if(n>best){best=n;chosen=x;}}unsigned mask=0;for(int i=0;i<24;++i)if(chosen>>i&1)mask|=1u<<s[i];assert(popcount(mask)==17);return mask;}
+unsigned corner_target(unsigned used){int omit=0,best=-1;for(int i=0;i<8;++i){int n=max(0,2-popcount((used>>(3*i))&7u));if(n>best){best=n;omit=i;}}unsigned target=0;for(int i=0;i<8;++i)if(i!=omit){unsigned b=(used>>(3*i))&7u;while(popcount(b)<2)b|=(~b&7u)&-(~b&7u);while(popcount(b)>2)b&=b-1;target|=b<<(3*i);}assert(popcount(target)==14);return target;}
+using Groups=vector<vector<int>>;
+struct Outcome{array<I,25> local{},certified{};I nodes=0,pairs=0;};
+void leaf(const Ball& b,int i,int t,unsigned e,unsigned c,const vector<unsigned>& cert,Outcome& out){assert(t<=24);++out.local[t];int cost=t+max(popcount(edge_target(cert,b.nodes[i].s,e)&~e),popcount(corner_target(c)&~c));assert(cost<=24);++out.certified[cost];}
+// Evaluate all 576 unused paired addresses; squared-bucket-mass criterion, deterministic tie order.
+pair<int,int> choose(const Ball& b,const Groups& gs,unsigned em,unsigned cm,Outcome& out){I best=~I(0),mxBest=~I(0);pair<int,int> q{-1,-1};for(int e=0;e<24;++e)if(!(em>>e&1))for(int c=0;c<24;++c)if(!(cm>>c&1)){I score=0,mx=0;for(auto& g:gs){if(g.size()<=1)continue;array<int,36> f{};for(int i:g)++f[6*b.nodes[i].colors[e]+b.nodes[i].colors[24+c]];for(I w:f){score+=w*w;mx=max(mx,w);}}++out.pairs;if(score<best||(score==best&&mx<mxBest)){best=score;mxBest=mx;q={e,c};}}assert(q.first>=0);return q;}
+Groups split(const Ball& b,const vector<int>& g,int e,int c){Groups parts(36);for(int i:g)parts[6*b.nodes[i].colors[e]+b.nodes[i].colors[24+c]].push_back(i);erase_if(parts,[](auto& x){return x.empty();});return parts;}
+void adaptive(const Ball& b,vector<int> g,unsigned em,unsigned cm,int t,const vector<unsigned>& cert,Outcome& out){if(g.size()==1){leaf(b,g[0],t,em,cm,cert,out);return;}assert(t<24);++out.nodes;Groups gs;gs.push_back(move(g));auto [e,c]=choose(b,gs,em,cm,out);for(auto& x:split(b,gs[0],e,c))adaptive(b,move(x),em|(1u<<e),cm|(1u<<c),t+1,cert,out);}
+Outcome fixed(const Ball& b,const vector<unsigned>& cert){Outcome out;Groups gs(1);gs[0].resize(b.nodes.size());iota(gs[0].begin(),gs[0].end(),0);unsigned em=0,cm=0;for(int t=0;!gs.empty();++t){Groups next;for(auto& g:gs)if(g.size()==1)leaf(b,g[0],t,em,cm,cert,out);else next.push_back(move(g));gs=move(next);if(gs.empty())break;assert(t<24);++out.nodes;auto [e,c]=choose(b,gs,em,cm,out);em|=1u<<e;cm|=1u<<c;for(auto& g:gs)for(auto& x:split(b,g,e,c))next.push_back(move(x));gs=move(next);}return out;}
+void report(const char* name,const Outcome& o,I n){auto stat=[&](const auto& h){I mass=0,sum=0;int maxd=0;for(int t=0;t<25;++t){mass+=h[t];sum+=t*h[t];if(h[t])maxd=t;}assert(mass==n);cout<<sum<<'/'<<mass<<" max="<<maxd;};cout<<name<<" local=";stat(o.local);cout<<" certified=";stat(o.certified);cout<<" nodes="<<o.nodes<<" action_scores="<<o.pairs<<'\n';}
+// A local proposal is never accepted without verifying a complete global certificate.
+// In simulation all responses come from the supplied legal state. Empty candidate set
+// or disagreement enters a distinct-address complete-read fallback.
+struct Recovery{int frames;int reason;};
+Recovery recover(const Cube& cube,const Ball& b,const State& target,const vector<unsigned>& cert){const auto actual=cube.colors(target);unsigned em=0,cm=0;int t=0;vector<int> g(b.nodes.size());iota(g.begin(),g.end(),0);Outcome dummy;auto read=[&](int e,int c){assert(!(em>>e&1)&&!(cm>>c&1));em|=1u<<e;cm|=1u<<c;++t;};auto first=[](unsigned x){assert(x);return int(countr_zero(x));};constexpr unsigned full=(1u<<24)-1;
+ while(g.size()>1){Groups gs{g};auto [e,c]=choose(b,gs,em,cm,dummy);read(e,c);erase_if(g,[&](int i){return b.nodes[i].colors[e]!=actual[e]||b.nodes[i].colors[24+c]!=actual[24+c];});}
+ int reason=1;if(g.size()==1){const auto& x=b.nodes[g[0]];unsigned et=edge_target(cert,x.s,em),ct=corner_target(cm);while((et&~em)||(ct&~cm)){int e=first((et&~em)?et&~em:full&~em),c=first((ct&~cm)?ct&~cm:full&~cm);read(e,c);if(x.colors[e]!=actual[e]||x.colors[24+c]!=actual[24+c]){reason=2;break;}}if(reason!=2){assert(x.s==target);return {t,0};}}
+ while(t<24){read(first(full&~em),first(full&~cm));}assert(em==full&&cm==full);return {t,reason};}
+int parse(const string& s){if(s.empty()||s.size()>2)return -1;string faces="LRDUBF";auto f=faces.find(s[0]);if(f==string::npos)return -1;int k=f%2?2:0;if(s.size()==2){if(s[1]=='2')k=1;else if(s[1]=='\'')k=2-k;else return -1;}return 3*int(f)+k;}
+string name(int q){string x(1,"LRDUBF"[q/3]);int k=q%3;if(k==1)x+='2';else if(k!=(q/3%2?2:0))x+='\'';return x;}
+int neighbors(const Cube& c,int argc,char** argv){if(argc<4)return 2;int radius=stoi(argv[2]),limit=stoi(argv[3]);if(radius<0||radius>4||limit<0)return 2;State start=c.id;for(int i=4;i<argc;++i){int q=parse(argv[i]);if(q<0)return 2;start=Cube::compose(c.moves[q],start);}auto b=ball(c,radius,start);cout<<"total="<<b.nodes.size()<<" (includes anchor)\n";for(int i=1;i<int(b.nodes.size())&&i<=limit;++i){auto& x=b.nodes[i];vector<int> path;for(int j=i;b.nodes[j].parent>=0;j=b.nodes[j].parent)path.push_back(b.nodes[j].move);reverse(path.begin(),path.end());cout<<"distance="<<x.d<<" moves=";for(int q:path)cout<<name(q)<<' ';cout<<" colors=";for(auto v:x.colors)cout<<"LRDUBF"[v];cout<<'\n';}return 0;}
+int main(int argc,char** argv){Cube c;if(argc>1){try{if(string(argv[1])=="--neighbors")return neighbors(c,argc,argv);}catch(const exception&){return 2;}return 2;}auto cert=certs(c);verify_corner_pairs(c);auto b=ball(c,4,c.id);array<I,5> shells{};set<State> colorStates;for(auto& x:b.nodes){++shells[x.d];assert(colorStates.insert(x.colors).second);if(x.parent>=0)assert(Cube::compose(c.moves[x.move],b.nodes[x.parent].s)==x.s);}assert((shells==array<I,5>{1,18,243,3240,43239}));cout<<"shells=";for(I x:shells)cout<<x<<',';cout<<" ball="<<b.nodes.size()<<" certs="<<cert.size()<<" corner_pair_controls=192\n";
+ vector<Pattern> pdb;for(int i=0;i<20;++i)pdb.emplace_back(c,array<int,3>{c.rows[i][0],c.rows[(i+7)%20][0],c.rows[(i+13)%20][0]});array<array<I,5>,5> histH{},histP{};array<I,5> exactH{},exactP{};int min4=49,max3=0;for(auto& x:b.nodes){int h=(hamming(x.colors,b.nodes[0].colors)+19)/20;int p=0;for(auto& a:pdb)p=max(p,a.get(x.s));p=max(p,h);assert(h<=x.d&&p<=x.d);++histH[x.d][h];++histP[x.d][p];exactH[x.d]+=h==x.d;exactP[x.d]+=p==x.d;if(x.d==4)min4=min(min4,hamming(x.colors,b.nodes[0].colors));if(x.d==3)max3=max(max3,hamming(x.colors,b.nodes[0].colors));}for(int r=1;r<=3;++r){I good=0,h=0,p=0;for(int d=0;d<=4;++d){if(d<=r)good+=shells[d];for(int k=0;k<=r;++k){h+=histH[d][k];p+=histP[d][k];}}cout<<"radius="<<r<<" true="<<good<<" hamming_lb_survivors="<<h<<" pdb_lb_survivors="<<p<<'\n';}cout<<"hamming_depth3_max="<<max3<<" hamming_depth4_min="<<min4<<" exact_hamming_lb="<<accumulate(exactH.begin(),exactH.end(),I(0))<<" exact_pdb_lb="<<accumulate(exactP.begin(),exactP.end(),I(0))<<'\n';
+ // A different, nonidentity anchor. Verify the group-relative translation, rather than
+ // assuming solved-reference Hamming features hold for arbitrary scrambles.
+ State anchor=c.id;for(int q:{0,7,15,4,11,3})anchor=Cube::compose(c.moves[q],anchor);auto b2=ball(c,3,anchor);assert(b2.nodes.size()==3502);State inv{};for(int i=0;i<48;++i)inv[anchor[i]]=i;for(auto& x:b2.nodes){auto rel=Cube::compose(x.s,inv);auto it=b.idx.find(rel);assert(it!=b.idx.end()&&b.nodes[it->second].d==x.d);}cout<<"nonidentity_anchor_translation="<<b2.nodes.size()<<" PASS\n";
+ auto b3=ball(c,4,anchor);assert(b3.nodes.size()==46741);for(auto& x:b3.nodes){auto rel=Cube::compose(x.s,inv);assert(b.idx.contains(rel)&&b.nodes[b.idx.at(rel)].d==x.d);}for(auto* bb:{&b,&b2,&b3}){vector<int> g(bb->nodes.size());iota(g.begin(),g.end(),0);Outcome a;adaptive(*bb,move(g),0,0,0,cert,a);auto f=fixed(*bb,cert);cout<<"support="<<bb->nodes.size()<<'\n';report("adaptive",a,bb->nodes.size());report("offline_fixed_greedy",f,bb->nodes.size());}
+ array<int,3> cases{};int tested=0;for(size_t j=3502;j<b.nodes.size()&&tested<24;j+=1571){for(int q=0;q<18;++q){auto target=Cube::compose(c.moves[q],b.nodes[j].s);if(b.idx.contains(target))continue;auto x=recover(c,b,target,cert);assert(x.reason&&x.frames==24);++cases[x.reason];++tested;break;}}assert(tested==24);for(int j:{0,1,18,262,3502,46740}){auto x=recover(c,b,b.nodes[j].s,cert);assert(x.reason==0&&x.frames==17);}cout<<"out_of_ball="<<tested<<" empty_support="<<cases[1]<<" proposal_rejected="<<cases[2]<<" fallback_frames=24 in_ball_online_controls=6\n";cout<<"PASS: exact neighborhoods, admissible pattern bounds, conditional policies and global certificate extensions\n";
+}

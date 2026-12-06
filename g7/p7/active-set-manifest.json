@@ -1205,6 +1205,7 @@
     "scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs",
     "scripts/cuberev-observation/audit_r030_hybrid_policy.mjs",
     "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
+    "scripts/cuberev-observation/audit_r030_neighborhood.cpp",
     "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
     "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
     "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
@@ -1339,6 +1340,7 @@
     "scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt",
     "scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt",
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
+    "scripts/cuberev-observation/r030_neighborhood_receipt.txt",
     "scripts/cuberev-observation/r030_online_greedy_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_forest_receipt.txt",
@@ -6283,5 +6285,13 @@
       "scripts/cuberev-observation/audit_r030_hybrid_policy.mjs"
     ],
     "scope": "Hybrid residual policy replay and application note; inherited normalized oracle; no version promotion."
+  },
+  "active_set_reconciliation_20261207_r030_neighborhood": {
+    "source_head": "c06f25a4d4293c863c989e53731786c67d0333a7",
+    "registered": [
+      "scripts/cuberev-observation/audit_r030_neighborhood.cpp",
+      "scripts/cuberev-observation/r030_neighborhood_receipt.txt"
+    ],
+    "scope": "Exact local reversible state graph, pattern-database distance filter, and global certificate extension audit."
   }
 }
