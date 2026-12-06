@@ -917,6 +917,7 @@
     "papers/0.30/20261207_CONNECTED_GRAPH_CERTIFICATES_AND_HARDNESS_BOUNDARY.md",
     "papers/0.30/20261207_CYCLE_RANK_CERTIFICATES_AND_FPT_COUNTING.md",
     "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
+    "papers/0.30/20261207_VERTEX_COVER_GLOBAL_COST_BOUND.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
     "scripts/cube/simple-face-word-normal-form.mjs",
@@ -1209,6 +1210,7 @@
     "scripts/cuberev-observation/audit_r030_terminal_forest_counts.cpp",
     "scripts/cuberev-observation/audit_r030_two_block.cpp",
     "scripts/cuberev-observation/audit_r030_typeI_cycle_forest.cpp",
+    "scripts/cuberev-observation/audit_r030_vertex_cover_bound.mjs",
     "scripts/cuberev-observation/audit_r10_physical_feedback_lift.py",
     "scripts/cuberev-observation/audit_r11_corner13_collision_witness.py",
     "scripts/cuberev-observation/audit_r11_corner13_with_parity.py",
@@ -6253,5 +6255,13 @@
       "scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs"
     ],
     "scope": "Written general graph theorem, parameterized residual counting proof and global forest extreme controls."
+  },
+  "active_set_reconciliation_20261207_r030_vertex_cover": {
+    "source_head": "38438e58a8d5e1e001cc715e06c05e5f7a9692ca",
+    "registered": [
+      "papers/0.30/20261207_VERTEX_COVER_GLOBAL_COST_BOUND.md",
+      "scripts/cuberev-observation/audit_r030_vertex_cover_bound.mjs"
+    ],
+    "scope": "Graph vertex-cover lower-bound proof and small normalized/literal threshold controls."
   }
 }
