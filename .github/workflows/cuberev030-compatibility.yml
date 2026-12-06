@@ -32,6 +32,8 @@ on:
       - scripts/cuberev-observation/r030_online_greedy_receipt.txt
       - scripts/cuberev-observation/audit_r030_hybrid_policy.mjs
       - scripts/cuberev-observation/audit_r030_neighborhood.cpp
+      - scripts/cuberev-observation/audit_r030_guarded_rollout.mjs
+      - scripts/cuberev-observation/r030_guarded_rollout_receipt.jsonl
       - scripts/cuberev-observation/r030_neighborhood_receipt.txt
       - scripts/cuberev-observation/r030_connected_graph_receipt.txt
       - scripts/cuberev-observation/audit_r030_certificate_gaps.mjs
@@ -177,3 +179,20 @@ jobs:
           /tmp/neighborhood --neighbors 2 4 R U "F'" | tee /tmp/neighborhood-cli.txt
           grep -Fx 'total=262 (includes anchor)' /tmp/neighborhood-cli.txt
           test "$(grep -c '^distance=1 moves=' /tmp/neighborhood-cli.txt)" = 4
+  guarded-rollout-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay raw guarded rollout and mixed-prior controls
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          {
+            node audit_r030_guarded_rollout.mjs
+            node audit_r030_guarded_rollout.mjs --mixed
+            node audit_r030_guarded_rollout.mjs --scrambled
+          } | tee /tmp/rollout.jsonl
+          diff -u r030_guarded_rollout_receipt.jsonl /tmp/rollout.jsonl
