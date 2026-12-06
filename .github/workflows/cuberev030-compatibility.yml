@@ -31,6 +31,8 @@ on:
       - scripts/cuberev-observation/plan_r030_online_greedy.cpp
       - scripts/cuberev-observation/r030_online_greedy_receipt.txt
       - scripts/cuberev-observation/audit_r030_hybrid_policy.mjs
+      - scripts/cuberev-observation/audit_r030_neighborhood.cpp
+      - scripts/cuberev-observation/r030_neighborhood_receipt.txt
       - scripts/cuberev-observation/r030_connected_graph_receipt.txt
       - scripts/cuberev-observation/audit_r030_certificate_gaps.mjs
       - .github/workflows/cuberev030-compatibility.yml
@@ -158,3 +160,20 @@ jobs:
           /tmp/planner --audit | tee /tmp/planner-receipt.txt
           diff -u r030_online_greedy_receipt.txt /tmp/planner-receipt.txt
           node audit_r030_hybrid_policy.mjs audit_r030_certificate_gaps.mjs
+  neighborhood-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact neighborhood, PDB and certificate-graft replay
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror audit_r030_neighborhood.cpp -o /tmp/neighborhood
+          /tmp/neighborhood | tee /tmp/neighborhood.txt
+          diff -u r030_neighborhood_receipt.txt /tmp/neighborhood.txt
+          /tmp/neighborhood --neighbors 2 4 R U "F'" | tee /tmp/neighborhood-cli.txt
+          grep -Fx 'total=262 (includes anchor)' /tmp/neighborhood-cli.txt
+          test "$(grep -c '^distance=1 moves=' /tmp/neighborhood-cli.txt)" = 4
