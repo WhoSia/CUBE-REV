@@ -1,0 +1,6 @@
+vertices=2 connected=1 forests=1 disconnected_forests=0 raw_states=1
+vertices=3 connected=4 forests=3 disconnected_forests=0 raw_states=36
+vertices=4 connected=38 forests=19 disconnected_forests=3 raw_states=37836
+vertices=5 connected=672 forests=155 disconnected_forests=30 raw_states=43881360
+graphs=748 connected=715 cyclic_connected=570 forests=178 disconnected_forests=33 raw_states=43919233
+PASS: raw signed observations and constructive masks agree

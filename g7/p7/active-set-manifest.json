@@ -1192,6 +1192,7 @@
     "scripts/cuberev-observation/audit_r030_certificate_and_error_frontier.mjs",
     "scripts/cuberev-observation/audit_r030_certificate_gaps.mjs",
     "scripts/cuberev-observation/audit_r030_certificate_obstruction.cpp",
+    "scripts/cuberev-observation/audit_r030_connected_graph.cpp",
     "scripts/cuberev-observation/audit_r030_deadline_first.mjs",
     "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
     "scripts/cuberev-observation/audit_r030_fixed_certificate_masks.cpp",
@@ -1324,6 +1325,7 @@
     "scripts/cuberev-observation/physical_set_cover.py",
     "scripts/cuberev-observation/r030_binary_conflict_receipt.txt",
     "scripts/cuberev-observation/r030_certificate_obstruction_receipt.txt",
+    "scripts/cuberev-observation/r030_connected_graph_receipt.txt",
     "scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt",
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
@@ -6213,5 +6215,13 @@
       "scripts/cuberev-observation/audit_r030_deadline_first.mjs"
     ],
     "scope": "Deadline-first objective, delayed sign and literature boundary; same inherited action recurrence, no proof promotion."
+  },
+  "active_set_reconciliation_20261207_r030_connected_graph": {
+    "source_head": "9a4c1ae152be2d48263a6ff60bbb2228da5770d9",
+    "registered": [
+      "scripts/cuberev-observation/audit_r030_connected_graph.cpp",
+      "scripts/cuberev-observation/r030_connected_graph_receipt.txt"
+    ],
+    "scope": "Independent literal signed-state enumeration and linear spanning-tree witness check; no change to accepted physical theorem."
   }
 }
