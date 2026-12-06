@@ -21,6 +21,8 @@ on:
       - scripts/cuberev-observation/r030_fixed_certificate_masks_receipt.txt
       - scripts/cuberev-observation/audit_r030_two_block.cpp
       - scripts/cuberev-observation/r030_two_block_receipt.txt
+      - scripts/cuberev-observation/audit_r030_deadline_first.mjs
+      - scripts/cuberev-observation/audit_r030_certificate_gaps.mjs
       - .github/workflows/cuberev030-compatibility.yml
   workflow_dispatch:
 permissions:
@@ -91,3 +93,19 @@ jobs:
           g++ -std=c++20 -O2 -Wall -Wextra -Werror audit_r030_two_block.cpp -o /tmp/two-block
           /tmp/two-block | tee /tmp/two-block.txt
           diff -u r030_two_block_receipt.txt /tmp/two-block.txt
+  deadline-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact deadline-first and sign clock controls
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 14 17
+          node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 16 17 --character
+          node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 17 17 --character
+          node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 14 19
+          node audit_r030_deadline_first.mjs audit_r030_certificate_gaps.mjs 14 19 --character
