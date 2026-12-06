@@ -919,6 +919,7 @@
     "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
     "papers/0.30/20261207_EXECUTABLE_OBSERVATION_POLICY.md",
     "papers/0.30/20261207_GUARDED_NEIGHBORHOOD_ROLLOUT.md",
+    "papers/0.30/20261207_LANDMARK_AND_GROUP_RETRIEVAL.md",
     "papers/0.30/20261207_NEIGHBORHOOD_RETRIEVAL_AND_CERTIFIED_RECOVERY.md",
     "papers/0.30/20261207_VERTEX_COVER_GLOBAL_COST_BOUND.md",
     "scripts/cube/full-notation-normal-form.mjs",
@@ -1207,9 +1208,11 @@
     "scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs",
     "scripts/cuberev-observation/audit_r030_guarded_rollout.mjs",
     "scripts/cuberev-observation/audit_r030_hybrid_policy.mjs",
+    "scripts/cuberev-observation/audit_r030_landmark_index.mjs",
     "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
     "scripts/cuberev-observation/audit_r030_neighborhood.cpp",
     "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
+    "scripts/cuberev-observation/audit_r030_relative_retrieval.mjs",
     "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
     "scripts/cuberev-observation/audit_r030_synchronous_scramble.mjs",
     "scripts/cuberev-observation/audit_r030_terminal_cycle_structure.cpp",
@@ -1346,6 +1349,7 @@
     "scripts/cuberev-observation/r030_lexicographic_frozen_paths_receipt.json",
     "scripts/cuberev-observation/r030_neighborhood_receipt.txt",
     "scripts/cuberev-observation/r030_online_greedy_receipt.txt",
+    "scripts/cuberev-observation/r030_retrieval_index_receipt.jsonl",
     "scripts/cuberev-observation/r030_terminal_cycle_receipt.txt",
     "scripts/cuberev-observation/r030_terminal_forest_receipt.txt",
     "scripts/cuberev-observation/r030_two_block_receipt.txt",
@@ -6313,5 +6317,15 @@
       "scripts/cuberev-observation/r030_guarded_rollout_receipt.jsonl"
     ],
     "scope": "Raw neighborhood-guided rollout, hard cap guard and exact mixed-prior controls."
+  },
+  "active_set_reconciliation_20261207_r030_retrieval_index": {
+    "source_head": "9931c11b63ad713cc892f7babd03076df4611dc1",
+    "registered": [
+      "papers/0.30/20261207_LANDMARK_AND_GROUP_RETRIEVAL.md",
+      "scripts/cuberev-observation/audit_r030_landmark_index.mjs",
+      "scripts/cuberev-observation/audit_r030_relative_retrieval.mjs",
+      "scripts/cuberev-observation/r030_retrieval_index_receipt.jsonl"
+    ],
+    "scope": "Fixed landmark range index and relative group retrieval comparison, held-out queries and exact controls."
   }
 }
