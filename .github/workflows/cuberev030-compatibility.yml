@@ -36,6 +36,11 @@ on:
       - scripts/cuberev-observation/audit_r030_landmark_index.mjs
       - scripts/cuberev-observation/audit_r030_learned_ranker.mjs
       - scripts/cuberev-observation/audit_r030_learned_rollout.mjs
+      - scripts/cuberev-observation/audit_r030_action_labels.mjs
+      - scripts/cuberev-observation/audit_r030_action_shortlist.mjs
+      - scripts/cuberev-observation/audit_r030_sliding_transfer.mjs
+      - scripts/cuberev-observation/r030_action_shortlist_receipt.json
+      - scripts/cuberev-observation/r030_sliding_transfer_receipt.json
       - scripts/cuberev-observation/r030_learned_rollout_receipt.json
       - scripts/cuberev-observation/r030_learned_ranker_receipt.json
       - scripts/cuberev-observation/audit_r030_relative_retrieval.mjs
@@ -248,3 +253,22 @@ jobs:
             for mode in learned mismatch oracle; do node audit_r030_learned_rollout.mjs "$mode" --scrambled; done
           } > /tmp/learned-rollout.jsonl
           node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const a=fs.readFileSync("/tmp/learned-rollout.jsonl","utf8").trim().split("\n").map(JSON.parse), b=JSON.parse(fs.readFileSync("r030_learned_rollout_receipt.json","utf8")); assert.equal(a.length,b.length); for(let i=0;i<a.length;i++){for(const k of Object.keys(b[i]))if(!["weights","before","after"].includes(k))assert.deepEqual(a[i][k],b[i][k]);assert(a[i].after<a[i].before);} console.log("Six learned-rollout controls passed");'
+  application-portfolio-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Learned action shortlist controls
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          node audit_r030_action_shortlist.mjs audit_r030_action_labels.mjs > /tmp/action-shortlist.json
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const a=JSON.parse(fs.readFileSync("/tmp/action-shortlist.json","utf8")), b=JSON.parse(fs.readFileSync("r030_action_shortlist_receipt.json","utf8")); for(const k of ["trainRecords","testRecords","pairs","anchorStats","reports"])assert.deepEqual(a[k],b[k]); console.log(JSON.stringify(a.reports));'
+      - name: Sliding puzzle orbits and exact observation correction
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          node audit_r030_sliding_transfer.mjs > /tmp/sliding-transfer.json
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const a=JSON.parse(fs.readFileSync("/tmp/sliding-transfer.json","utf8")), b=JSON.parse(fs.readFileSync("r030_sliding_transfer_receipt.json","utf8")); assert.deepEqual(a,b); console.log(JSON.stringify(a));'
