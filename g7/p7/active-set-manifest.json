@@ -915,6 +915,7 @@
     "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
     "papers/0.30/20261207_CONNECTED_GRAPH_CERTIFICATES_AND_HARDNESS_BOUNDARY.md",
+    "papers/0.30/20261207_CYCLE_RANK_CERTIFICATES_AND_FPT_COUNTING.md",
     "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
@@ -1199,6 +1200,7 @@
     "scripts/cuberev-observation/audit_r030_disconnected_cycle_rank.cpp",
     "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
     "scripts/cuberev-observation/audit_r030_fixed_certificate_masks.cpp",
+    "scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs",
     "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
     "scripts/cuberev-observation/audit_r030_prior_release_residual.mjs",
     "scripts/cuberev-observation/audit_r030_robust_cap19.mjs",
@@ -6243,5 +6245,13 @@
       "scripts/cuberev-observation/r030_disconnected_cycle_rank_receipt.txt"
     ],
     "scope": "Literal disconnected graph certificate audit and independent cycle-rank parameterized candidate counting controls."
+  },
+  "active_set_reconciliation_20261207_r030_cycle_rank_proof": {
+    "source_head": "4a48c321d1bb56de6dadb4fbd278a024c72f6e9e",
+    "registered": [
+      "papers/0.30/20261207_CYCLE_RANK_CERTIFICATES_AND_FPT_COUNTING.md",
+      "scripts/cuberev-observation/audit_r030_forest_policy_extremes.mjs"
+    ],
+    "scope": "Written general graph theorem, parameterized residual counting proof and global forest extreme controls."
   }
 }
