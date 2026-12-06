@@ -33,6 +33,9 @@ on:
       - scripts/cuberev-observation/audit_r030_hybrid_policy.mjs
       - scripts/cuberev-observation/audit_r030_neighborhood.cpp
       - scripts/cuberev-observation/audit_r030_guarded_rollout.mjs
+      - scripts/cuberev-observation/audit_r030_landmark_index.mjs
+      - scripts/cuberev-observation/audit_r030_relative_retrieval.mjs
+      - scripts/cuberev-observation/r030_retrieval_index_receipt.jsonl
       - scripts/cuberev-observation/r030_guarded_rollout_receipt.jsonl
       - scripts/cuberev-observation/r030_neighborhood_receipt.txt
       - scripts/cuberev-observation/r030_connected_graph_receipt.txt
@@ -196,3 +199,19 @@ jobs:
             node audit_r030_guarded_rollout.mjs --scrambled
           } | tee /tmp/rollout.jsonl
           diff -u r030_guarded_rollout_receipt.jsonl /tmp/rollout.jsonl
+  retrieval-index-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Landmark index and exact group-relative retrieval
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          {
+            node audit_r030_landmark_index.mjs
+            node audit_r030_relative_retrieval.mjs
+          } | tee /tmp/retrieval-index.jsonl
+          diff -u r030_retrieval_index_receipt.jsonl /tmp/retrieval-index.jsonl

@@ -647,6 +647,10 @@ Language direction: Lean proof-first, Rust/C++ independent algorithms, JS regres
 
 [Proof and application](papers/0.30/20261207_GUARDED_NEIGHBORHOOD_ROLLOUT.md), [raw replay](scripts/cuberev-observation/audit_r030_guarded_rollout.mjs). Adopt Bertsekas/Tsitsiklis/Wu rollout with a separate hard-cap guard: all possible reply children must admit baseline continuation by19, including zero-prior branches. After fixed first11, sign at14, exact raw edge pools. Solved radius2 (262 states,193 ordered prefixes,968320 global candidates) local cost4774->4620, early56->108; scrambled radius2 (260 prefixes,1348352 candidates)4565->4492, early153->224. Both cap19 on all states of audited prefix pools. Elsewhere use prior certified first-touch continuation; no claim raw greedy geometry order universally proved. Mixed weight3696 local +1 global: solved local4622 early106, conditional full pool cost17420427 vs17443320 baseline. No whole-universe average claim or native runtime/ANN integration. Exact remote blob replay three variants passed; new CI pending. Prior neighborhood CI47697843097 passed all six jobs. No release promotion.
 
+### Landmark and group-relative retrieval (2026-12-07 KST)
+
+[Comparison and proof](papers/0.30/20261207_LANDMARK_AND_GROUP_RETRIEVAL.md): 80-coordinate projected landmark embedding is an admissible L-infinity lower bound; custom k-d tree exact range search + relative reranking retains all true neighbors, but bounded16/64-leaf traversal has low recall. Corpus46733, eight omitted depth4 and eight depth5 queries, radii2/3. At radius3, exact truth697, landmark survivors558742, relative PDB forward899, forward+inverse731, all true retained. Translation-hash retrieval requires only reusable B_r and corpus membership:4192/56032 probes at radii2/3 for16 queries vs747728 scan candidates. Counts are not time speedups. Two standalone JS scripts and exact JSONL receipt, no HNSW or neural training. Previous guarded rollout CI47703436527 succeeded. New retrieval CI pending; no release promotion.
+
 ## Reproduce
 
 Use Lean 4.34.1 (pinned by the package) and Python 3:
