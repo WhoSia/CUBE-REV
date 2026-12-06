@@ -655,6 +655,10 @@ Language direction: Lean proof-first, Rust/C++ independent algorithms, JS regres
 
 [Proof boundary and benchmark](papers/0.30/20261207_LEARNED_PROXIMITY_RANKING.md), [training/replay](scripts/cuberev-observation/audit_r030_learned_ranker.mjs): 4096 exact relative triplets with disjoint absolute training and evaluation states, 12 epochs, nonnegative weighted distance and 8-hidden-unit neural pairwise ranker. 32 held-out queries, 46733 corpus, 1109 true radius3 neighbor occurrences. At K64/256/1024 landmark recovers233/406/595, neural163/372/739, equal rank fusion254/501/758. New depth5 cohort confirms fusion vs landmark but neural alone leads at K1024 there. Full scan/sort, output budget not runtime, no ANN or integrated rollout. Exact group search and PDB bounds remain correctness layer. Previous retrieval CI47704137606 passed; new training replay CI pending. No version promotion.
 
+### Learned edge proposals in observation rollout (2026-12-07 KST)
+
+[Research note](papers/0.30/20261207_LEARNED_EDGE_ROLLOUT.md), [replay](scripts/cuberev-observation/audit_r030_learned_rollout.mjs): independently trained edge-only pairwise ranker on exact relative depths3/4, evaluated on depth<=2. 32 selected first11 records per anchor, all globally feasible candidates retained for guard. Top8 rank weights8..1 vs position mismatch and true-local-support oracle comparator. 54 identity local occurrences: baseline984/9 early, mismatch980/9, learned972/17, oracle954/19. 32 scrambled local occurrences:557/19,552/24,548/28,548/28. All audited leaves cap19. Conditional benchmark, not full cube average, previous full-state neural model not deployed. No calibrated posterior or latency claim. Prior ranker CI47705915560 passed; new six-variant CI pending. No release promotion.
+
 ## Reproduce
 
 Use Lean 4.34.1 (pinned by the package) and Python 3:

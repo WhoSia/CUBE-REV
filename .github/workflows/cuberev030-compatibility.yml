@@ -35,6 +35,8 @@ on:
       - scripts/cuberev-observation/audit_r030_guarded_rollout.mjs
       - scripts/cuberev-observation/audit_r030_landmark_index.mjs
       - scripts/cuberev-observation/audit_r030_learned_ranker.mjs
+      - scripts/cuberev-observation/audit_r030_learned_rollout.mjs
+      - scripts/cuberev-observation/r030_learned_rollout_receipt.json
       - scripts/cuberev-observation/r030_learned_ranker_receipt.json
       - scripts/cuberev-observation/audit_r030_relative_retrieval.mjs
       - scripts/cuberev-observation/r030_retrieval_index_receipt.jsonl
@@ -230,3 +232,19 @@ jobs:
           set -euo pipefail
           node audit_r030_learned_ranker.mjs > /tmp/learned-ranker.json
           node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const a=JSON.parse(fs.readFileSync("/tmp/learned-ranker.json","utf8")), b=JSON.parse(fs.readFileSync("r030_learned_ranker_receipt.json","utf8")); for(const k of ["train","trainAnchors","epochs","results"])assert.deepEqual(a[k],b[k]); assert(a.after[0]<a.before[0]&&a.after[1]<a.before[1]); console.log(JSON.stringify(a.results));'
+  learned-rollout-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Learned proposal policies and exact hard-cap audit
+        working-directory: scripts/cuberev-observation
+        run: |
+          set -euo pipefail
+          {
+            for mode in learned mismatch oracle; do node audit_r030_learned_rollout.mjs "$mode"; done
+            for mode in learned mismatch oracle; do node audit_r030_learned_rollout.mjs "$mode" --scrambled; done
+          } > /tmp/learned-rollout.jsonl
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const a=fs.readFileSync("/tmp/learned-rollout.jsonl","utf8").trim().split("\n").map(JSON.parse), b=JSON.parse(fs.readFileSync("r030_learned_rollout_receipt.json","utf8")); assert.equal(a.length,b.length); for(let i=0;i<a.length;i++){for(const k of Object.keys(b[i]))if(!["weights","before","after"].includes(k))assert.deepEqual(a[i][k],b[i][k]);assert(a[i].after<a[i].before);} console.log("Six learned-rollout controls passed");'
