@@ -913,6 +913,7 @@
     "papers/0.30/20261204_LEXICOGRAPHIC_COVERAGE_AND_CERTIFICATE_COMPATIBILITY.md",
     "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md",
     "papers/0.30/20261204_TERMINAL_SIGNED_CYCLE_AND_FOREST_STRUCTURE.md",
+    "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
     "scripts/cube/simple-face-word-normal-form.mjs",
@@ -1191,6 +1192,7 @@
     "scripts/cuberev-observation/audit_r030_certificate_and_error_frontier.mjs",
     "scripts/cuberev-observation/audit_r030_certificate_gaps.mjs",
     "scripts/cuberev-observation/audit_r030_certificate_obstruction.cpp",
+    "scripts/cuberev-observation/audit_r030_deadline_first.mjs",
     "scripts/cuberev-observation/audit_r030_exact_triple_optimum.mjs",
     "scripts/cuberev-observation/audit_r030_fixed_certificate_masks.cpp",
     "scripts/cuberev-observation/audit_r030_lexicographic_frozen_paths.mjs",
@@ -6203,5 +6205,13 @@
       "papers/0.30/20261204_RESEARCH_PORTFOLIO_AND_ROTATION.md"
     ],
     "scope": "Scored research portfolio and separate prior-robustness consequence; no human experiments or version promotion."
+  },
+  "active_set_reconciliation_20261207_r030_deadline_first": {
+    "source_head": "cea0427114850bcdcef0c2c1fb18f57811f28e33",
+    "registered": [
+      "papers/0.30/20261207_DEADLINE_FIRST_AND_DELAYED_SIGN_FRONTIER.md",
+      "scripts/cuberev-observation/audit_r030_deadline_first.mjs"
+    ],
+    "scope": "Deadline-first objective, delayed sign and literature boundary; same inherited action recurrence, no proof promotion."
   }
 }
