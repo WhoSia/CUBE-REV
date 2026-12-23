@@ -64,5 +64,5 @@ The cube theorem is the instance `R_1 = 12`. If the conjecture holds, every obse
 ## Next
 
 1. Prove the upper bound: a policy with `R_1 e + o(e)` questions. The switch policy of the cube paper is the case of codes of minimum distance 3, where the cheapest answer word is a phantom.
-2. Decide whether `R_1 = R_2` always.
+2. Decide whether `R_1 = R_2` always. No difference in 267 random families with 4 to 7 hypotheses and binary or ternary questions (`python3 -I r1_r2_search.py 1 300`, about 8 minutes, receipt `r1_r2_receipt.txt`; families with more than 400 answer words are skipped).
 3. Check Spencer–Winkler, Dumitriu–Spencer (arbitrary channels) and the restricted-question literature for this formula.

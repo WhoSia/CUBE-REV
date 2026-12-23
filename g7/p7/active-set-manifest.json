@@ -1471,6 +1471,8 @@
     "scripts/cuberev-observation/replay_027_p22_shallow_bridge.py",
     "scripts/cuberev-observation/reproduce_erasure5_milp.py",
     "scripts/cuberev-observation/restricted_liar_rate/exhaustive_families.cpp",
+    "scripts/cuberev-observation/restricted_liar_rate/r1_r2_receipt.txt",
+    "scripts/cuberev-observation/restricted_liar_rate/r1_r2_search.py",
     "scripts/cuberev-observation/restricted_liar_rate/random_families.cpp",
     "scripts/cuberev-observation/restricted_liar_rate/rate_lp.py",
     "scripts/cuberev-observation/restricted_liar_rate/receipt.txt",
