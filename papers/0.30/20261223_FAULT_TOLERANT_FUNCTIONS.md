@@ -1,0 +1,63 @@
+# The Price of a Lie When Evaluating a Function
+
+CUBE-REV 0.30 · 2026-12-23 · CR-ERROR-BELIEF
+
+Status: theorem **PROVED** (written proof, no human review). The lower bound is also **FORMALLY VERIFIED**. Novelty is not established; see Literature.
+
+## Result
+
+`f` is a nonconstant function on all words `x = (x_1..x_n)` over finite alphabets. A question reads one letter and may be repeated. At most `E` answers are wrong, and wrong answers may change between repetitions. `D_E(f)` is the adaptive worst-case number of questions needed to know `f(x)`. This is the `E`-fault-tolerant query complexity of Kenyon and Yao.
+
+`FC(f,x)` is the fractional certificate complexity: the least `sum t_q` with `t >= 0` such that `sum_{q : x_q != y_q} t_q >= 1` for every `y` with `f(y) != f(x)`. `FC(f)` is the maximum over `x`. By linear programming duality it is also the largest total weight on inputs `y` with `f(y) != f(x)` such that, for every `q`, those with `y_q != x_q` weigh at most 1.
+
+**Theorem.** There is a constant `A_f` with, for every `E >= 0`,
+
+    (FC(f)+1)(E+1) - 1 <= D_E(f) <= (FC(f)+1)(E+1) + A_f.
+
+So one more allowed lie costs `FC(f)+1` questions on average. The lower bound is attained for every `E` by `AND_n`, whose known value is `n(E+1)+E`.
+
+The theorem needs `f` to be defined on all words. For a partial function the lower bound still holds with `y` restricted to the domain. The upper bound is **OPEN** there: Step 2 uses that the answer word is itself an input. Identifying one of several hypotheses is a different case, treated in `20261223_RESTRICTED_LIAR_RATE.md`.
+
+## Lower bound
+
+Take `x` and weights `a_y` attaining `FC(f)`. The adversary answers `x_q` as long as some `y` in the support stays live. The potential `sum a_y r_y`, with `r_y = E+1-` (errors of `y`), starts at `FC(f)(E+1)` and falls by at most 1 per question. Consider the first question after which no `y` would be live. At that moment every live `y` has `r_y = 1` and disagrees with the answer, so the potential is at most 1 and at least `FC(f)(E+1)-1` questions have been asked. From here on the adversary answers `v_q` for one live `v`. The input `x` still has `E+1` errors to use up, so `E+1` more questions are needed. The sum is the bound.
+
+**Lean.** `formal/030/FaultTolerantFunction.lean`, theorem `word_function_lower`. For any question type, any alphabet and any function on words: let `x` be a word, `l` a nonempty list of words with other values, `wt` integer weights and `s` an integer such that at every `q` the words of `l` that disagree with `x` weigh at most `s`. Then every strategy of depth `d` that resolves `f` against `e` changing lies satisfies `(weight + s)(e+1) <= s(d+1)`. Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`. The step from integer weights to `FC(f)` (rational optimum of a linear program) is not formalized. The upper bound is not formalized.
+
+## Upper bound
+
+The proof is the one in `20261223_RESTRICTED_LIAR_RATE.md` with a different polytope. Hypotheses are the inputs, a class is a set of inputs with equal value, and the game ends when the live inputs lie in one class. For an input `v` outside a class `A` let
+
+    P_v^A = { p >= 0 on A : sum_{y in A, y_q != v_q} p_y <= 1 for every q },   G_A = conv of the union of P_v^A over v outside A.
+
+Let `P` be the set of `z >= 0` such that `z` restricted to every class `A` is in `G_A`, and for some word `w` every question `q` has `sum_{y_q != w_q} z_y <= 1`. `P` is a finite union of polytopes and is closed under decreasing coordinates. It is bounded, because `y` differs from every `v` outside its class. Let `mu_q(z)` be the minimum over letters `b` of `sum_{y_q != b} z_y`.
+
+**Potential.** Define `B = conv P`, `V`, `C`, `K`, `F` and `T` as in that note. Steps 1 and 3 and the final count use only that `mu_q <= 1` on `P`, that `0` is in `P`, and that `F` falls by 1. They are unchanged. Step 2 must show: if inputs of two classes are live, the barycentre `c` of `T` has `mu_q(c) >= 1` for some `q`.
+
+Suppose `mu_q(c) < 1` for every `q`, and let `w_q` be a letter attaining it. **The word `w` is an input.** Since two classes are live, there is a live `z0` in a class `A` that does not contain `w`. Raise `c_{z0}` by `d = 1 - max_q mu_q(c)`. The constraints for `w` still hold. On `A` the new point lies in `P_w^A`, because `w` is outside `A`. On the other classes nothing changes, and `c` satisfies their constraints because each `G` is convex. So the new point is in `P`, and the contradiction is the same as before. Hence `D_E(f) <= R(E+1) + A_f` with `R = max { sum z : z in P }`.
+
+**`R <= FC(f)+1`.** Let `z` be in `P` with word `w` in class `A`. Let `t` be an optimal fractional certificate at `w`, so `sum t = FC(f,w)`, and put `t(S) = sum_{q in S} t_q` and `h_y = t({q : y_q != w_q})`. Then `h_y >= 1` for `y` outside `A`. Weighting the constraints of `w` by `t` gives `sum_y z_y h_y <= FC(f,w)`. It remains to show
+
+    sum_{y in A} z_y max(0, 1 - h_y) <= 1.
+
+This is linear in `z` on `A` and monotone, so it is enough to show it for `p` in `P_v^A` with `v` outside `A`. The certificate gives `t({q : v_q != w_q}) >= 1`. Choose `0 <= t' <= t`, supported on that set, with total exactly 1. If `q` is in the support and `y_q = w_q`, then `y_q != v_q`. So `t'({q : y_q != v_q}) >= 1 - t'({q : y_q != w_q}) >= 1 - h_y`. Weighting the constraints of `P_v^A` by `t'` gives `sum_y p_y max(0, 1 - h_y) <= 1`. ∎
+
+## Computation
+
+`bash scripts/cuberev-observation/fault_tolerant_function/replay.sh` (about 20 seconds).
+
+- Exact `D_E(f)` for all nonconstant boolean functions up to symmetry on 2 variables (3 functions, `E <= 20`) and 3 variables (13 functions, `E <= 6`): `D_E(f) - (FC(f)+1)(E+1)` is always `-1` or `0`. Functions on fewer variables are included.
+- `R = FC(f)+1` by linear programming on these 16 functions and on 150 random functions of 4 variables.
+- `FC` was an integer in all these cases, so a fractional value has not been tested by exact game values.
+
+## Literature
+
+- Kenyon and Yao (1990) introduced the model. Through Maharjan and Watson (2022), whose text was read by an extraction tool and not in full: they prove `D_E(f) = O(n + C(f) E)` with `C(f)` the certificate complexity, and the generic bound `D(f)(E+1)+E` is Lemma 1 there. No exact slope was reported in that extraction. The original of Kenyon and Yao has not been read.
+- `FC` and its duality are standard (Tal, ITCS 2013, Definitions 5.1 and 5.3; read through an extraction tool).
+- The searches of 2026-12-23 found no statement of the theorem. This does not establish novelty.
+
+## Next
+
+1. The constant `A_f`. Is `D_E(f) <= (FC(f)+1)(E+1) + D(f)` always true? No counterexample in the data above; not proved.
+2. Partial functions.
+3. An exact game value for a function with non-integral `FC`.
