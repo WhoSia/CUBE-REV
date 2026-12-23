@@ -100,7 +100,7 @@ An earlier version conjectured `f(r) - 1 <= D(r) <= f(r)` for every family and s
 - All binary questions on 9 hypotheses, `e = 0`: `D(0) = 4`, while `f = R = 3` (`refute_strong_form.py`).
 - The cube with `e = 2`: `D(2) = 41` by the exact optimum, while the theorem forces `R = 12` and `f = 36`.
 
-The samples that supported it had only 4 hypotheses. The two-question drop is therefore also false in general, since by induction it would give `D <= f`. Its check in `potential_steps.py` stands only for the sampled states.
+The samples that supported it had only 4 hypotheses. The two-question drop is therefore also false in general, since by induction it would give `D <= f`. Its check in `potential_steps.py` stands only for the sampled states. Those samples (1,302 states of all 42 families with 4 hypotheses, `e <= 12`; 320 states of 20 random families with 5 hypotheses, `e <= 6`; receipt `potential_steps_receipt.txt`) contain no counterexample, so the failure needs more hypotheses.
 
 ## Literature
 

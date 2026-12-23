@@ -1473,6 +1473,7 @@
     "scripts/cuberev-observation/restricted_liar_rate/bounded_potential.py",
     "scripts/cuberev-observation/restricted_liar_rate/exhaustive_families.cpp",
     "scripts/cuberev-observation/restricted_liar_rate/potential_steps.py",
+    "scripts/cuberev-observation/restricted_liar_rate/potential_steps_receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/r1_r2_receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/r1_r2_search.py",
     "scripts/cuberev-observation/restricted_liar_rate/random_families.cpp",
