@@ -1,0 +1,3 @@
+{"name":"uniform","weight":[1,1,1,1,1,1],"optimal_numerator":269,"denominator":36,"mean":7.472222222222222,"nodes":4089,"schedule":[0,1,2,3,4,5,0,1,2,3,4,5,0,1,2,3,4],"worst":17}
+{"name":"biased","weight":[9,1,1,1,1,1],"optimal_numerator":369,"denominator":84,"mean":4.392857142857143,"nodes":4089,"schedule":[0,0,0,1,2,3,4,5,1,2,3,4,5,1,2,3,4],"worst":17}
+{"uniform_policy_biased":6.059523809523809,"biased_policy_uniform":8.027777777777779,"uniform_policy_biased_regret":1.6666666666666667,"biased_policy_uniform_regret":0.5555555555555556}
