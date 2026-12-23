@@ -100,40 +100,60 @@ n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
 n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
 n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
 n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|4 Lam2 second-stage worst 6 bound 6 ok
 n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
-n6 q2 |C|5 Lam2 second-stage worst 6 bound 6 ok
-n6 q2 |C|5 Lam2 second-stage worst 6 bound 6 ok
 n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
-n7 q2 |C|9 Lam2 second-stage worst 7 bound 7 ok
-n7 q2 |C|5 Lam2 second-stage worst 7 bound 7 ok
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n7 q2 |C|6 Lam2 second-stage worst 7 bound 7 ok
+n7 q2 |C|6 Lam2 second-stage worst 7 bound 7 ok
+n7 q2 |C|5 Lam1 second-stage worst 6 bound 7 ok
+n7 q2 |C|4 Lam1 second-stage worst 6 bound 7 ok
 n7 q2 |C|3 Lam2 second-stage worst 7 bound 7 ok
-n8 q2 |C|16 Lam3 second-stage worst 8 bound 8 ok
-n8 q2 |C|16 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|18 Lam3 second-stage worst 8 bound 8 ok
 n8 q2 |C|15 Lam3 second-stage worst 8 bound 8 ok
 n8 q2 |C|7 Lam2 second-stage worst 8 bound 8 ok
-n8 q2 |C|12 Lam3 second-stage worst 8 bound 8 ok
-n8 q2 |C|14 Lam3 second-stage worst 8 bound 8 ok
-n8 q2 |C|5 Lam2 second-stage worst 8 bound 8 ok
-n8 q2 |C|10 Lam2 second-stage worst 8 bound 8 ok
-n9 q2 |C|6 Lam2 second-stage worst 8 bound 9 ok
-n9 q2 |C|12 Lam3 second-stage worst 9 bound 9 ok
+n8 q2 |C|4 Lam2 second-stage worst 8 bound 8 ok
+n8 q2 |C|9 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|7 Lam2 second-stage worst 8 bound 8 ok
+n8 q2 |C|4 Lam1 second-stage worst 8 bound 8 ok
+n8 q2 |C|10 Lam3 second-stage worst 8 bound 8 ok
+n9 q2 |C|7 Lam2 second-stage worst 9 bound 9 ok
 n9 q2 |C|10 Lam2 second-stage worst 9 bound 9 ok
-n9 q2 |C|9 Lam2 second-stage worst 9 bound 9 ok
+n9 q2 |C|6 Lam2 second-stage worst 9 bound 9 ok
 n9 q2 |C|10 Lam2 second-stage worst 9 bound 9 ok
-n6 q3 |C|5 Lam0 second-stage worst 5 bound 6 ok
-n6 q3 |C|5 Lam2 second-stage worst 6 bound 6 ok
-n6 q3 |C|9 Lam2 second-stage worst 6 bound 6 ok
-n6 q3 |C|10 Lam2 second-stage worst 6 bound 6 ok
-n7 q3 |C|5 Lam1 second-stage worst 7 bound 7 ok
-n7 q3 |C|9 Lam1 second-stage worst 7 bound 7 ok
-n7 q3 |C|3 Lam1 second-stage worst 7 bound 7 ok
+n9 q2 |C|10 Lam2 second-stage worst 9 bound 9 ok
+n9 q2 |C|5 Lam1 second-stage worst 9 bound 9 ok
+n6 q3 |C|5 Lam1 second-stage worst 6 bound 6 ok
+n6 q3 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q3 |C|5 Lam1 second-stage worst 6 bound 6 ok
+n6 q3 |C|8 Lam1 second-stage worst 6 bound 6 ok
+n6 q3 |C|6 Lam1 second-stage worst 6 bound 6 ok
+n7 q3 |C|3 Lam0 second-stage worst 4 bound 7 ok
 n7 q3 |C|3 Lam0 second-stage worst 5 bound 7 ok
-n6 q4 |C|13 Lam2 second-stage worst 6 bound 6 ok
-n6 q4 |C|13 Lam2 second-stage worst 6 bound 6 ok
-n6 q4 |C|11 Lam2 second-stage worst 6 bound 6 ok
-n6 q4 |C|12 Lam2 second-stage worst 6 bound 6 ok
-n6 q4 |C|14 Lam2 second-stage worst 6 bound 6 ok
-small codes PASS 37 (outside the hypothesis 2*Lam+2<=N: 19)
+n7 q3 |C|7 Lam2 second-stage worst 7 bound 7 ok
+n7 q3 |C|3 Lam0 second-stage worst 4 bound 7 ok
+n7 q3 |C|3 Lam0 second-stage worst 6 bound 7 ok
+n7 q3 |C|4 Lam1 second-stage worst 7 bound 7 ok
+n8 q3 |C|5 Lam0 second-stage worst 7 bound 8 ok
+n8 q3 |C|4 Lam1 second-stage worst 8 bound 8 ok
+n8 q3 |C|8 Lam1 second-stage worst 8 bound 8 ok
+n8 q3 |C|3 Lam0 second-stage worst 4 bound 8 ok
+n8 q3 |C|6 Lam0 second-stage worst 6 bound 8 ok
+n8 q3 |C|8 Lam1 second-stage worst 7 bound 8 ok
+n6 q4 |C|6 Lam1 second-stage worst 6 bound 6 ok
+n6 q4 |C|8 Lam2 second-stage worst 6 bound 6 ok
+n6 q4 |C|6 Lam1 second-stage worst 6 bound 6 ok
+n6 q4 |C|5 Lam1 second-stage worst 6 bound 6 ok
+n6 q4 |C|10 Lam2 second-stage worst 6 bound 6 ok
+n6 q4 |C|3 Lam0 second-stage worst 4 bound 6 ok
+n6 q5 |C|3 Lam0 second-stage worst 2 bound 6 ok
+n6 q5 |C|9 Lam1 second-stage worst 6 bound 6 ok
+n6 q5 |C|6 Lam1 second-stage worst 6 bound 6 ok
+n6 q5 |C|5 Lam0 second-stage worst 5 bound 6 ok
+n6 q5 |C|10 Lam1 second-stage worst 6 bound 6 ok
+n6 q5 |C|8 Lam1 second-stage worst 6 bound 6 ok
+small codes PASS 56 (outside the hypotheses: 16)
+ternary regression code: second-stage worst 6 bound 8 ok
 cube: 900 first scans (467 with a codeword within distance 1), 12 adversaries each, worst total 48 bound 48 PASS
 == finish re-evaluated after each read, instead of latched
 PASS 66 switches 7045
@@ -142,6 +162,20 @@ codes whose worst case differs: 0
 n6 q2 e2 |C|3 Lam1 tau1 worst 9 main 11 bound 12 switches 8 FAIL
 == negative control shorttail (must fail)
 n6 q2 e2 |C|6 Lam2 tau2 worst 9 main 11 bound 15 switches 18 FAIL
+== fixed_schedule
+star3+edge sign=0 e=1: optimum 8 formula 8 minimal supports 38 ok
+star3+edge sign=0 e=2: optimum 14 formula 14 minimal supports 38 ok
+star3+edge sign=0 e=3: optimum 20 formula 20 minimal supports 38 ok
+star3+edge sign=1 e=1: optimum 8 formula 8 minimal supports 38 ok
+star3+edge sign=1 e=2: optimum 14 formula 14 minimal supports 38 ok
+star3+edge sign=1 e=3: optimum 20 formula 20 minimal supports 38 ok
+paw sign=0 e=1: optimum 8 formula 8 minimal supports 38 ok
+paw sign=0 e=2: optimum 14 formula 14 minimal supports 38 ok
+paw sign=0 e=3: optimum 20 formula 20 minimal supports 38 ok
+paw sign=1 e=1: optimum 8 formula 8 minimal supports 38 ok
+paw sign=1 e=2: optimum 14 formula 14 minimal supports 38 ok
+paw sign=1 e=3: optimum 20 formula 20 minimal supports 38 ok
+PASS
 == closing_graphs
 octahedron_cube: n=12 v=6 words=6900 {"near":144,"clique":36,"matching":6144,"cover4":576} min|U|=7 non-clique min|U|=13 tau=17 uncovered budgets=[] ok
 K5: n=10 v=5 words=3040 {"near":120,"clique":30,"matching":2590,"cover4":300} min|U|=6 non-clique min|U|=11 tau=14 uncovered budgets=[] ok

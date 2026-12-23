@@ -1,0 +1,347 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,amssymb,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlist{topsep=3pt,itemsep=2pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\res}{\rho}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\D}{D}
+\title[Identifying a Rubik's Cube from unreliable readings]{Identifying a Rubik's Cube from unreliable sticker readings:\\ exact worst-case costs}
+% TODO(owner): confirm the romanised author name, affiliation and contact address before submission.
+\author{Woojun Kim}
+\date{Draft of 23 December 2026}
+\keywords{R\'enyi--Ulam games, search with lies, fault-tolerant decision trees, error-correcting codes, Rubik's Cube, formal verification}
+\subjclass[2020]{Primary 68Q17, 94B25; Secondary 05C15, 68V20, 91A46}
+\begin{document}
+\begin{abstract}
+An observer identifies the state of a Rubik's Cube by looking at one edge sticker and one corner sticker at a time. Stickers may be read again, but up to $e$ readings are wrong, and a repeated reading may be wrong in a different way or not at all. We show that the optimal adaptive strategy needs exactly
+\[ 12(e+1)+5\,\bigl((e+1)\bmod 2\bigr) \]
+readings in the worst case, for every $e\ge 1$. This equals the cost when a sticker that is read wrongly shows the same wrong colour every time, so errors that change between readings do not raise the worst case. The proof is a policy that always reads a coordinate of smallest margin and stops doing so at one precise moment. It gives an upper bound for identifying a codeword of a code of minimum distance~$3$ and length at least $6$ by coordinate queries with $e=2$ or $e\ge4$ lies, and exact costs for a family of codes built from edge-labelled graphs: if a simple graph has $n$ edges and $v$ vertices, all of degree at least~$4$, the cost is $n(e+1)$ for odd $e$ and $n(e+2)-v-1$ for even $e$. Non-adaptive schedules cost asymptotically $4/3$ times as much. The theorem on the cube for changing errors, including both bounds and the structure of the cube code, is verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In the R\'enyi--Ulam game a questioner identifies an unknown object by queries, and a bounded number of the answers may be lies; Pelc~\cite{Pelc} surveys the subject. The classical questions are arbitrary subsets of the search space. When the questions are restricted to the coordinates of an unknown word, repetition is the natural defence, and the game becomes the model of decision trees with faulty answers introduced by Kenyon and Yao~\cite{KenyonYao}: a query may be repeated, and at most $e$ answers in total are wrong, wherever the adversary chooses to put them. For Boolean functions this model has a generic upper bound $\D_0(e+1)+e$, where $\D_0$ is the cost without errors~\cite{MaharjanWatson}, and bounds of the form $O(n+Ce)$ in terms of the certificate size~$C$~\cite{KenyonYao,MaharjanWatson}. Exact values are known for very few natural problems.
+
+We determine the exact cost for a natural identification problem with a large and irregular set of objects: the $4.3\cdot10^{19}$ reachable states of the $3\times3\times3$ Rubik's Cube. In one \emph{frame} the observer sees one edge sticker and one corner sticker of their choice. The observer knows which states are reachable, chooses each frame after seeing the previous readings, and must name the state with certainty although up to $e$ readings are wrong. The bound $e$ always counts readings: a wrong answer that is repeated counts again.
+
+\begin{theorem}\label{thm:cube}
+Let $e\ge1$. The least number of frames that identifies every reachable state of the Rubik's Cube in the worst case, when at most $e$ readings are wrong, is
+\[ L(e)=12(e+1)+5\,\bigl((e+1)\bmod2\bigr). \]
+This holds whether errors are counted per sticker or per frame, and whether or not a wrong reading must be repeated when the same sticker is read again.
+\end{theorem}
+
+So one error costs $24$ frames, two cost $41$, three cost $48$, and in the long run each further error costs $12$ frames. For comparison, the generic bound has slope at least $18$, since $\D_0\ge17$ by the argument of Section~\ref{sec:lower}. Table~\ref{tab:values} lists the first values.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+wrong readings $e$ & 1&2&3&4&5&6&7&8&9&10\\
+\midrule
+adaptive (Theorem~\ref{thm:cube}) & 24&41&48&65&72&89&96&113&120&137\\
+fixed schedule (Theorem~\ref{thm:fixed}) & 24&46&68&72&94&116&120&142&164&168\\
+\bottomrule
+\end{tabular}
+\caption{Worst-case number of frames for the cube.}\label{tab:values}
+\end{table}
+
+The edges of the cube form the octahedron: colours are vertices, and an edge cubie joins two of them. The result is a case of a theorem on graphs. Let $G$ be a simple graph with $n$ edges. A \emph{labelling} assigns the edges of $G$ bijectively to $n$ rows, and writes the two end vertices (colours) of each edge into the two cells of its row in one of two orders. We require that the number of rows in reversed order is even and that the sign of the permutation is known. The observer reads cells.
+
+\begin{theorem}\label{thm:graph}
+Let $G$ be a simple graph with $n$ edges and $v$ non-isolated vertices, each of degree at least $4$. For every $e\ge1$ the worst-case adaptive cost of identifying a labelling with at most $e$ wrong readings is
+\[ n(e+1)\ \text{ for odd } e,\qquad n(e+2)-v-1\ \text{ for even } e, \]
+both for errors that may change between readings of a cell and for errors that repeat whenever the cell is read.
+\end{theorem}
+
+The lower bounds come from a \emph{phantom}, a word that is not a labelling but lies next to many (Section~\ref{sec:lower}). The new part is the upper bound for changing errors. Section~\ref{sec:policy} gives a policy for arbitrary codes of minimum distance $3$. It keeps the most frequent answer at every coordinate and reads where the lead is smallest. If this rule is followed to the end it loses a few readings. The remedy is to leave it at the moment when all leads are equal to $\floor{e/2}$: then at most one error is left, every surviving codeword is at distance exactly $2$ from the word of leading answers, and the rest is a small covering problem.
+
+\subsection*{Verification}
+Theorem~\ref{thm:cube} for changing errors, with errors counted per sticker or per frame, is proved in Lean~4 without external libraries; Section~\ref{sec:formal} states exactly what was verified. The remaining theorems are proved on paper only.
+
+\subsection*{Related work}
+Besides the literature surveyed in~\cite{Pelc}, exact query learning with a bounded number of non-persistent errors has been studied for hidden partitions by DePavia, Medrano Mart\'in del Campo and Tani~\cite{Partitions}, where a gap remains between the bounds. Maharjan and Watson~\cite{MaharjanWatson} give an algorithm that computes the optimal fault-tolerant depth of a Boolean function from its truth table; the state space here is far outside its reach. We found no earlier exact result for the cube or for the graph codes of Theorem~\ref{thm:graph}, but our search was limited to the sources cited here and to web searches.
+
+\section{Model and two finishing moves}\label{sec:model}
+
+Let $\Sigma$ be a finite alphabet and $C\subseteq\Sigma^N$ a code, a set of words. A strategy reads coordinates one at a time, each choice depending on the previous answers. The \emph{error} of a codeword $x$ after some readings is the number of answers that differ from the entry of $x$ at the coordinate read. A codeword is \emph{live} if its error is at most $e$, and its \emph{residual} $\res(x)$ is $e$ minus its error. A strategy succeeds if at most one codeword is live when it stops, whatever the answers were. Errors may change between readings of a coordinate; for \emph{stationary} errors all readings of a coordinate give the same answer, and each wrong reading still counts towards~$e$. Every strategy for changing errors also handles stationary ones, so upper bounds are proved for the former and lower bounds for the latter.
+
+We write $d$ for the Hamming distance, and \emph{support} of $x$ relative to $w$ for the set of coordinates where they differ.
+
+\begin{lemma}[Scan]\label{lem:scan}
+Let $\ell$ be a list of coordinates, repetitions allowed. If every two live codewords $x\ne y$ differ at more than $\res(x)+\res(y)$ entries of $\ell$, then reading $\ell$ leaves at most one live codeword.
+\end{lemma}
+\begin{proof}
+At an entry where $x$ and $y$ differ, the answer contradicts at least one of them.
+\end{proof}
+
+\begin{lemma}[Duel]\label{lem:duel}
+If $x_1,\dots,x_s$ are the live codewords, at most $\sum_i(\res(x_i)+1)-1$ further readings suffice.
+\end{lemma}
+\begin{proof}
+While two codewords are live, read a coordinate where they differ. The answer contradicts one of them and lowers $\sum(\res+1)$, taken over live codewords, by at least~$1$. When the sum is at most~$1$, at most one codeword is live.
+\end{proof}
+
+\section{Upper bound for codes of minimum distance three}\label{sec:policy}
+
+Let $C\subseteq\Sigma^N$ have minimum distance at least~$3$. Two parameters describe its local structure.
+
+\begin{itemize}
+\item $\Lambda$ is the largest number of codewords at distance exactly $2$ from a word that has a codeword within distance~$1$.
+\item Let $w$ be a word with no codeword within distance~$1$. A set $Z$ of coordinates \emph{closes} $w$ if at most one of the codewords at distance~$2$ from $w$ agrees with $w$ on all of $Z$. Let $\tau$ be the least number such that every such $w$ is closed by a set of size at most $\tau$.
+\end{itemize}
+Always $\tau\le N-2$: if two codewords agree with $w$ outside the same two coordinates, their distance is at most $2$ and they are equal.
+
+\begin{lemma}\label{lem:close}
+If $Z$ closes $w$, then two different codewords at distance $2$ from $w$ differ somewhere on $Z$.
+\end{lemma}
+\begin{proof}
+Suppose $x$ and $y$ agree on $Z$. By the choice of $Z$ they do not both agree with $w$ there, so some $c\in Z$ has $x_c=y_c\ne w_c$. Then $c$ lies in both supports, each support has one further element, and $d(x,y)\le2$, so $x=y$.
+\end{proof}
+
+\begin{theorem}\label{thm:code}
+Let $N\ge6$, let $e=2$ or $e\ge4$, and put $k=\floor{e/2}$. A codeword of $C$ can be identified in spite of $e$ changing errors with at most $\max(P,Q)$ readings, where
+\begin{align*}
+P&=\begin{cases}Nk+\max(\tau,5)& e \text{ even},\\ \max(Nk+N,\;Nk+8)& e\text{ odd},\end{cases}\\
+Q&=\max_{0\le K\le \floor{e/3}+1}\bigl((N-3)K+2e+2+\Lambda\,(e+3-2K)\bigr).
+\end{align*}
+\end{theorem}
+
+\subsection{The policy}
+At each coordinate $i$ keep a \emph{lead} symbol $w_i$, a most frequent answer, which changes only when another symbol becomes strictly more frequent; initially it is arbitrary. The \emph{margin} $m_i\ge0$ is the number of answers equal to $w_i$ minus the number of answers equal to the second most frequent symbol. Let $b_i$ be the number of answers at $i$ different from $w_i$, let $B=\sum b_i$, and write $m_{(1)}\le m_{(2)}\le\cdots$ for the sorted margins. Before each reading apply the first rule that fits.
+\begin{description}[leftmargin=1.5em]
+\item[S1] Some codeword is within distance $1$ of $w$, and $B+m_{(1)}+m_{(2)}+m_{(3)}>e$. Finish by a duel (Lemma~\ref{lem:duel}).
+\item[S2] No codeword is within distance $1$ of $w$, and $B+m_{(2)}+m_{(3)}>e$. Finish by reading one coordinate $c$ of smallest margin again and again.
+\item[Switch] All margins equal $k$. If $e$ is odd and $B=0$, read every coordinate once more. Otherwise read a set of at most $\tau$ coordinates that closes $w$.
+\item[Read] Read a coordinate of smallest margin.
+\end{description}
+
+\subsection{Accounting}
+A word that differs from $w$ exactly on a set $U$ has error at least
+\begin{equation}\label{eq:err}
+B+\sum_{i\in U}m_i ,
+\end{equation}
+because at $i\in U$ its entry occurred at most as often as the second most frequent symbol. The number $T$ of readings so far satisfies
+\begin{equation}\label{eq:time}
+T\le\sum_i m_i+2B ,
+\end{equation}
+since the readings at $i$ number $m_i+b_i$ plus the count of the second symbol, which is at most $b_i$. One reading either raises one margin by $1$ and leaves $B$ unchanged, or raises $B$ by $1$ and lowers one margin by at most~$1$. A change of lead is of the first kind and requires margin~$0$. As long as a smallest margin is read, $B+m_{(1)}$ and $B+m_{(1)}+m_{(2)}$ never decrease.
+
+Let $\sigma$ be a state in which the rule Read was applied. The quantities $m$ and $B$ below refer to $\sigma$, and $K$ is the largest margin seen up to $\sigma$.
+\begin{enumerate}[label=(\alph*)]
+\item\label{a} $m_{(2)}\ge K-1$. When margin $K$ first appeared, a coordinate of smallest margin $K-1$ was read, so all margins were at least $K-1$. From then on only a smallest margin is read, so at most one margin is ever below $K-1$.
+\item\label{b} $B+m_{(1)}\ge K-1$, by monotonicity from the same moment.
+\item\label{c} $B+m_{(2)}+m_{(3)}\le e$, since neither S1 nor S2 applied. If moreover a codeword is within distance~$1$ of $w$, then $B+m_{(1)}+m_{(2)}+m_{(3)}\le e$.
+\item\label{d} $K\le k$. By \ref{a} and \ref{c}, $2(K-1)\le e$, so $K\le k+1$. A margin $k+1$ can only appear by reading a coordinate of smallest margin $k$ when all margins equal $k$, but then Switch applies.
+\item\label{t} $T\le m_{(1)}+m_{(2)}+m_{(3)}+(N-3)K+2B$, by \eqref{eq:time}.
+\end{enumerate}
+By \ref{c}--\ref{t} the time is bounded as long as Read is applied, so the policy ends in one of the other rules. If one of them applies to the state reached from $\sigma$ by one reading, there are three cases.
+
+\subsection{After the switch}
+Here all margins are $k$, and $B+2k\le e$ as in \ref{c}. Hence $B=0$ if $e$ is even and $B\le1$ if $e$ is odd. For $e=2$ and $e\ge4$ we have $3k>e$. By \eqref{eq:err} words at distance at least $3$ from $w$ are dead, and a codeword within distance $1$ would have triggered S1. So all live codewords are at distance exactly $2$, with residual at most $e-B-2k$.
+
+If $e$ is odd and $B=0$, then $T\le Nk$ and residuals are at most~$1$. Codewords differ in at least $3$ places, so Lemma~\ref{lem:scan} applies to a full scan, and the total is at most $Nk+N$. If $e$ is odd and $B=1$, then $T\le Nk+2$ and residuals are $0$. By Lemmas~\ref{lem:close} and~\ref{lem:scan} the closing set suffices, and the total is at most $Nk+2+\tau\le Nk+N$. If $e$ is even, then $T\le Nk$, residuals are $0$, and the total is at most $Nk+\tau$.
+
+\subsection{After S2}
+By \eqref{eq:err} and the rule, every live codeword is at distance exactly $2$ from $w$ and has $c$ in its support. Two live codewords with the same entry at $c$ would be at distance at most $2$, so their entries at $c$ are pairwise different. By monotonicity every live codeword has residual at most $\res=e-B-m_{(1)}-m_{(2)}$, with the values at $\sigma$. By Lemma~\ref{lem:scan}, $2\res+1$ readings of $c$ suffice. Using \ref{t}, \ref{c}, \ref{b} and \ref{a}, the total is at most
+\begin{align*}
+T+1+2\res+1&\le (N-3)K+m_{(1)}+B+e+2+2(e-B-m_{(1)}-m_{(2)})\\
+&=(N-3)K+3e+2-(B+m_{(1)})-2m_{(2)}\\
+&\le(N-6)K+3e+5\ \le\ (N-6)k+3e+5 .
+\end{align*}
+This is $Nk+5$ for even $e$ and $Nk+8$ for odd $e$. By \ref{c}, $B+m_{(1)}+m_{(2)}\le e$, so $\res\ge0$.
+
+\subsection{After S1}
+Live codewords are within distance $2$ of $w$. If $w$ is a codeword, it is the only one. Otherwise exactly one codeword $u$ is at distance~$1$, and at most $\Lambda$ are at distance~$2$. We claim $B+m_{(1)}+m_{(2)}+m_{(3)}\le e$ at $\sigma$. This is \ref{c} if a codeword was within distance $1$ of the lead word of $\sigma$. If not, the last reading changed the lead word, so $m_{(1)}=0$, and \ref{c} gives the claim again. Hence $T\le(N-3)K+B+e$ by \ref{t}, and $3(K-1)\le e$ by \ref{a} and \ref{b}. By monotonicity $\res(u)\le e-B-m_{(1)}$, and $\res(y)\le e-B-m_{(1)}-(K-1)$ for a codeword $y$ at distance~$2$. By Lemma~\ref{lem:duel} the total is less than
+\[
+T+1+(e-B-m_{(1)}+1)+\Lambda(e-B-m_{(1)}-K+2)\le(N-3)K+2e+2+\Lambda(e+3-2K).
+\]
+This is at most $Q$ and completes the proof of Theorem~\ref{thm:code}. \qed
+
+\begin{remark}
+If $\Lambda<N/2-3$, then $Q$ grows more slowly than $P$, and the cost is at most $Ne/2+O(1)$. The generic bound $\D_0(e+1)+e$ has slope $\D_0+1$.
+\end{remark}
+
+\section{One and three errors}
+
+For $e=1$ a single full scan suffices, by Lemma~\ref{lem:scan}. For $e=3$ the switch fails, because a codeword at distance $3$ can be live when all margins are~$1$.
+
+\begin{proposition}\label{prop:three}
+Let $C\subseteq\Sigma^N$ have minimum distance at least $3$ and $2\Lambda+2\le N$. Suppose that every codeword $x$ has two coordinates that do not lie together in the support, relative to $x$, of any codeword at distance~$3$. Then $2N$ readings identify a codeword in spite of three changing errors.
+\end{proposition}
+\begin{proof}
+Read every coordinate once and let $w$ be the word of answers. A codeword at distance $d$ from $w$ has residual $3-d$. We show that $N$ further readings suffice.
+
+\emph{No codeword within distance $1$.} Two live codewords have residuals of sum at most $2$, and a second full scan suffices by Lemma~\ref{lem:scan}.
+
+\emph{The word $w$ is a codeword.} All other live codewords are at distance $3$ from $w$ and have residual~$0$. Let $p,q$ be the two coordinates given for $x=w$, and read all coordinates except $p$, $q$ and one more. If every answer agrees with $w$, only $w$ is live after $N-3$ readings. Otherwise let the $t$-th answer be the first that differs, say $a$ at coordinate~$i$. The other live codewords have entry $a$ at $i$ and residual~$0$. Read $i$ up to two more times. An answer other than $a$ leaves only $w$. If both answers are $a$, all residuals are~$0$. Now read the unread coordinates except $p$ and $q$; there are $N-t-2$ of them. A live codeword $y\ne w$ agrees with $w$ at the other coordinates read before, so it differs from $w$ in two unread coordinates, which are not both $p$ and $q$. Two live codewords $y,z\ne w$ agree at all coordinates read before, so they differ in at least three unread coordinates. Hence Lemma~\ref{lem:scan} applies, and the total is $t+2+(N-t-2)=N$.
+
+\emph{A codeword $u$ differs from $w$ exactly at $j$.} Then $\res(u)=2$. At most $\Lambda$ codewords are at distance $2$ from $w$; they have residual $1$ and agree with $w$ at $j$, for otherwise they would be at distance at most $2$ from $u$. The live codewords at distance $3$ have residual~$0$. Read $j$.
+
+If the answer is $a\ne w_j$, the live codewords besides $u$ are at most $\Lambda$ at distance $2$, now with residual~$0$, and those at distance $3$ with entry $a$ at $j$. If $u_j=a$, the latter are at distance $2$ from $u$ and do not exist. If $u_j\ne a$, they are at distance $2$ from the word obtained from $w$ by writing $a$ at $j$, so there are at most $\Lambda$, and $\res(u)=1$. By Lemma~\ref{lem:duel} at most $1+(1+2\Lambda)\le N$ readings suffice in the second case, and $1+(2+\Lambda)\le N$ in the first.
+
+If the answer is $w_j$, read $j$ again. If the second answer differs from $w_j$, only $u$ and the codewords at distance $2$ can be live, with residuals at most $1$ and $0$, and $2+(1+\Lambda)\le N$ readings suffice. If it is $w_j$ again, then $\res(u)=0$, and all other live codewords agree with $w$ at $j$. Since $2\Lambda+1<N$, there is a coordinate $i\ne j$ outside the supports of the codewords at distance~$2$. Read the $N-2$ coordinates other than $i$ and $j$ once. We check Lemma~\ref{lem:scan}. Two codewords at distance $2$ from $w$ agree at $i$ and $j$, so they differ in at least three of the coordinates read, and their residuals sum to~$2$. A codeword at distance $2$ and $u$ agree at $i$ and differ in at least two of these coordinates; the sum is~$1$. A codeword at distance $2$ and one at distance $3$ agree at $j$ and differ in at least two; the sum is~$1$. All other pairs have residuals $0$ and differ in at least one of these coordinates. The total is $2+(N-2)=N$.
+\end{proof}
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{Graph codes}
+Let $G$ be as in Theorem~\ref{thm:graph}. In a word $w\in V(G)^{2n}$ the \emph{partner} of a cell is the other cell of its row, and $V_c(w)$ is the set of cells whose partner shows the colour~$c$.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+Suppose that two rows of an arrangement of the edges in rows carry the edges $ac$ and $bc$. Writing $b$ for $a$ and $a$ for $b$ exchanges the two edges, reverses the sign of the permutation, and keeps the parity of the number of reversed rows.
+\end{lemma}
+\begin{proof}
+The colour $c$ keeps its cell in both rows. A row is reversed when the position of $c$ in the row differs from its position in the standard order of the edge placed there. Neither the two positions in the rows nor the two positions in the standard orders change as multisets, so the parity of the sum is unchanged.
+\end{proof}
+
+Arrange the edges of $G$ in the rows with the wrong sign and an even number of reversed rows, and call the resulting word the phantom~$w$. It is not a codeword. By Lemma~\ref{lem:exchange}, for every colour $c$ and every two cells of $V_c(w)$ there is a codeword that differs from $w$ exactly in these two cells. The sets $V_c(w)$ partition the $2n$ cells, and $|V_c(w)|=\deg c\ge4$.
+
+\begin{theorem}\label{thm:lower}
+Every strategy that identifies the labellings of $G$ in spite of $e\ge0$ stationary errors needs at least $n(e+1)$ readings for odd $e$ and at least $n(e+2)-v-1$ readings for even $e$.
+\end{theorem}
+\begin{proof}
+Answer every reading according to $w$. Let $r_i$ be the number of readings of cell $i$ when the strategy stops, and put $h=e+1$. The codeword for the pair $\{i,j\}$ has error $r_i+r_j$, so at most one pair inside the sets $V_c$ has $r_i+r_j<h$. Consider one set $V_c$ of size $d\ge4$.
+
+If all its pairs have sum at least $h$, at most one count is below $h/2$, and with its smallest partner it sums to at least~$h$. For even $h$ the total is therefore at least $dh/2$. For odd $h$, let $x$ be the smallest count. If $x\ge(h+1)/2$, the total is at least $d(h+1)/2$; otherwise the other counts are at least $h-x\ge(h+1)/2$ and the total is at least $x+(d-1)(h-x)\ge d(h+1)/2-1$.
+
+If exactly one pair has sum below $h$, one of its two counts is below $h/2$, so every other count of $V_c$ is at least $\ceil{h/2}$. Let $x$ be the smallest of these. The two counts in the pair are at least $\max(h-x,0)$, so the total is at least $2h+(d-4)x\ge 2h+(d-4)\ceil{h/2}$, that is, at least $dh/2$ for even $h$ and $d(h+1)/2-2$ for odd~$h$.
+
+At most one set contains such a pair. Summing over the $v$ sets gives $nh$ for even $h$ and $n(h+1)-v-1$ for odd~$h$.
+\end{proof}
+
+\subsection{The cube}
+The six colours are the vertices of the octahedron, the twelve edge cubies are its edges, so $n=12$, $v=6$, and all degrees are~$4$. A state is reachable if and only if the number of reversed edges is even, the sum of the corner twists is divisible by $3$, and the permutations of edges and corners have equal signs. Fix solved corners. Reachable states with solved corners are the labellings of positive sign. Answer corner readings truthfully and edge readings from a phantom. The corresponding repairs have the same corners, and each wrong edge reading counts once under either way of counting errors. Theorem~\ref{thm:lower} gives $12(e+1)$ for odd $e$ and $12(e+2)-7=12(e+1)+5$ for even~$e$.
+
+\section{Upper bounds for graphs and the cube}
+
+\subsection{Local structure of graph codes}
+
+\begin{lemma}\label{lem:graphcode}
+Let $G$ be as in Theorem~\ref{thm:graph}, with maximum degree $M$. The labelling code has minimum distance at least $3$, and $\Lambda\le M-2$.
+\end{lemma}
+\begin{proof}
+Let $x\ne y$ be labellings. Equal signs mean that the edges are permuted evenly. If no row changes its edge, at least two rows are reversed, and $d(x,y)\ge4$. Otherwise at least three rows change their edge, and $d(x,y)\ge3$ with equality only if exactly three rows change, one cell in each. Then the edges are permuted in a $3$-cycle and pairwise share a colour. In a simple graph three such edges form a star or a triangle. For a star with centre $c$, the colour $c$ keeps its cell in every row. For a triangle with colours $a,b,c$ the $3$-cycle changes the parity of the number of reversed rows: orient the triangle cyclically; in each row the replaced edge and the new edge share a colour which is the head of one and the tail of the other, so all three rows change direction. Hence only stars occur.
+
+Let $u$ be a codeword at distance $1$ from $w$, differing at cell $j$, and let $y$ be a codeword at distance $2$ from $w$. Then $d(u,y)=3$ and $y_j=w_j$. Let $c$ be the partner of $j$ in $u$. The edge that $y$ has in the row of $j$ is the edge $c\,w_j$, which is determined, and the third edge of the star is one of the remaining $\deg c-2$ edges at~$c$. The $3$-cycle, and so $y$, is determined by this edge.
+\end{proof}
+
+\begin{lemma}\label{lem:tau}
+For the code of Lemma~\ref{lem:graphcode}, $\tau\le 2n-v-1$.
+\end{lemma}
+\begin{proof}
+Let $w$ have no codeword within distance~$1$. We use $2n\ge4v$, so that $2n-v-1\ge n$.
+\begin{enumerate}[label=\arabic*.]
+\item If some row of $w$ is not an edge of $G$, its two cells close $w$, because every codeword differs from $w$ there.
+\item If two rows of $w$ contain the same edge, their four cells close $w$.
+\item Otherwise $w$ assigns every edge once. Let $x$ be a codeword at distance $2$ from $w$. Either $x$ reverses one row, and the permutation is unchanged; or $x$ changes one cell in each of two rows. In the second case neither row keeps its edge, so the two edges are exchanged. They share exactly one colour $c$, which keeps its cell in both rows, and Lemma~\ref{lem:exchange} applies: the sign is reversed, and both changed cells lie in $V_c(w)$.
+\begin{itemize}
+\item If $w$ has the correct sign, only reversals occur, and a set with one cell from every row closes $w$. It has size~$n$.
+\item If $w$ has the wrong sign, only exchanges occur. Choose one cell from each $V_c(w)$ and one further cell. These $v+1$ cells contain only one pair inside a set $V_c(w)$, so at most one codeword at distance $2$ agrees with $w$ on the other $2n-v-1$ cells. They close~$w$.\qedhere
+\end{itemize}
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+The lower bounds are Theorem~\ref{thm:lower}. Let $N=2n$. The upper bound for $e=1$ is a full scan. For $e=3$ use Proposition~\ref{prop:three}: $2\Lambda+2\le 2M-2\le 2n$, and the two cells of one row never lie together in the support of a codeword at distance~$3$. The cost is $4n$.
+
+Let $e=2$ or $e\ge4$ and use Theorem~\ref{thm:code}. For odd $e$, $Nk+N=n(e+1)$; for even $e$, $Nk+\tau\le ne+2n-v-1$. Since $n\ge2v\ge10$, the constants $5$ and $8$ do not matter. It remains to bound $Q$. Put $E=n-v-1$ for even $e$ and $E=0$ for odd $e$, and $r=e+3-2K$. With $\Lambda\le M-2$ the inequality $Q\le n(e+1)+E$ follows from
+\begin{equation}\label{eq:near}
+n(r-2)+E\ \ge\ Mr+K-4 .
+\end{equation}
+Since $\floor{e/3}+1\le\floor{e/2}$ for $e=2$ and $e\ge4$, we have $2K\le e$ and $r\ge3$; also $r\ge K$ because $3K\le e+3$. The degree sum gives $2n\ge M+4(v-1)$, and $v\ge M+1$, so $2n\ge5M$. If $r\ge4$, then
+\[ 2n(r-2)-2Mr\ge M(3r-10)\ge4(3r-10)\ge2r-8\ge2K-8 . \]
+If $r=3$, then $e=2K$ is even and $K\le3$, and
+\[ 2n+2E=4n-2v-2\ge2M+6v-10\ge 6M+2K-8 , \]
+because $6v\ge6M+6\ge4M+2K+2$. This proves \eqref{eq:near}.
+\end{proof}
+
+\subsection{The cube}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cube}]
+The lower bound was proved in Section~\ref{sec:lower}. For the upper bound pair the $24$ edge cells with the $24$ corner cells by any bijection and read only these $24$ frames. This gives a code with $N=24$ whose symbols are pairs of colours. Charging one error for each wrong frame is the weaker way of counting, so the resulting strategy is valid for both.
+
+\emph{Corners.} Two different corner cubies share at most two colours, and shared colours appear in opposite cyclic order. So two corner rows with different contents differ in at least two of their three cells, and a cubie that is only twisted changes all three. If two states differ in at most two frames, at most one corner row differs, hence no corner is moved, and a twist would change three cells; so the corners agree. If two reachable states differ in at most three frames, again at most one row differs, and the corners agree because the twist sums do.
+
+\emph{Distance and $\Lambda$.} By the previous paragraph, reachable states at distance at most $3$ have the same corners, hence edge permutations of the same sign, and Lemma~\ref{lem:graphcode} applies. The minimum distance is $3$ and $\Lambda\le2$.
+
+\emph{Closing sets.} Let $w$ have no codeword within distance~$1$. If the edge part of $w$ has an illegal row or a repeated cubie, Lemma~\ref{lem:tau} closes it with at most four frames. If the corner part has an illegal row, or a repeated cubie, the three frames of that row, or two frames from each of the two rows, close~$w$, because two cells determine a corner cubie. Otherwise $w$ is the word of an assembled, perhaps unreachable, cube. Codewords at distance $2$ then have the corners of $w$, and case~3 of Lemma~\ref{lem:tau} closes $w$ with at most $24-7=17$ frames. So $\tau\le17$.
+
+Now $N=24$, $\Lambda=2$, $\tau=17$. For $e=2$ and $e\ge4$ Theorem~\ref{thm:code} gives $P\le L(e)$ and
+\[ Q=\max_K(17K+4e+8)\le17\bigl(\floor{e/3}+1\bigr)+4e+8\le L(e); \]
+the values are $33,58,62,83,87$ for $e=2,4,5,6,7$, and for $e\ge8$ the bound $\tfrac{29}3e+25\le12e+12$ applies. For $e=1$ a full scan suffices. For $e=3$ use Proposition~\ref{prop:three}: a codeword at distance $3$ changes one cell in each of three edge rows, so the two frames of an edge row satisfy the hypothesis.
+\end{proof}
+
+\section{Fixed schedules}
+
+A \emph{fixed schedule} chooses all readings in advance. If cell $i$ is read $r_i$ times, a schedule identifies codewords in spite of $e$ changing errors if and only if $\sum_{i:x_i\ne y_i}r_i\ge2e+1$ for all codewords $x\ne y$.
+
+\begin{theorem}\label{thm:fixed}
+Let $G$ be a simple graph with $n\ge4$ edges and a vertex of degree at least~$3$. For $e\ge1$ and $R=2e+1$ the least length of a fixed schedule is
+\[ F(e)=2\bigl(R+(n-3)\ceil{R/3}\bigr). \]
+For the cube it is $2\bigl(R+9\ceil{R/3}\bigr)$ frames.
+\end{theorem}
+\begin{proof}
+Let $\mu=\ceil{R/3}$ and $\delta=3\mu-R\in\{0,1,2\}$.
+
+\emph{Lower bound.} Any three cells in different rows are the support of a pair of codewords: place three edges at a vertex $c$ in these rows, with $c$ in the partners of the three cells, and permute them cyclically. A fourth row can be reversed to correct the parity, and exchanging two of the three edges corrects the sign without changing the parity (Lemma~\ref{lem:exchange}). So any three cells in different rows are read at least $R$ times in total. Order the rows by their smaller count. The six cells of the first three rows split into two such triples, which gives $2R$. The smaller count in the third row, and hence every count in the other $n-3$ rows, is at least $\mu$, since the smallest cells of the first three rows sum to at least~$R$.
+
+\emph{Upper bound.} Read both cells of one row $\mu-\delta$ times and all others $\mu$ times. The total is $2n\mu-2\delta=F(e)$. Two codewords either differ in at least three rows, and the readings of the differing cells number at least $3\mu-\delta=R$; or two rows are reversed, and the number is at least $4\mu-2\delta\ge R$, as $\mu\ge\delta$ for $e\ge1$.
+
+For the cube the lower bound applies to the edge readings with solved corners. For the upper bound pair the cells into frames and use the same counts. States with different corners differ in at least four frames and are separated by at least $4\mu-2\delta\ge R$ readings.
+\end{proof}
+
+\begin{corollary}
+For the cube, and for every graph as in Theorem~\ref{thm:graph}, the ratio of the fixed to the adaptive cost tends to $4/3$ as $e\to\infty$.
+\end{corollary}
+
+\section{Formal verification}\label{sec:formal}
+
+The Lean~4 development (version 4.34.1) uses no external library. The final statement is
+\begin{quote}\small\ttfamily
+theorem cube\_optimum (e : Nat) (he : 1 $\le$ e) (d : Nat) :\\
+\hspace*{1em}(Suffices stickerErrors e d $\leftrightarrow$ 12*(e+1) + 5*((e+1)\%2) $\le$ d) $\land$\\
+\hspace*{1em}(Suffices frameErrors e d $\leftrightarrow$ 12*(e+1) + 5*((e+1)\%2) $\le$ d)
+\end{quote}
+Here \code{Suffices cost e d} says that there is a decision tree of depth at most $d$ whose nodes are frames and whose branches are arbitrary replies, such that at every leaf at most one reachable state has error at most~$e$. Reachable states are \emph{defined} by the cubie conditions quoted in Section~\ref{sec:lower}; that these are the states produced by face turns is the classical theorem on the cube group and is not part of the development. A separate program compares the label tables with a geometric simulation of face turns. The proof depends only on the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}; it uses neither \code{sorry} nor \code{native\_decide}. Finite facts about the $12$ edge and $8$ corner labels are checked by the kernel.
+
+The lower bound for the cube covers every $e\ge0$. For $e=3$ the Lean proof follows Proposition~\ref{prop:three}, except that the case where $w$ is a codeword is specialised to the cube and uses $\Lambda\le2$. Theorem~\ref{thm:code} is formalised for arbitrary codes that satisfy its hypotheses, and the arithmetic in the proof of Theorem~\ref{thm:graph} is formalised as well. Not formalised are Proposition~\ref{prop:three} for general codes, Theorem~\ref{thm:lower} and Lemmas~\ref{lem:graphcode} and~\ref{lem:tau} for general graphs, the statement on stationary errors, and Theorem~\ref{thm:fixed}.
+
+Independent programs also ran every adversarial reply sequence against the policy of Section~\ref{sec:policy} on $66$ small codes and against the policy of Proposition~\ref{prop:three} on $56$, evaluated the reading phase exactly for $e\le80$ in the abstract game with $N=24$, and enumerated all words at distance $2$ from a labelling for the octahedron, $K_5$, $K_6$ and $K_{4,4}$. They agree with the statements above.
+
+\section{Limits and open problems}
+
+The model is idealised. Any edge sticker can be combined with any corner sticker in a frame, turning the cube and computing are free, and errors are adversarial. Nothing here describes a camera, random noise or a human solver.
+
+\begin{enumerate}
+\item Determine the adaptive cost for graphs with vertices of degree less than~$4$. The upper bounds of Section~\ref{sec:policy} still give slope at most $n$ when the maximum degree is at most $n-1$, but the lower bound uses degree at least~$4$.
+\item Is there a finite code for which changing errors cost strictly more than stationary ones, asymptotically?
+\item Extend Theorem~\ref{thm:code} to larger minimum distance. The switch should then occur when all margins equal a different fraction of~$e$.
+\item Determine the expected cost under a uniformly random state, or with random errors.
+\end{enumerate}
+
+\subsection*{Code and data}
+The proofs, programs and Lean files are in the repository \url{https://github.com/WhoSia/CUBE-REV}, in the directories \path{formal/030} and \path{scripts/cuberev-observation/exact_changing_errors}.
+
+\subsection*{Use of AI}
+The policy, the proofs, the programs, the Lean development and the text of this draft were produced by Claude (Anthropic) in a project directed by the author, building on earlier lower bounds and small cases developed in the same project with GPT (OpenAI). A separate Claude instance refereed the draft and found an error in the proof of Proposition~\ref{prop:three}, since corrected. The written proofs have not yet been checked by an independent human reader.
+
+\begin{thebibliography}{9}
+\bibitem{Partitions} A.~F.~DePavia, O.~Medrano Mart\'in del Campo and E.~Tani, \emph{Error-tolerant exact query learning of finite set partitions with same-cluster oracle}, arXiv:2305.13402 (2023).
+\bibitem{KenyonYao} C.~Kenyon and A.~C.~Yao, \emph{On evaluating Boolean functions with unreliable tests}, International Journal of Foundations of Computer Science \textbf{1} (1990), 1--10.
+\bibitem{MaharjanWatson} R.~Maharjan and T.~Watson, \emph{Complexity of fault tolerant query complexity}, 42nd IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2022), LIPIcs \textbf{250}, 26:1--26:11.
+\bibitem{Pelc} A.~Pelc, \emph{Searching games with errors---fifty years of coping with liars}, Theoretical Computer Science \textbf{270} (2002), 71--109.
+\end{thebibliography}
+\end{document}
