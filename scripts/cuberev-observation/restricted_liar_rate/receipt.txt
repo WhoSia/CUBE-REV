@@ -1,4 +1,4 @@
-== 3 hypotheses, all families up to symmetry, e<=24
+== 3 hypotheses, all antichain families up to symmetry, e<=24
 slope 2 R1 2.0 R2 2.0 ok families 1
 slope 3 R1 3.0 R2 3.0 ok families 2
 families where slope, R1 and R2 differ: 0
@@ -21,3 +21,9 @@ slope 5 R1 5.0 R2 5.0 ok families 2
 families where slope, R1 and R2 differ: 0
 == value function: D - f over sampled states, 11 of the 42 families with 4 hypotheses, e<=14 (about 3 minutes)
 Counter({(-1.0, 0): 11})
+== bounded potential F of the theorem, exact rationals; refutation of D <= f
+all binary questions, 9 hypotheses: D(0) = 4, f = R = 3
+controls pass
+M=3: families 3, states 1200, F drops by 1 on all; D - R(e+1) in [-1, -1]
+controls pass
+M=4: families 42, states 4200, F drops by 1 on all; D - R(e+1) in [-1, 0]

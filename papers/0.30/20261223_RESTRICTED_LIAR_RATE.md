@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-23 · CR-ERROR-BELIEF (general theory behind CR-PHYSICAL-NOISE)
 
-Status: lower bound **PROVED (written sketch below, not independently reviewed)**; matching upper bound **CONJECTURE**, supported by exact computation on small families. No Lean. Literature not yet checked beyond the sources named at the end.
+Status: `D(e) = R(e+1) + O(1)` for every fixed family that separates the hypotheses: **PROVED** (written proof below, no human review, no Lean). The stronger claim `D <= f` made in an earlier version is **REFUTED**. Novelty is not established; see Literature.
 
 ## Question
 
@@ -12,63 +12,103 @@ For all binary questions and `M >= 3` the answer is 3 (the 1/3 threshold of Spen
 
 ## The rate
 
-An *answer word* `w` picks one block `w_q` of every question `q`. Hypothesis `y` *misses* `q` if `y` is not in `w_q`. For a set `Z` of hypotheses let
+Assumption: for any two hypotheses some question puts them in different blocks. For a block `b` of question `q` let `miss_b` be the 0/1 vector of the hypotheses outside `b`. For `x` in `[0,1]^M` let
 
-    LP(w, Z) = min  sum_q t_q + sum_{z in Z} s_z
-               s.t. sum_{q missed by y} t_q + s_y [y in Z] >= 1   for every hypothesis y,   t, s >= 0,
+    mu_q(x) = min over blocks b of q of <x, miss_b>,
+    P       = { x in [0,1]^M : mu_q(x) <= 1 for every q },
+    f(r)    = max { <x, r> : x in P },      R = f(1,...,1).
 
-and `R_k = max_w min_{|Z| = k} LP(w, Z)`.
+`P` is a finite union of polytopes, one for each answer word `w` (a choice of one block `w_q` per question), and it is closed under decreasing coordinates. So `R` is the largest of finitely many linear programs.
 
-**Conjecture.** `D(e) = R_1 e + O(1)`.
+A state is an integer vector `r`, where `r_y = e + 1 - (number of answers that y missed)`. Hypothesis `y` is live if `r_y >= 1`. The game ends when at most one hypothesis is live. `D(r)` is the worst-case number of further questions under optimal play, so `D(e) = D(e+1,...,e+1)`.
 
-`t` is a reading schedule per lie. All hypotheses except one, `z`, must be refuted `e+1` times; `z` may be refuted less, but every lie it still has costs one more question at the end. `R_2 <= R_1` always, since more slack is allowed.
+**Theorem.** There is a constant `A`, depending only on the family, such that for every state `r >= 0` with at least two live hypotheses
 
-## Lower bound: `D(e) >= R_2 e - O(1)`
+    f(r) - 1 <= D(r) <= f(r) + A.
 
-Fix `w`. The adversary answers `w_q` as long as at least two hypotheses stay consistent with at most `e` wrong answers. Consider the first question `q` at which the answer `w_q` would leave at most one. Let `t` count the questions asked before it, and let `L` be the live set, with `|L| >= 2`.
+In particular `R(e+1) - 1 <= D(e) <= R(e+1) + A`, so each further allowed lie costs `R` questions on average.
 
-Every hypothesis outside `L` has missed `w` at least `e+1` times. Every live hypothesis outside the block `w_q` has missed exactly `e` times. Pick a live `z` outside `w_q`, which exists, and answer with the block of `z`.
+**Corollary.** If the number of lies in an `n`-question game is at most `rho n`, the truth can be found for all large `n` when `rho < 1/R`, and for no large `n` when `rho > 1/R`. For all binary questions and `M >= 3`, `R = 3`, which is the 1/3 threshold.
 
-- If some live `y` lies in `w_q`, the game continues at best as a duel between `y` and `z`. A duel between two candidates with residuals `r_y, r_z` takes `r_y + r_z + 1` questions against the adversary that always contradicts the candidate with more residual.
-- `((t + 1_q)/e, r_y/e, r_z/e)` is feasible for `LP(w, {y, z})` up to a factor `1 + O(1/e)`.
-- So the total is at least `e LP(w, {y,z}) - O(1) >= e R_2 - O(1)`.
-- If no live hypothesis lies in `w_q`, the same holds with `s = 0`.
+### The earlier R_1 and R_2
 
-Maximising over `w` gives the bound. It is the cube phantom argument with the phantom replaced by an arbitrary answer word.
+The first version used `LP(w,Z) = min sum t + sum_{z in Z} s_z` and `R_k = max_w min_{|Z|=k} LP(w,Z)`. For every separating family `R_1 = R_2 = R`. If no hypothesis agrees with `w` everywhere, each slack `s_z` can be moved to some `t_q` with `q` missed by `z` at the same cost, so `LP(w,Z)` does not depend on `Z`. If `y` agrees with `w` everywhere, it is unique, `LP` is infinite unless `y` is in `Z`, and every other slack can be moved as before. Linear programming duality then gives `max <x,1>` over the part of `P` belonging to `w`. This settles the open question whether `R_1 = R_2`.
 
-## Evidence for the conjecture
+## Lower bound: `D(r) >= f(r) - 1`
 
-`bash scripts/cuberev-observation/restricted_liar_rate/replay.sh` computes `D(e)` exactly by dynamic programming over residual vectors, together with `R_1` and `R_2` by linear programming over all answer words. Slopes are measured over the last `h` budgets, so they are finite-range estimates.
+Take `x` in `P` with `<x,r> = f(r)`, and for each `q` a block `w_q` with `<x, miss_{w_q}> <= 1`. The adversary answers `w_q` as long as at least two hypotheses stay live. While it does, `<x, r^+>` falls by at most 1 per question.
+
+Consider the first question `q` at which `w_q` would leave at most one live hypothesis, and let `t` be the number of questions before it. If there is none, the game never ends. Let `r` now denote the state at that moment and `L`, `|L| >= 2`, its live set, so `sum_L x_y r_y >= f - t`. A live hypothesis that would die has residual 1 and lies outside `w_q`. Choose `y` in `L` to be the survivor if there is one, and any member of `L` otherwise. All other members have residual 1 and lie outside `w_q`, so their total weight is at most 1, and
+
+    sum_L x_y r_y <= x_y r_y + 1 <= r_y + 1.
+
+From here the adversary plays a duel between `y` and any other `z` in `L`. It answers with the common block if there is one, and otherwise with the block that hurts the one with the larger residual. Each question lowers `r_y + r_z` by at most 1, and when one of them dies the other has residual at most 1. So at least `r_y + r_z - 1 = r_y` more questions are needed. The total is at least `t + r_y >= f - 1`.
+
+## Upper bound: `D(r) <= f(r) + A`
+
+The potential `f` alone does not work. At points where several `x` are optimal there may be no question that lowers all of them together. The proof adds a fixed concave correction that separates such ties.
+
+**Construction.** Let `B = conv P`, a polytope. Let `ell_1..ell_m` be the distinct affine functions `<x, miss_b> - 1` over all questions and blocks, and `psi(x) = sum_j |ell_j(x)|`. The hyperplanes `ell_j = 0` cut `B` into finitely many polytopes. Let `V` be the finite set of all their vertices. Choose
+
+- `C >= 1/d1`, where `d1` is the smallest nonzero `|ell_j(v)|` over `v` in `V` (it exists because `0` is in `V` and `ell_j(0) = -1`),
+- `K = C m + 1/d0`, where `d0 > 0` is defined in Step 2.
+
+For a state `r` (coordinates may be negative, nothing is clipped) put
+
+    G_r(x) = <x, r + K(1,...,1)> - C psi(x),   F(r) = max { G_r(x) : x in B }.
+
+`G_r` is concave, and it is affine on each piece, so the maximum is attained in `V`. Write `slack(x) = F(r) - G_r(x)`. It is convex and nonnegative on `B`. Fix a state with at least two live hypotheses and let `T` be the set of `v` in `V` with `slack(v) < 1`. `T` is not empty.
+
+**Step 1: no `ell_j` takes strictly opposite signs on `T`.** Suppose `ell_j(u) < 0 < ell_j(v)` with `u, v` in `T`. At the midpoint `p`, `|ell_j(p)|` is smaller than the average of `|ell_j(u)|` and `|ell_j(v)|` by exactly `min(|ell_j(u)|, |ell_j(v)|) >= d1`, and the other terms of `psi` are convex. So `slack(p) < 1 - C d1 <= 0`, which is impossible.
+
+**Step 2: the barycentre `c` of `T` satisfies `mu_q(c) >= 1` for some `q`.** Suppose `mu_q(c) < 1` for every `q`.
+
+- At most one hypothesis `y` has `c_y = 1`. Such a `y` must lie in the block that attains `mu_q(c) < 1`, for every `q`. Two of them would never be separated.
+- So some live `z` has `c_z < 1`. Raise `c_z` by `d = min(1 - c_z, 1 - max_q mu_q(c)) > 0`. The new point stays in `[0,1]^M` and every `mu_q` rises by at most `d`, so it is in `P`, hence in `B`.
+- `d0` is the minimum of this `d` over all nonempty subsets `T` of `V` whose barycentre has `mu_q(c) < 1` for every `q`, and all `z` with `c_z < 1`. These are finitely many positive numbers and do not depend on `r`. (If there are none, take `d0 = 1`.)
+- `G_r` rises by at least `d (r_z + K) - C m d >= d0 (1 + 1/d0) > 1`. But `slack(c) < 1` by convexity. Contradiction.
+
+**Step 3: ask this `q`.** Each `ell` that belongs to a block of `q` is nonnegative at the barycentre `c`, and by Step 1 it has no strictly opposite signs on `T`. So it is nonnegative on all of `T`, that is `mu_q(v) >= 1` for `v` in `T`. For any answer `b` and any `v` in `V`
+
+    G_{r - miss_b}(v) = F(r) - slack(v) - <v, miss_b> <= F(r) - slack(v) - mu_q(v) <= F(r) - 1,
+
+because either `v` is in `T` and `mu_q(v) >= 1`, or `slack(v) >= 1`. So `F(r - miss_b) <= F(r) - 1` for every answer.
+
+**Count.** `F(r) >= G_r(0) = -C m` always. At the start `F(r) <= f(r) + K R`, because a linear function has the same maximum over `P` and `B`. So the game ends after at most `f(r) + K R + C m` questions. This is the theorem with `A = K R + C m`. QED
+
+The proof is a policy: compute `T` and ask a question with `mu_q >= 1` on `T`. The constant `A` is explicit but far from sharp. Finding the true additive constant is a separate problem; for the cube it is 0 or 5 depending on parity.
+
+## Computation
+
+`bash scripts/cuberev-observation/restricted_liar_rate/replay.sh` computes `D(e)` exactly by dynamic programming over residual vectors, together with `R_1` and `R_2` (both equal to `R`) by linear programming over all answer words. Slopes are measured over the last `h` budgets, so they are finite-range estimates.
 
 | hypotheses | families | budgets | slope = `R_1` = `R_2` |
 |---|---|---|---|
-| 3 | all, up to relabelling | `e <= 24` | 3 of 3 |
+| 3 | all families of pairwise non-refining partitions, up to relabelling | `e <= 24` | 3 of 3 |
 | 4 | all families of pairwise non-refining partitions, up to relabelling | `e <= 24` | 42 of 42 |
 | 5 | 120 random | `e <= 12` | 120 of 120 |
 | 6 | 25 random | `e <= 6` | 25 of 25 |
 
-Observed rates: 2, 5/2, 3, 7/2, 4, 5. The families with 4 hypotheses exclude those in which one question refines another.
+Observed rates: 2, 5/2, 3, 7/2, 4, 5. The exhaustive rows exclude families in which one question refines another; the coarser question never helps.
 
-## A value function
+`bounded_potential.py` builds `V`, `C` and `F` in exact rational arithmetic. On all 3 non-refining families with 3 hypotheses and all 42 with 4 hypotheses, some question lowered `F` by 1 for every answer in every one of 5,400 sampled states, and the exact values satisfied `R(e+1) - 1 <= D(e) <= R(e+1)` (`e <= 24` and `e <= 12`). The bare potential `f` fails the same test on the family `{0},{1,2},{3}` and `{1},{2},{0,3}` with `r = (9,9,9,9)`, where `F` passes. The script uses the trial value `d0 = 1/60`, not the constant of the proof.
 
-For a state in which hypothesis `y` has `r_y - 1` errors left (`r_y = 0` if it is dead), let `f(r)` be the same expression with right-hand sides `r_y` instead of 1, over the live hypotheses. On 11 families with 4 hypotheses and about 2,000 sampled states with budgets up to 14, the exact value always satisfied
+## Refuted: `D <= f`
 
-    f(r) - 1 <= D(state) <= f(r).
+An earlier version conjectured `f(r) - 1 <= D(r) <= f(r)` for every family and state, and a two-question drop of `f` that would imply it. The left inequality is proved above. The right one is false:
 
-**Conjecture (strong form).** This holds for every family and every state. It would give the rate, and the policy that reads according to an optimal LP solution `t` at the maximising answer word is the natural candidate for the upper bound.
+- All binary questions on 9 hypotheses, `e = 0`: `D(0) = 4`, while `f = R = 3` (`refute_strong_form.py`).
+- The cube with `e = 2`: `D(2) = 41` by the exact optimum, while the theorem forces `R = 12` and `f = 36`.
 
-### Toward a proof: the potential drops by two in two questions
+The samples that supported it had only 4 hypotheses. The two-question drop is therefore also false in general, since by induction it would give `D <= f`. Its check in `potential_steps.py` stands only for the sampled states.
 
-A proof of `D <= f` by induction needs a question that lowers `f` by 1 whatever the answer. That fails: for the family `{0},{1,2},{3}` and `{1},{2},{0,3}` at the start with `e = 8`, `f = 18`, and each question has an answer that leaves `f = 18`.
+## Literature
 
-Two questions are enough on everything tested so far. From every sampled state the questioner can choose a question, and after any answer a second one, so that `f` drops by at least the number of questions asked. Checked on 668 states (11 families with 4 hypotheses, `e <= 8`) with `potential_steps.py`. This would give `D <= f` by induction. **CONJECTURE**, under wider test.
-
-## Why it matters here
-
-The cube theorem is the instance `R_1 = 12`. If the conjecture holds, every observation problem in this project with repeated noisy readings has a computable asymptotic price per error, and the hard part of each exact result is only the additive constant.
+Not found so far, which does not establish novelty. Two-batch liar games on a general channel (arXiv:0903.4866) fix the number of lies, let the search space grow and allow every partition. Dagan, Filmus, Kane and Moran (arXiv:1811.02177) treat restricted questions with bounds in `n` and `k` whose `k log k` and `k^2` terms are not sharp for fixed `n` and growing `k`. Both were checked through extracted summaries, not read in full. Spencer and Winkler (1992), Dumitriu and Spencer (2005) and Kenyon and Yao (1990) have not been read in the original. The proof has the form of a potential-function argument for a repeated vector-payoff game, so results on approachability with fast rates should also be checked.
 
 ## Next
 
-1. Prove the upper bound: a policy with `R_1 e + o(e)` questions. The switch policy of the cube paper is the case of codes of minimum distance 3, where the cheapest answer word is a phantom.
-2. Decide whether `R_1 = R_2` always. No difference in 267 random families with 4 to 7 hypotheses and binary or ternary questions (`python3 -I r1_r2_search.py 1 300`, about 8 minutes, receipt `r1_r2_receipt.txt`; families with more than 400 answer words are skipped).
-3. Check Spencer–Winkler, Dumitriu–Spencer (arbitrary channels) and the restricted-question literature for this formula.
+1. Independent review of the upper bound, then Lean. The lower bound is the easier half to formalize.
+2. The additive constant: when is `D(r) <= f(r)`, and what is the smallest `A`? The parity term 5 of the cube is an instance.
+3. Read the sources named above.
+4. Weighted questions and answers with unequal penalties. The definition of `P` suggests an analogue; nothing is proved.
