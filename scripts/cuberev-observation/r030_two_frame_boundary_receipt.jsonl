@@ -1,0 +1,19 @@
+{
+  "edgeRadius3": 85,
+  "edgeEvenMin": 3,
+  "cornerRadius4": 37,
+  "cornerMin": 4,
+  "cornerAmbiguousMidpoints": 216,
+  "maxCornerCandidates": 2,
+  "midpointHistogram": {
+    "2": 216
+  },
+  "truthfulCandidateReplays": 432,
+  "scope": "normalized sector balls and all ambiguous radius-2 corner transcripts; universal reduction separately proved"
+}
+{
+  "twoPassTernaryLength4TranscriptPairs": 6561,
+  "compatiblePairs": 25920,
+  "compatibleTriples": 0,
+  "scope": "finite control of general odd-distance two-pass lemma, not its universal proof"
+}
