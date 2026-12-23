@@ -790,6 +790,7 @@
     "formal/030/CubeCode.lean",
     "formal/030/CubeModel.lean",
     "formal/030/CubeOptimum.lean",
+    "formal/030/LiarRateLowerBound.lean",
     "formal/030/PermSign.lean",
     "formal/030/PhantomLowerBound.lean",
     "formal/030/Strategy.lean",

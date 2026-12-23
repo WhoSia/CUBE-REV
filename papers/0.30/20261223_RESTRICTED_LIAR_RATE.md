@@ -44,6 +44,8 @@ Consider the first question `q` at which `w_q` would leave at most one live hypo
 
 From here the adversary plays a duel between `y` and any other `z` in `L`. It answers with the common block if there is one, and otherwise with the block that hurts the one with the larger residual. Each question lowers `r_y + r_z` by at most 1, and when one of them dies the other has residual at most 1. So at least `r_y + r_z - 1 = r_y` more questions are needed. The total is at least `t + r_y >= f - 1`.
 
+**Formal version.** `formal/030/LiarRateLowerBound.lean` proves the lower bound at the start in Lean 4.34.1 (no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`). The family is arbitrary: any type of questions with any answer function on `Fin M`. `x` is given as integer weights `a_y <= N` with `sum_{y : ans q y != w q} a_y <= N` for one answer word `w`. The theorem `lower_bound` states that every identifying strategy of depth `d` against `e` changing lies satisfies `(e+1) sum a <= N (d+1)`, for `M >= 2`. The duel step is the separate theorem `duel`.
+
 ## Upper bound: `D(r) <= f(r) + A`
 
 The potential `f` alone does not work. At points where several `x` are optimal there may be no question that lowers all of them together. The proof adds a fixed concave correction that separates such ties.
