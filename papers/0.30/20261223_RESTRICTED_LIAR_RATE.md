@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-23 · CR-ERROR-BELIEF (general theory behind CR-PHYSICAL-NOISE)
 
-Status: `D(e) = R(e+1) + O(1)` for every fixed family that separates the hypotheses: **PROVED** (written proof below, no human review, no Lean). The stronger claim `D <= f` made in an earlier version is **REFUTED**. Novelty is not established; see Literature.
+Status: `D(e) = R(e+1) + O(1)` for every fixed family that separates the hypotheses: **FORMALLY VERIFIED** in Lean as two theorems, `lower_bound` and `identify_upper` (see Formal versions). The version for arbitrary states `r` is **PROVED** (written proof, no human review). The stronger claim `D <= f` made in an earlier version is **REFUTED**. Novelty is not established; see Literature.
 
 ## Question
 
@@ -80,6 +80,29 @@ because either `v` is in `T` and `mu_q(v) >= 1`, or `slack(v) >= 1`. So `F(r - m
 
 The proof is a policy: compute `T` and ask a question with `mu_q >= 1` on `T`. The constant `A` is explicit but far from sharp. Finding the true additive constant is a separate problem; for the cube it is 0 or 5 depending on parity.
 
+## A shorter upper bound with explicit constants
+
+Found while formalizing. It needs no vertices and no finite minimum, so every constant is explicit. Let `n` be the number of questions, `k` the number of possible answers, `m = nk`, `C = n` and `K = nm + 2n`. Use the same `B = conv P`, `ell`, `psi` and `G_r`. A number `T` is an *upper level* at `r` if `G_r <= T` on `B`. At the start `T = R(e+1+K)` works, and `T >= G_r(0) = -Cm` always.
+
+**Claim.** If `T` is an upper level at `r` and two hypotheses are live, there is a question after which `T - 1` is an upper level for every answer.
+
+The claim fails only if for every question `q` there are an answer `b_q` and a point `x_q` in `B` with `slack(x_q) := T - G_r(x_q) < a_q := -ell_{q,b_q}(x_q)`. Put `kappa = 1 / sum_q (1/a_q)`, `p_q = kappa / a_q` and `c = sum p_q x_q`, so `sum p_q slack(x_q) < n kappa`.
+
+- If `ell_{q,b_q}(c) >= -kappa/2` for some `q`, that term of `psi` is smaller at `c` than on average by at least `p_q a_q = kappa`. So `slack(c) < n kappa - C kappa = 0`, a contradiction.
+- Otherwise every question has slack `kappa/2` at `c`. Two live hypotheses cannot both have weight above `1 - kappa/2`, because a question that separates them would have less slack. Raise the other one by `kappa/2`. The point stays in `P` and `G_r` grows by at least `(K + 1 - Cm) kappa/2 > n kappa > slack(c)`, a contradiction.
+
+Hence `D(e) <= R(e+1) + A` with `A = R(n^2 k + 2n) + n^2 k`. This is still far from sharp.
+
+## Formal versions
+
+Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`. Build with `lake build` in `formal/030`.
+
+- `LiarRateLowerBound.lower_bound`: the lower bound at the start.
+- `LiePotential.step`: the claim above for any convex set of rational weights in which live hypotheses can be raised.
+- `LieUpperBound.identify_upper`: for finite lists of hypotheses, questions and answers and a separating family, if every rational point of `P` has total at most `R`, then a strategy of depth `d` that identifies the truth against `e` changing lies exists whenever `R(e+1) + A < d + 1`, with `A` as above.
+
+The two theorems use the same error model: `lie` is 1 exactly when the reply differs from the true answer. They are not combined into one statement, and the existence of a rational optimal vertex of `P` (so that both hold with the same `R`) is not formalized.
+
 ## Computation
 
 `bash scripts/cuberev-observation/restricted_liar_rate/replay.sh` computes `D(e)` exactly by dynamic programming over residual vectors, together with `R_1` and `R_2` (both equal to `R`) by linear programming over all answer words. Slopes are measured over the last `h` budgets, so they are finite-range estimates.
@@ -132,7 +155,7 @@ Not found so far, which does not establish novelty. Two-batch liar games on a ge
 
 ## Next
 
-1. Independent review of the upper bound, then Lean. The lower bound is the easier half to formalize.
+1. Human review of the Lean statements and of the model they encode.
 2. The additive constant: when is `D(r) <= f(r)`, and what is the smallest `A`? The parity term 5 of the cube is an instance.
 3. Read the sources named above.
 4. Weighted questions and answers with unequal penalties. The definition of `P` suggests an analogue; nothing is proved.

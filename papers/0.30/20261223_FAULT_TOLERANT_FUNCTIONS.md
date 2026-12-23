@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-23 · CR-ERROR-BELIEF
 
-Status: theorem **PROVED** (written proof, no human review). The lower bound is also **FORMALLY VERIFIED**. Novelty is not established; see Literature.
+Status: both bounds of the theorem are **FORMALLY VERIFIED** in Lean, for integer packings and rational certificates (see Lean). The written proof has had no human review. Novelty is not established; see Literature.
 
 ## Result
 
@@ -22,7 +22,7 @@ The theorem needs `f` to be defined on all words. For a partial function the low
 
 Take `x` and weights `a_y` attaining `FC(f)`. The adversary answers `x_q` as long as some `y` in the support stays live. The potential `sum a_y r_y`, with `r_y = E+1-` (errors of `y`), starts at `FC(f)(E+1)` and falls by at most 1 per question. Consider the first question after which no `y` would be live. At that moment every live `y` has `r_y = 1` and disagrees with the answer, so the potential is at most 1 and at least `FC(f)(E+1)-1` questions have been asked. From here on the adversary answers `v_q` for one live `v`. The input `x` still has `E+1` errors to use up, so `E+1` more questions are needed. The sum is the bound.
 
-**Lean.** `formal/030/FaultTolerantFunction.lean`, theorem `word_function_lower`. For any question type, any alphabet and any function on words: let `x` be a word, `l` a nonempty list of words with other values, `wt` integer weights and `s` an integer such that at every `q` the words of `l` that disagree with `x` weigh at most `s`. Then every strategy of depth `d` that resolves `f` against `e` changing lies satisfies `(weight + s)(e+1) <= s(d+1)`. Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`. The step from integer weights to `FC(f)` (rational optimum of a linear program) is not formalized. The upper bound is not formalized.
+**Lean.** `formal/030/FaultTolerantFunction.lean`, theorem `word_function_lower`. For any question type, any alphabet and any function on words: let `x` be a word, `l` a nonempty list of words with other values, `wt` integer weights and `s` an integer such that at every `q` the words of `l` that disagree with `x` weigh at most `s`. Then every strategy of depth `d` that resolves `f` against `e` changing lies satisfies `(weight + s)(e+1) <= s(d+1)`. Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`. The upper bound is `LieUpperBound.function_upper`: if every answer word is realized by some input and every input has a rational fractional certificate of size at most `Phi`, then depth `d` suffices whenever `(Phi+1)(e+1) + A < d + 1`, with `A = (Phi+1)(n^2 k + 2n) + n^2 k` for `n` letters over `k` symbols. Same Lean version and axioms. It uses the shorter potential argument of `20261223_RESTRICTED_LIAR_RATE.md` and includes the proof of `R <= FC(f)+1`. Linear programming duality, which gives a packing and a certificate of the same size `FC(f)`, is standard and not formalized.
 
 ## Upper bound
 

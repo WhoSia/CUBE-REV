@@ -792,6 +792,8 @@
     "formal/030/CubeOptimum.lean",
     "formal/030/FaultTolerantFunction.lean",
     "formal/030/LiarRateLowerBound.lean",
+    "formal/030/LiePotential.lean",
+    "formal/030/LieUpperBound.lean",
     "formal/030/PermSign.lean",
     "formal/030/PhantomLowerBound.lean",
     "formal/030/Strategy.lean",
