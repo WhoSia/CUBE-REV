@@ -1,0 +1,14 @@
+errors=1 fixed_frames=24
+errors=2 fixed_frames=46
+errors=3 fixed_frames=68
+errors=4 fixed_frames=72
+errors=5 fixed_frames=94
+errors=6 fixed_frames=116
+errors=7 fixed_frames=120
+errors=8 fixed_frames=142
+errors=9 fixed_frames=164
+errors=10 fixed_frames=168
+corner_distinct_oriented_pairs=252 min_hamming=2
+edge_three_cycle_witnesses=1760
+weighted_sorted_triples=30006289
+error_budgets=100 all_checks_pass
