@@ -95,6 +95,46 @@ switch e=15 L 192 observed m0:192 m1:192 m2:71 m3:169
 switch e=20 L 257 observed m0:257 m1:257 m2:80 m3:237
 switch e=21 L 264 observed m0:264 m1:264 m2:78 m3:236
 PASS runs=4160 switches=2192 max closing tail=17
+== three_errors
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|5 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|5 Lam2 second-stage worst 6 bound 6 ok
+n6 q2 |C|6 Lam2 second-stage worst 6 bound 6 ok
+n7 q2 |C|9 Lam2 second-stage worst 7 bound 7 ok
+n7 q2 |C|5 Lam2 second-stage worst 7 bound 7 ok
+n7 q2 |C|3 Lam2 second-stage worst 7 bound 7 ok
+n8 q2 |C|16 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|16 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|15 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|7 Lam2 second-stage worst 8 bound 8 ok
+n8 q2 |C|12 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|14 Lam3 second-stage worst 8 bound 8 ok
+n8 q2 |C|5 Lam2 second-stage worst 8 bound 8 ok
+n8 q2 |C|10 Lam2 second-stage worst 8 bound 8 ok
+n9 q2 |C|6 Lam2 second-stage worst 8 bound 9 ok
+n9 q2 |C|12 Lam3 second-stage worst 9 bound 9 ok
+n9 q2 |C|10 Lam2 second-stage worst 9 bound 9 ok
+n9 q2 |C|9 Lam2 second-stage worst 9 bound 9 ok
+n9 q2 |C|10 Lam2 second-stage worst 9 bound 9 ok
+n6 q3 |C|5 Lam0 second-stage worst 5 bound 6 ok
+n6 q3 |C|5 Lam2 second-stage worst 6 bound 6 ok
+n6 q3 |C|9 Lam2 second-stage worst 6 bound 6 ok
+n6 q3 |C|10 Lam2 second-stage worst 6 bound 6 ok
+n7 q3 |C|5 Lam1 second-stage worst 7 bound 7 ok
+n7 q3 |C|9 Lam1 second-stage worst 7 bound 7 ok
+n7 q3 |C|3 Lam1 second-stage worst 7 bound 7 ok
+n7 q3 |C|3 Lam0 second-stage worst 5 bound 7 ok
+n6 q4 |C|13 Lam2 second-stage worst 6 bound 6 ok
+n6 q4 |C|13 Lam2 second-stage worst 6 bound 6 ok
+n6 q4 |C|11 Lam2 second-stage worst 6 bound 6 ok
+n6 q4 |C|12 Lam2 second-stage worst 6 bound 6 ok
+n6 q4 |C|14 Lam2 second-stage worst 6 bound 6 ok
+small codes PASS 37 (outside the hypothesis 2*Lam+2<=N: 19)
+cube: 900 first scans (467 with a codeword within distance 1), 12 adversaries each, worst total 48 bound 48 PASS
 == finish re-evaluated after each read, instead of latched
 PASS 66 switches 7045
 codes whose worst case differs: 0

@@ -1,0 +1,12 @@
+name = "CubeRev030"
+version = "0.1.0"
+defaultTargets = ["Strategy", "PhantomLowerBound", "SwitchPolicy"]
+
+[[lean_lib]]
+name = "Strategy"
+
+[[lean_lib]]
+name = "PhantomLowerBound"
+
+[[lean_lib]]
+name = "SwitchPolicy"

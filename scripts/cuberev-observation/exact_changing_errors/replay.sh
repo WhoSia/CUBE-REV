@@ -2,7 +2,7 @@
 # Deterministic replay (about 90 s); prints the receipt to stdout.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-for f in switch_policy_dp exhaustive_switch_codes cube_switch_runs; do
+for f in switch_policy_dp exhaustive_switch_codes cube_switch_runs three_errors; do
   g++ -std=c++20 -O3 -o "$tmp/$f" "$here/$f.cpp"; echo "== $f"; "$tmp/$f"; done
 echo "== finish re-evaluated after each read, instead of latched"; "$tmp/exhaustive_switch_codes" reevaluate > "$tmp/re"; "$tmp/exhaustive_switch_codes" > "$tmp/la"; tail -1 "$tmp/re"
 echo "codes whose worst case differs: $(diff <(sed 's/ main.*//' "$tmp/la") <(sed 's/ main.*//' "$tmp/re") | grep -c '^<' || true)"
