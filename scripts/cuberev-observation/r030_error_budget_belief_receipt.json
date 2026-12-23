@@ -1,0 +1,120 @@
+{
+  "full_cube_court": {
+    "24_frame_one_pass_two_sticker_errors": {
+      "0": 0,
+      "1": 1,
+      "2": 3
+    },
+    "46_frame_fixed_schedule_two_sticker_errors": {
+      "0": 0,
+      "1": 0,
+      "2": 1
+    },
+    "corner_states_per_sign": 44089920,
+    "edge_states_per_sign": 490497638400,
+    "pair_witness": {
+      "24_frame_transcript_distance_to_A_and_B": [
+        2,
+        1
+      ],
+      "46_frame_transcript_distance_to_A_and_B": [
+        2,
+        3
+      ],
+      "corner_state_identical": true,
+      "differing_edge_stickers": 3,
+      "legal_states": 2
+    },
+    "schedule": "all 24 addresses once; then fixed multiplicity 2 except one edge/corner row at 1",
+    "scope": "exact parity-factored sector-DP posterior counts; no full-state enumeration and no adaptive policy claim"
+  },
+  "limits": [
+    "micro model is exhaustive but only 3-edge/3-corner, not physical P48 geometry",
+    "full-cube DP computes counts, not an adaptive minimax policy",
+    "the SBFE paper's independent Bernoulli/Boolean-output model is not transferred",
+    "no Lean, GitHub CI, physical sensor or human-cognition claim"
+  ],
+  "micro_court": {
+    "candidate_set_checks": 72,
+    "error_fiber_cardinality_aliases": {
+      "frame": {
+        "branch_profile_a": [
+          40,
+          28,
+          26,
+          14,
+          12
+        ],
+        "branch_profile_b": [
+          40,
+          26,
+          26,
+          14,
+          14
+        ],
+        "budget": 1,
+        "candidate_count": 120,
+        "next_query": [
+          0,
+          3
+        ],
+        "same_sector_error_fiber_cardinalities": true
+      },
+      "sticker": {
+        "branch_profile_a": [
+          12,
+          6,
+          6,
+          6,
+          6,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "branch_profile_b": [
+          12,
+          12,
+          6,
+          6,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "budget": 1,
+        "candidate_count": 72,
+        "next_query": [
+          0,
+          3
+        ],
+        "same_sector_error_fiber_cardinalities": true
+      }
+    },
+    "legal_states": 648,
+    "query_pairs_per_history": 54,
+    "scenarios": 72,
+    "sector_dp_checks": 72,
+    "successor_query_partition_checks": 3888
+  },
+  "result": "R030_ERROR_BUDGET_PARITY_FACTORIZATION_PASS"
+}

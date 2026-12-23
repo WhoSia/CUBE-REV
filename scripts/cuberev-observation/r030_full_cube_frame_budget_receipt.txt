@@ -1,0 +1,10 @@
+R030_FULL_CUBE_FRAME_ERROR_BELIEF_DP_PASS
+edge_states_per_sign=490497638400 corner_states_per_sign=44089920
+24_frame_budget=0 candidates=0
+24_frame_budget=1 candidates=1
+24_frame_budget=2 candidates=3
+46_frame_budget=0 candidates=0
+46_frame_budget=1 candidates=0
+46_frame_budget=2 candidates=1
+phantom_pair_support=3 24_frame_distances=2,1 46_frame_distances=2,3
+random_legal_states=8 two_corrupted_paired_frames_each unique_candidates=8
