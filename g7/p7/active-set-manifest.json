@@ -1277,6 +1277,7 @@
     "scripts/cuberev-observation/audit_r14_p75_resume_exact_lower.py",
     "scripts/cuberev-observation/audit_r14_p75_signed_color_transport.py",
     "scripts/cuberev-observation/audit_r14_p7_certificates.py",
+    "scripts/cuberev-observation/audit_r14_p7_color_refined_marginals.py",
     "scripts/cuberev-observation/audit_r14_p7_five_six_lookahead.py",
     "scripts/cuberev-observation/audit_r14_p7_lookahead.py",
     "scripts/cuberev-observation/audit_r14_p812_minimal17_sensor_spectrum.py",
