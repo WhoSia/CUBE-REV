@@ -2,12 +2,9 @@
 
 CUBE-REV 0.30 · 2026-12-23 · CR-PHYSICAL-NOISE / CR-ERROR-BELIEF / CR-CYCLE
 
-Status: **PROVED (written derivation, not independently reviewed)**, with finite controls listed at the end. Two parts are **FORMALLY VERIFIED** in `formal/030` (Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`):
+Status: Theorem 1 is **FORMALLY VERIFIED** in `formal/030` (Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`). `CubeOptimum.cube_optimum` states that for every `e >= 1`, `d` adaptively chosen frames suffice if and only if `d >= 12(e+1)+5((e+1) mod 2)`, for both error models. Theorem 3 for `e = 2` and `e >= 4` is `SwitchPolicy.switch_upper_bound`. Theorem 2 is **PROVED (written derivation, not independently reviewed)**; only its arithmetic (`graph_parameters`) is formal.
 
-- `PhantomLowerBound.sticker_lower_bound` and `frame_lower_bound`: every adaptive strategy that identifies all legal cube states despite `e` changing errors asks at least `12(e+1)+5((e+1) mod 2)` frames, for every `e >= 0` and both error models.
-- `SwitchPolicy.switch_upper_bound`: Theorem 3 for `e = 2` and `e >= 4`, for any code that satisfies the stated structural hypotheses (`Code C Lam tau`), with the cube and colour-graph arithmetic in `cube_parameters` and `graph_parameters`.
-
-No novelty claim. Builds on `20261223_CHANGING_ERRORS_ASYMPTOTIC_OPTIMUM.md` (below: AO), whose reading-phase analysis was re-derived line by line here, and closes the gaps of 2 and 6 left open there.
+What the formal statement assumes: reachable states are given by the standard cubie conditions (`CubeModel.Legal`), any edge address may be paired with any corner address in a frame, and computation and turns are free. `formal/030/check_model.mjs` compares the Lean label tables with a geometric simulator. No novelty claim. Builds on `20261223_CHANGING_ERRORS_ASYMPTOTIC_OPTIMUM.md` (below: AO), whose reading-phase analysis was re-derived line by line here, and closes the gaps of 2 and 6 left open there.
 
 ## Results
 
@@ -106,4 +103,4 @@ Computation and legal turns are free, addresses are freely routable, and errors 
 
 Low degrees: for any simple graph with `n >= 4` and maximum degree `M <= n-2`, Theorem 3 gives `D_G(e) <= n(e+1)` for all sufficiently large odd `e`, and `D_G(e) <= n(e+2)-2` for all sufficiently large even `e`. This is an upper bound only; the lower bound above needs degrees at least 4.
 
-Open: degrees below 4 in Theorem 2; minimum distance `d > 3`; expected cost; a Lean proof that the cube code satisfies the hypotheses of `SwitchPolicy.Code`, and of the case `e=3`.
+Open: degrees below 4 in Theorem 2; minimum distance `d > 3`; expected cost; a Lean proof of the closing-graph Lemma for general colour graphs.

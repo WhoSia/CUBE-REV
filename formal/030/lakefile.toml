@@ -1,12 +1,7 @@
 name = "CubeRev030"
 version = "0.1.0"
-defaultTargets = ["Strategy", "PhantomLowerBound", "SwitchPolicy"]
+defaultTargets = ["CubeRev030"]
 
 [[lean_lib]]
-name = "Strategy"
-
-[[lean_lib]]
-name = "PhantomLowerBound"
-
-[[lean_lib]]
-name = "SwitchPolicy"
+name = "CubeRev030"
+roots = ["Strategy", "PermSign", "CubeModel", "PhantomLowerBound", "SwitchPolicy", "CubeCode", "CubeOptimum"]
