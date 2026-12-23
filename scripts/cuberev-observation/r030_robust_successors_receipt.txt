@@ -1,0 +1,46 @@
+R030_ROBUST_SUCCESSOR_COURT
+early4 sticker belief=74277618057216000 best_query=102 worst_child=5802430994841600
+early4 frame belief=250951077199872000 best_query=102 worst_child=22472907345100800
+late20 sticker belief=354 best_query=502 worst_child=114
+late20 frame belief=478 best_query=550 worst_child=121
+mixed24 sticker belief=3 best_query=72 worst_child=2
+  exact_tail=2 qclasses=60 nodes=3 mean_uniform=1.66667 root_class=6 rival_mean=1.90909 mean_biased=1.90909 root_class=6 rival_mean=1.66667
+mixed24 frame belief=3 best_query=72 worst_child=2
+  exact_tail=2 qclasses=60 nodes=3 mean_uniform=1.66667 root_class=6 rival_mean=1.90909 mean_biased=1.90909 root_class=6 rival_mean=1.66667
+phantom24 sticker belief=36 best_query=0 worst_child=33
+  exact_tail=17 (K4 proof; see separate scheduler audit)
+phantom24 frame belief=36 best_query=0 worst_child=33
+  exact_tail=17 (K4 proof; see separate scheduler audit)
+seed0 sticker belief=2 best_query=24 worst_child=1
+  exact_tail=1 qclasses=60 nodes=1 mean_uniform=1 root_class=6 rival_mean=1 mean_biased=1 root_class=6 rival_mean=1
+seed0 frame belief=2 best_query=24 worst_child=1
+  exact_tail=1 qclasses=60 nodes=1 mean_uniform=1 root_class=6 rival_mean=1 mean_biased=1 root_class=6 rival_mean=1
+seed1 sticker belief=1 best_query=0 worst_child=1
+seed1 frame belief=1 best_query=0 worst_child=1
+seed2 sticker belief=0 best_query=0 worst_child=0
+seed2 frame belief=1 best_query=0 worst_child=1
+seed3 sticker belief=1 best_query=0 worst_child=1
+seed3 frame belief=1 best_query=0 worst_child=1
+seed4 sticker belief=1 best_query=0 worst_child=1
+seed4 frame belief=1 best_query=0 worst_child=1
+seed5 sticker belief=0 best_query=0 worst_child=0
+seed5 frame belief=1 best_query=0 worst_child=1
+seed6 sticker belief=3 best_query=120 worst_child=1
+  exact_tail=1 qclasses=60 nodes=1 mean_uniform=1 root_class=24 rival_mean=1 mean_biased=1 root_class=24 rival_mean=1
+seed6 frame belief=3 best_query=120 worst_child=1
+  exact_tail=1 qclasses=60 nodes=1 mean_uniform=1 root_class=24 rival_mean=1 mean_biased=1 root_class=24 rival_mean=1
+seed7 sticker belief=1 best_query=0 worst_child=1
+seed7 frame belief=1 best_query=0 worst_child=1
+seed8 sticker belief=0 best_query=0 worst_child=0
+seed8 frame belief=1 best_query=0 worst_child=1
+seed9 sticker belief=1 best_query=0 worst_child=1
+seed9 frame belief=1 best_query=0 worst_child=1
+seed10 sticker belief=1 best_query=0 worst_child=1
+seed10 frame belief=1 best_query=0 worst_child=1
+seed11 sticker belief=0 best_query=0 worst_child=0
+seed11 frame belief=1 best_query=0 worst_child=1
+repeat25 sticker belief=2 best_query=24 worst_child=1
+  exact_tail=1 qclasses=54 nodes=1 mean_uniform=1 root_class=6 rival_mean=1 mean_biased=1 root_class=6 rival_mean=1
+repeat25 frame belief=2 best_query=24 worst_child=1
+  exact_tail=1 qclasses=54 nodes=1 mean_uniform=1 root_class=6 rival_mean=1 mean_biased=1 root_class=6 rival_mean=1
+profiles=19584 branches=705024 direct_profiles=18432 baseline_branches=1224 PASS
