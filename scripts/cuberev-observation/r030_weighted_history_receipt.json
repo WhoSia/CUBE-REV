@@ -1,0 +1,17 @@
+{
+  "markov_cases": 72,
+  "literal_histories": 7909,
+  "encoder_transitions": 1189,
+  "non_submodular_numerators": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "non_supermodular_numerators": [
+    1,
+    2,
+    2,
+    2
+  ]
+}
