@@ -1,0 +1,21 @@
+== 3 hypotheses, all families up to symmetry, e<=24
+slope 2 R1 2.0 R2 2.0 ok families 1
+slope 3 R1 3.0 R2 3.0 ok families 2
+families where slope, R1 and R2 differ: 0
+== 4 hypotheses, all antichain families up to symmetry, e<=24
+slope 2 R1 2.0 R2 2.0 ok families 11
+slope 3 R1 3.0 R2 3.0 ok families 27
+slope 4 R1 4.0 R2 4.0 ok families 2
+slope 5/2 R1 2.5 R2 2.5 ok families 2
+families where slope, R1 and R2 differ: 0
+== 5 hypotheses, 120 random families, e<=12
+slope 2 R1 2.0 R2 2.0 ok families 1
+slope 3 R1 3.0 R2 3.0 ok families 83
+slope 4 R1 4.0 R2 4.0 ok families 35
+slope 7/2 R1 3.5 R2 3.5 ok families 1
+families where slope, R1 and R2 differ: 0
+== 6 hypotheses, 25 random families, e<=6
+slope 3 R1 3.0 R2 3.0 ok families 13
+slope 4 R1 4.0 R2 4.0 ok families 10
+slope 5 R1 5.0 R2 5.0 ok families 2
+families where slope, R1 and R2 differ: 0

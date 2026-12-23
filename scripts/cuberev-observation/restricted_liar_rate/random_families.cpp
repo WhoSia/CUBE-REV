@@ -1,0 +1,7 @@
+// random partition families on M hypotheses: D_e, e=0..E. args M E count seed
+#include <bits/stdc++.h>
+using namespace std;int main(int c,char**v){int M=atoi(v[1]),E=atoi(v[2]),cnt=atoi(v[3]);mt19937 g(atoi(v[4]));int B=E+2;long S=1;vector<long>pw(M);for(int i=0;i<M;i++)pw[i]=S,S*=B;vector<int16_t>D(S);
+ while(cnt--){vector<vector<int>>Q;int nq=1+g()%(M+2);int al=2+g()%2;for(int q=0;q<nq;q++){map<int,int>b;int bias=g()%3;for(int i=0;i<M;i++){int s=bias==0?g()%al:(g()%M==0?1+g()%(al-1):0);b[s]|=1<<i;}if(b.size()<2)continue;vector<int>p;for(auto&k:b)p.push_back(k.second);Q.push_back(p);}
+  bool sep=true;for(int a=0;a<M;a++)for(int b=0;b<a;b++){bool ok=false;for(auto&q:Q)for(int x:q)ok|=(x>>a&1)&&!(x>>b&1);sep&=ok;}if(!sep){cnt++;continue;}
+  vector<int>d(M);for(long st=0;st<S;st++){long t=st;int al=0;for(int i=0;i<M;i++)d[i]=t%B,t/=B,al+=d[i]>0;if(al<=1){D[st]=0;continue;}int best=30000;for(auto&q:Q){int w=0;bool same=false;for(int x:q){long u=st;bool any=false;for(int i=0;i<M;i++)if(d[i]){if(x>>i&1)any=true;else u-=pw[i];}if(!any)continue;if(u==st){same=true;break;}w=max(w,(int)D[u]);}if(!same)best=min(best,w+1);}D[st]=best;}
+  printf("{\"q\":[");for(size_t a=0;a<Q.size();a++){printf("%s[",a?",":"");for(size_t j=0;j<Q[a].size();j++)printf("%s%d",j?",":"",Q[a][j]);printf("]");}printf("],\"D\":[");for(int e=0;e<=E;e++){long st=0;for(int i=0;i<M;i++)st+=(e+1)*pw[i];printf("%s%d",e?",":"",D[st]);}printf("]}\n");}}
