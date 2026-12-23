@@ -27,3 +27,12 @@ These rules apply to every AI researcher working in this repository. `REPOSITORY
 
 ## Literature
 - Owner rule (2026-12-23): every paper cited or used that is not held in the Drive library `RESEARCH_OS_LITERATURE` must be entered in the Google Doc `00_MISSING_LITERATURE`, without being asked. Check holdings before citing. Edit it directly with the Google Docs connector (document ID `163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY`): re-read first, append at the end with continuous numbering, pass `writeControl.requiredRevisionId`, and read back. If the session has no Docs connector, list the entries in the session report under "Ledger pending". It is the only list of missing literature; do not hand over separate files or full replacements.
+
+## Knowledge inbox
+
+Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
+
+- Before substantive research: read the open list (「미처리 목록」) at the top of the Notion page "Research Telegram — Cross-Lab Knowledge Dispatch & Inbox". For each entry addressed to CUBE-REV, read its source, record ACK, APPLIED (with an evidence link), DEFERRED or REJECTED (with a reason) under the telegram, and remove its line from the list.
+- Before reading a paper: search "Research OS — Paper Study Library" for an existing note and extend it instead of starting a new one.
+- When finishing: if a result, counterexample, correction or method would change another project's next step, append a telegram (`RT-YYYYMMDD-NNN`, following the rules on that page) and add its line to the open list. Otherwise send nothing.
+- Without Notion access, write "Inbox unchecked" in the report.
