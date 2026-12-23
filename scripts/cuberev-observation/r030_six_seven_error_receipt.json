@@ -1,0 +1,18 @@
+{
+  "e6_disagreement_pairs": 5318784,
+  "e7_disagreement_pairs": 2457216,
+  "generic_radius_two_rival_checks": 15552,
+  "generic_radius_three_rival_checks": 25920,
+  "e7_one_disagreement_zero_reference_checks": 46656,
+  "e7_third_symbol_radius_two_checks": 7776,
+  "e7_radius_three_truthful_checks": 10368,
+  "full_scan_radius_one_pair_checks": 2916,
+  "unequal_budget_indicator_count_checks": 576,
+  "literal_edge_radius3": 48,
+  "literal_edge_radius4_shell": 732,
+  "one_symbol_reports": 120,
+  "literal_radius_two_rival_occurrences": 144,
+  "literal_radius_three_rival_occurrences": 3504,
+  "max_radius_two_rivals": 2,
+  "unconditional_discard_counterexample": true
+}
