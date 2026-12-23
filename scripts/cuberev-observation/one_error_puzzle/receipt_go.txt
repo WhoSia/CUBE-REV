@@ -1,0 +1,15 @@
+leaf 5 0 -1 win=true
+leaf 5 0 0 win=false
+leaf 4 1 -1 win=false
+leaf 4 1 0 win=true
+leaf 4 1 1 win=true
+leaf 3 2 -1 win=false
+leaf 3 2 0 win=true
+leaf 3 2 1 win=true
+leaf 2 3 -1 win=false
+leaf 2 3 0 win=true
+leaf 2 3 1 win=true
+leaf 1 4 -1 win=true
+leaf 1 4 0 win=true
+leaf 1 4 1 win=false
+BFS=181440 leafClasses=14 internalClasses=35 calls=[900465 74854 5912 365 14] root=false
