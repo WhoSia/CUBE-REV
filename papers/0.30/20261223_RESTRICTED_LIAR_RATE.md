@@ -109,6 +109,14 @@ Independent numbers come from `offset_check.py`. It computes `R` from the defini
 
 The theorem therefore supersedes the earlier `R_1` conjecture, and this review answers the request to prove the upper bound.
 
+## Additive constant and stationary lies (observations, Claude)
+
+These are finite computations, not theorems (receipt `stationary_gap_receipt.txt`).
+
+- **Small families.** At the end of the computed range `D(e)` equals `ceil(R(e+1)) - 1` or `ceil(R(e+1))`, with period 1 when `R` is an integer and period 2 when `R` is a half-integer (`offset_period.py`). The cube has `+5` for even `e`, so the additive constant is not bounded by 1 in general; there it comes from integrality, `ceil(h/2)` per block of the phantom.
+- **Stationary lies.** A wrong answer that repeats is a fixed answer word `w`. The stationary cost is then `max_w I(w)` up to one reading per question, where `I(w)` is the least integer number of questions that leaves at most one hypothesis consistent with `w`. In 42 of 46 small families with 4 hypotheses and in all 40 tested with 5, `D(e) - max_w I(w)` grows by 1 for each lie up to `e = 6` (`stationary_gap.py`). Changing lies are then asymptotically costlier. For the cube the two costs are equal.
+- **Question.** For which families do changing and stationary lies have the same rate? A natural guess is that the maximum defining `R` must be attained at an answer word that no hypothesis matches everywhere, as the phantom for the cube. This is not checked.
+
 ## Refuted: `D <= f`
 
 An earlier version conjectured `f(r) - 1 <= D(r) <= f(r)` for every family and state, and a two-question drop of `f` that would imply it. The left inequality is proved above. The right one is false:

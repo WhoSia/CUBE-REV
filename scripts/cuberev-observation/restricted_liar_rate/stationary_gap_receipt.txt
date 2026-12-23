@@ -1,0 +1,9 @@
+stationary_gap.py, e <= 6. Key: (hypotheses, set of values of D(e) - max_w I(w) over e = 0..6): number of families
+(3, (0, 1, 2, 3, 4, 5, 6)) 3
+(4, (0,)) 4
+(4, (0, 1, 2, 3)) 6
+(4, (0, 1, 2, 3, 4, 5, 6)) 32
+(5, (0, 1, 2, 3, 4, 5, 6)) 33
+(5, (1, 2, 3, 4, 5, 6, 7)) 7
+offset_period.py, tail of D(e) - R(e+1): integer R gives a constant -1 or 0; R = 5/2 and 7/2 give the period (-1, -1/2).
+In every family tested, D(e) is ceil(R(e+1)) - 1 or ceil(R(e+1)) at the end of the computed range. The cube is different: 12(e+1) + 5 for even e.
