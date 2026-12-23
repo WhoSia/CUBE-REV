@@ -49,6 +49,14 @@ Maximising over `w` gives the bound. It is the cube phantom argument with the ph
 
 Observed rates: 2, 5/2, 3, 7/2, 4, 5. The families with 4 hypotheses exclude those in which one question refines another.
 
+## A value function
+
+For a state in which hypothesis `y` has `r_y - 1` errors left (`r_y = 0` if it is dead), let `f(r)` be the same expression with right-hand sides `r_y` instead of 1, over the live hypotheses. On 11 families with 4 hypotheses and about 2,000 sampled states with budgets up to 14, the exact value always satisfied
+
+    f(r) - 1 <= D(state) <= f(r).
+
+**Conjecture (strong form).** This holds for every family and every state. It would give the rate, and the policy that reads according to an optimal LP solution `t` at the maximising answer word is the natural candidate for the upper bound.
+
 ## Why it matters here
 
 The cube theorem is the instance `R_1 = 12`. If the conjecture holds, every observation problem in this project with repeated noisy readings has a computable asymptotic price per error, and the hard part of each exact result is only the additive constant.

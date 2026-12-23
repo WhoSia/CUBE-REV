@@ -19,3 +19,5 @@ slope 3 R1 3.0 R2 3.0 ok families 13
 slope 4 R1 4.0 R2 4.0 ok families 10
 slope 5 R1 5.0 R2 5.0 ok families 2
 families where slope, R1 and R2 differ: 0
+== value function: D - f over sampled states, 11 of the 42 families with 4 hypotheses, e<=14 (about 3 minutes)
+Counter({(-1.0, 0): 11})

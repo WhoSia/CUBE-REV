@@ -1475,6 +1475,8 @@
     "scripts/cuberev-observation/restricted_liar_rate/rate_lp.py",
     "scripts/cuberev-observation/restricted_liar_rate/receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/replay.sh",
+    "scripts/cuberev-observation/restricted_liar_rate/sample_states.cpp",
+    "scripts/cuberev-observation/restricted_liar_rate/value_function.py",
     "scripts/cuberev-observation/reversible_pair_audit.py",
     "scripts/cuberev-observation/robust_bad_pair_hypergraph.py",
     "scripts/cuberev-observation/robust_observation.py",
