@@ -1,5 +1,7 @@
 # CUBE-REV 0.29 AT1 — Missing ONLY: three primary original works/editions
 
+> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). Register new missing items there; this page is a CUBE-REV missing-only snapshot.
+
 **Current as of 2026-11-21, after the AS and AT original-edition intake sweeps.** This is a *living missing-only canonical pointer*. The original AR0 eight-item version, AS1 five-item version and all their dated differences remain recoverable in Git history. Do not repeat previously acquired or textually different versions in a missing-only output.
 
 ## Three actually missing original papers
@@ -28,3 +30,10 @@ Babai 1980's neighborhood-trace *distinguishing set* is a **nonadaptive graph ad
 The remaining proof bottleneck is not acquisition of a missing bibliography: it is **machine-checking the sound finite-sector certificate validator over all 52 immutable representative Rubik policy trees**, then its causal coupling to the real terminal corner sign.
 
 **Operational standard:** new papers go first to Research OS `00_INTAKE`; examine raw SHA-256, first/last printed pages, original date/version, duplicate records; move using original Google Drive IDs to `10_PAPERS` (or `11_BOOKS`/`11_SOURCES` when appropriate), then update this missing-only register. The AR0/AS1 versions remain in Git history.
+
+## 2026-12-23 Drive-ledger sync status
+
+- **MOVED_TO_DRIVE_LEDGER:** Harary & Melter (1976) → Drive ledger [009] (was [012] before numbering was closed); Slater (1975) → Drive ledger [010] (was [013]); both remain unowned in Drive.
+- **ACQUIRED:** Hennie (1964) — `30_OCR_WORKSHOP/IMAGE_SCANS` `Hennie (1964) — Fault Detecting Experiments for Sequential Circuits — IMAGE SCAN` (`1XvhGkHQkBBXT0JSujqjk0r5ct5UVh2Mu`), plus `11_SOURCES` presentation zip `1VdWt_RW7vIvmHGjndIaBbNOGsg-Yb5gl`.
+- **ACQUIRED from the AM1 §C edition holds:** Furst–Hopcroft–Luks (1980) IEEE FOCS 21 pp.36–41 `10_PAPERS` `1AhZmbHGT_8RnIZ3D4OoSTdZK7aZLYvkF` (plus Cornell TR `11_SOURCES` `1iKzVZUu7U1KQhc7kK5RPKkVO2RrG-a0a`); Knuth (1991) *Combinatorica* 11(1) 33–43 `10_PAPERS` `1mIhQ-9tchQp-quRSkFyFF5AY0m1HTdaZ`; Sokolovskii (1971) `10_PAPERS` `1LGuVfwiMk7mk_lT6egC36F4iING6XBIf`.
+- Net result: no CUBE-REV missing item remains outside the Drive ledger; the two open items are the Drive-ledger entries [009] and [010].

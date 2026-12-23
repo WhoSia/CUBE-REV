@@ -1,4 +1,7 @@
 # CUBE-REV 0.29 AM1 — Drive source-custody and missing-primary ledger
+
+> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). This AM1 ledger is a 2026-11-21 snapshot.
+
 **2026-11-21 · scoped recheck against connected Google Drive and 38–40 archives · branch `research/current`**
 
 ## Scope and evidence labels
@@ -65,3 +68,12 @@ Researcher-reviewer objections to preempt: Is the 48-action really an edge-game 
 ## E. Reading receipts / references
 
 [38.md](https://docs.google.com/document/d/1i1PGJXEGjkZUINXKDmO2MtIKuJI9MR6r/edit) and [39.md](https://docs.google.com/document/d/1AJLxObjP8VMi44uDvRW-aOd7mbxYUejR/edit) contain historical priority shifts, earlier missing-list amendments, and scientific cautions. [40.md](https://docs.google.com/document/d/1YvgD4yVMhb2jbj1iaT5QcQEQZWPWSOQA/edit) fixes manuscript versions and the 18→19 proof priority. The older [P8.22](../0.28/20261111_R14_P822_EXTENDED_MISSING_LITERATURE_AND_RAW_EVIDENCE.md) and later [P8.25/P8.26](../0.28/20261111_R14_P825_P826_UPDATED_MISSING_AND_SCIENTIFIC_AUDIT.md) should be read chronologically, not as two simultaneous inventory states.
+
+## 2026-12-23 sync status (AM1 §C rows)
+
+- Harary & Melter (1976) → MOVED_TO_DRIVE_LEDGER Drive ledger [009] (open); Slater (1975) → Drive ledger [010] (open).
+- Hennie (1964) → ACQUIRED: `30_OCR_WORKSHOP/IMAGE_SCANS` `1XvhGkHQkBBXT0JSujqjk0r5ct5UVh2Mu`.
+- Furst–Hopcroft–Luks (1980) FOCS edition → ACQUIRED: `10_PAPERS` `1AhZmbHGT_8RnIZ3D4OoSTdZK7aZLYvkF`.
+- Knuth (1991) *Combinatorica* edition → ACQUIRED: `10_PAPERS` `1mIhQ-9tchQp-quRSkFyFF5AY0m1HTdaZ`.
+- Sokolovskii (1971) → ACQUIRED: `10_PAPERS` `1LGuVfwiMk7mk_lT6egC36F4iING6XBIf`.
+- §B items (Zassenhaus, Vasilevskii, Kunkle & Cooperman, etc.) were already held at that snapshot.
