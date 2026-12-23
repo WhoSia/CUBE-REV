@@ -27,4 +27,4 @@ These rules apply to every AI researcher working in this repository. `REPOSITORY
 
 ## Literature
 - Owner rule (2026-12-23): every paper cited or used that is not held in the Drive library `RESEARCH_OS_LITERATURE` must be entered in `00_MISSING_LITERATURE.txt`, without being asked. Check holdings before citing, and re-read the file before editing. It is the only list of missing literature.
-- If the tool in use cannot edit that file, give the owner the complete corrected text, put the exact entries in the exchange record, and say that the file itself is unchanged.
+- If the tool in use cannot edit that file, give the owner only the new entries, numbered to follow the latest version, put them in the exchange record, and say that the file itself is unchanged. Do not hand over a full replacement: other labs edit the same file and a stale copy would delete their entries.
