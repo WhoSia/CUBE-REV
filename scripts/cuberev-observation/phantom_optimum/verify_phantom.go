@@ -1,0 +1,13 @@
+package main
+import("fmt";"math/rand")
+var labels=[]string{"UR","UF","UL","UB","DR","DF","DL","DB","FR","FL","BL","BR"}
+var corners=[]string{"URF","UFL","ULB","UBR","DFR","DLF","DBL","DRB"}
+func parity(p []int)int{v:=0;for i:=range p{for j:=0;j<i;j++{if p[j]>p[i]{v^=1}}};return v}
+func sector(a [24]byte)int{p:=make([]int,12);used:=0;flips:=0;for i:=0;i<12;i++{id:=-1;for j,l:=range labels{if a[2*i]==l[0]&&a[2*i+1]==l[1]{id=j;break};if a[2*i]==l[1]&&a[2*i+1]==l[0]{id=j;flips^=1;break}};if id<0||used&(1<<id)!=0{return -1};used|=1<<id;p[i]=id};if flips!=0{return -1};return parity(p)}
+func require(ok bool){if !ok{panic("certificate failed")}}
+func verify(a [24]byte)(int,int){sig:=sector(a);require(sig>=0);groups:=map[byte][]int{};for i:=0;i<24;i++{groups[a[i^1]]=append(groups[a[i^1]],i)};require(len(groups)==6);expected:=map[[2]int]bool{};for _,g:=range groups{require(len(g)==4);for i:=0;i<4;i++{for j:=i+1;j<4;j++{require(a[g[i]]!=a[g[j]]);x,y:=g[i],g[j];if x>y{x,y=y,x};expected[[2]int{x,y}]=true}}};require(len(expected)==36);got:=0;for i:=0;i<24;i++{for j:=i+1;j<24;j++{b:=a;b[i],b[j]=b[j],b[i];valid:=sector(b)==1-sig;require(valid==expected[[2]int{i,j}]);if valid{got++}}};return got,276}
+func main(){var a [24]byte;for i,l:=range labels{a[2*i]=l[0];a[2*i+1]=l[1]};a[0],a[2]=a[2],a[0];a[1],a[3]=a[3],a[1];require(sector(a)==1);n,pairs:=verify(a);fmt.Printf("explicit phantom=%s sign=%d repair_count=%d\n",string(a[:]),sector(a),n);r:=rand.New(rand.NewSource(20261209));for s:=0;s<256;s++{p:=r.Perm(12);flip:=0;var b [24]byte;for i,id:=range p{z:=r.Intn(2);if i==11{z=flip};flip^=z;b[2*i]=labels[id][z];b[2*i+1]=labels[id][1-z]};v,t:=verify(b);n+=v;pairs+=t};fmt.Printf("phantoms=257 repair_states=%d exhaustive_two_address_swaps=%d\n",n,pairs)
+ // Independent exhaustive local counts up to a feasible threshold. No optimization shortcut.
+ total:=0;for e:=1;e<=32;e++{k:=e+1;bound:=2*k+1;all,one:=bound+1,bound+1;three:=6;for a:=0;a<=bound;a++{for b:=0;b<=bound-a;b++{for c:=0;c<=bound-a-b;c++{for d:=0;d<=bound-a-b-c;d++{total++;x:=[]int{a,b,c,d};count:=0;for i:=0;i<4;i++{for j:=i+1;j<4;j++{if x[i]+x[j]<=e{count++}}};s:=a+b+c+d;if count==0&&s<all{all=s};if count<=1&&s<one{one=s};if e==1&&s<=3&&count<three{three=count}}}}};require(all==2*k+k%2);require(one==2*k);if e==1{require(three==3)};fmt.Printf("e=%d block_zero=%d block_at_most_one=%d global_phantom_lower=%d\n",e,all,one,5*all+one)};fmt.Printf("local_multiplicity_cases=%d\n",total)
+ min:=3;cnt:=0;for i,l:=range corners{for j,m:=range corners{if i>=j{continue};for x:=0;x<3;x++{for y:=0;y<3;y++{d:=0;for z:=0;z<3;z++{if l[(x+z)%3]!=m[(y+z)%3]{d++}};if d<min{min=d};cnt++}}}};require(min==2);fmt.Printf("corner_pairs=%d min_distance=%d\n",cnt,min)
+}

@@ -1,0 +1,36 @@
+explicit phantom=UFURULUBDRDFDLDBFRFLBLBR sign=1 repair_count=36
+phantoms=257 repair_states=9252 exhaustive_two_address_swaps=70932
+e=1 block_zero=4 block_at_most_one=4 global_phantom_lower=24
+e=2 block_zero=7 block_at_most_one=6 global_phantom_lower=41
+e=3 block_zero=8 block_at_most_one=8 global_phantom_lower=48
+e=4 block_zero=11 block_at_most_one=10 global_phantom_lower=65
+e=5 block_zero=12 block_at_most_one=12 global_phantom_lower=72
+e=6 block_zero=15 block_at_most_one=14 global_phantom_lower=89
+e=7 block_zero=16 block_at_most_one=16 global_phantom_lower=96
+e=8 block_zero=19 block_at_most_one=18 global_phantom_lower=113
+e=9 block_zero=20 block_at_most_one=20 global_phantom_lower=120
+e=10 block_zero=23 block_at_most_one=22 global_phantom_lower=137
+e=11 block_zero=24 block_at_most_one=24 global_phantom_lower=144
+e=12 block_zero=27 block_at_most_one=26 global_phantom_lower=161
+e=13 block_zero=28 block_at_most_one=28 global_phantom_lower=168
+e=14 block_zero=31 block_at_most_one=30 global_phantom_lower=185
+e=15 block_zero=32 block_at_most_one=32 global_phantom_lower=192
+e=16 block_zero=35 block_at_most_one=34 global_phantom_lower=209
+e=17 block_zero=36 block_at_most_one=36 global_phantom_lower=216
+e=18 block_zero=39 block_at_most_one=38 global_phantom_lower=233
+e=19 block_zero=40 block_at_most_one=40 global_phantom_lower=240
+e=20 block_zero=43 block_at_most_one=42 global_phantom_lower=257
+e=21 block_zero=44 block_at_most_one=44 global_phantom_lower=264
+e=22 block_zero=47 block_at_most_one=46 global_phantom_lower=281
+e=23 block_zero=48 block_at_most_one=48 global_phantom_lower=288
+e=24 block_zero=51 block_at_most_one=50 global_phantom_lower=305
+e=25 block_zero=52 block_at_most_one=52 global_phantom_lower=312
+e=26 block_zero=55 block_at_most_one=54 global_phantom_lower=329
+e=27 block_zero=56 block_at_most_one=56 global_phantom_lower=336
+e=28 block_zero=59 block_at_most_one=58 global_phantom_lower=353
+e=29 block_zero=60 block_at_most_one=60 global_phantom_lower=360
+e=30 block_zero=63 block_at_most_one=62 global_phantom_lower=377
+e=31 block_zero=64 block_at_most_one=64 global_phantom_lower=384
+e=32 block_zero=67 block_at_most_one=66 global_phantom_lower=401
+local_multiplicity_cases=7245632
+corner_pairs=252 min_distance=2
