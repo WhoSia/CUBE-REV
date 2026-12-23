@@ -8,7 +8,7 @@ Status: `D(e) = R(e+1) + O(1)` for every fixed family that separates the hypothe
 
 `M` hypotheses, a fixed finite family of questions, each question a partition of the hypotheses (its answer is the block that contains the truth). Questions may be repeated, at most `e` answers are wrong, and a wrong answer may differ between repetitions. `D(e)` is the adaptive worst-case number of questions that identifies the truth. For a fixed family, what is `lim D(e)/e`?
 
-For all binary questions and `M >= 3` the answer is 3 (the 1/3 threshold of Spencer and Winkler). The cube result of `20261223_CHANGING_ERRORS_EXACT_OPTIMUM.md` gives 12 for the cube family. Here is a candidate formula for every family.
+When every binary subset question is available and `M >= 3`, the rate is 3. This agrees with the total-lie threshold of Spencer and Winkler (1992) in its own setting; the fixed-hypothesis rate follows independently from the packing formula below. The cube result of `20261223_CHANGING_ERRORS_EXACT_OPTIMUM.md` gives 12 for the cube family. Here is a candidate formula for every family.
 
 ## The rate
 
@@ -28,7 +28,7 @@ A state is an integer vector `r`, where `r_y = e + 1 - (number of answers that y
 
 In particular `R(e+1) - 1 <= D(e) <= R(e+1) + A`, so each further allowed lie costs `R` questions on average.
 
-**Corollary.** If the number of lies in an `n`-question game is at most `rho n`, the truth can be found for all large `n` when `rho < 1/R`, and for no large `n` when `rho > 1/R`. For all binary questions and `M >= 3`, `R = 3`, which is the 1/3 threshold.
+**Corollary.** If the number of lies in an `n`-question game is at most `rho n`, the truth can be found for all large `n` when `rho < 1/R`, and for no large `n` when `rho > 1/R`. When every binary subset question is available and `M >= 3`, `R = 3`. Indeed unit weights on three hypotheses satisfy every partition constraint (one side has at most one unit). Conversely if the total weight exceeds 3 and every weight is at most 1, greedily collect a subset of weight strictly above 1 and at most 2; its complement also exceeds 1, violating that question constraint. This fixed-M argument needs no threshold theorem.
 
 ### The earlier R_1 and R_2
 
@@ -151,7 +151,7 @@ The samples that supported it had only 4 hypotheses. The two-question drop is th
 
 ## Literature
 
-Not found so far, which does not establish novelty. Two-batch liar games on a general channel (arXiv:0903.4866) fix the number of lies, let the search space grow and allow every partition. Dagan, Filmus, Kane and Moran (arXiv:1811.02177) treat restricted questions with bounds in `n` and `k` whose `k log k` and `k^2` terms are not sharp for fixed `n` and growing `k`. Both were checked through extracted summaries, not read in full. Spencer and Winkler (1992), Dumitriu and Spencer (2005) and Kenyon and Yao (1990) have not been read in the original. The proof has the form of a potential-function argument for a repeated vector-payoff game, so results on approachability with fast rates should also be checked.
+Not found so far, which does not establish novelty. Two-batch liar games on a general channel (arXiv:0903.4866) fix the number of lies, let the search space grow and allow every partition. Dagan, Filmus, Kane and Moran (arXiv:1811.02177) treat restricted questions with bounds in `n` and `k` whose `k log k` and `k^2` terms are not sharp for fixed `n` and growing `k`. Both were checked through extracted summaries, not read in full. Spencer and Winkler, *Three Thresholds for a Liar* (1992; author manuscript dated 1991-11-05, pp. 2–4 and total-lie game pp. 7–11), study arbitrary subset questions at fixed lie fraction with the hypothesis count increasing and have a total-lie adversary threshold of 1/3 (their boundary lower bound uses at least five hypotheses). The fixed-M rate for all subset questions above is a separate consequence of our packing formula, and their theorem does not establish the rate for a restricted question family. The Drive author manuscript and shared study note were consulted; journal version not collated. Dumitriu and Spencer (2005) and Kenyon and Yao (1990) have not been read in the original. The proof has the form of a potential-function argument for a repeated vector-payoff game, so results on approachability with fast rates should also be checked.
 
 ## Next
 
