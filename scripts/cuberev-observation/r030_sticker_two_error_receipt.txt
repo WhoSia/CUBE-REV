@@ -1,0 +1,7 @@
+new_worst=1 candidates=2 transcript=BDUFULUBDRDFDLDBFRFLBLBRURFUFLULBUBRDFRDLFDBLDRB
+new_worst=2 candidates=3 transcript=BLUFULUBDRDFDLDBFRFLBLBRURFUFLULBUBRDFRDLFDBLDRB
+new_worst=17 candidates=36 transcript=BRUFULUBDRDFDLDBFRFLBLURURFUFLULBUBRDFRDLFDBLDRB
+sector_ball=979,37 joint_ball=781 distances=3:48,4:732,
+ambiguous_transcripts=3504 total_transcripts=28441 max_candidates=36 worst_tail=17 nodes=5112
+sizes=2:2604,3:720,4:132,12:12,36:36,
+tails=1:2820,2:576,3:60,11:12,17:36,
