@@ -1,0 +1,14 @@
+triangle {"n":3,"states":12,"words_next_to_state":18} R = n
+path3 {"n":3,"states":12,"words_next_to_state":24} R = n
+star3 {"n":3,"states":12,"words_next_to_state":24} R = n
+matching3 {"n":3,"states":12,"words_next_to_state":36} R = n
+star4 {"n":4,"states":96,"words_next_to_state":40} R = n
+C4 {"n":4,"states":96,"words_next_to_state":32} R = n
+matching4 {"n":4,"states":96,"words_next_to_state":64} R = n
+star4edge {"n":5,"states":960,"words_next_to_state":70} R = n
+star5 {"n":5,"states":960,"words_next_to_state":60} R = n
+K4minus {"n":5,"states":960,"words_next_to_state":40} R = n
+K4 {"n":6,"states":11520,"words_next_to_state":48} R = n
+star6 {"n":6,"states":11520,"words_next_to_state":84} R = n
+control rejected (odd orientation allowed): phantom legal
+control rejected (two edges): cost w legal
