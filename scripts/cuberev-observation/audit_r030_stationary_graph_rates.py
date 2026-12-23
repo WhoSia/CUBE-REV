@@ -81,6 +81,9 @@ def audit(name, edges):
 K4=list(combinations(range(4),2))
 K5=list(combinations(range(5),2))
 graphs = [
+    ('matching5',[(2*i,2*i+1) for i in range(5)]),
+    ('star5',[(0,i) for i in range(1,6)]),
+    ('K4_minus_edge',K4[:-1]),
     ('matching6',[(2*i,2*i+1) for i in range(6)]),
     ('path6',[(i,i+1) for i in range(6)]),
     ('star6',[(0,i) for i in range(1,7)]),

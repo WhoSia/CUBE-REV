@@ -9,7 +9,7 @@ formalized). Uses the stationary LP rate theorem in
 
 ## Theorem
 
-Let G be a simple colour graph with n>=6 edges, with isolated vertices
+Let G be a simple colour graph with n>=3 edges, with isolated vertices
 ignored. Use its ordered endpoint code with known label permutation
 sign and even orientation sum. Observations are freely chosen
 individual addresses. Let l be the number of degree-one vertices and
@@ -21,8 +21,10 @@ S_G=lim D_stat(e)/e is
     n-1     otherwise.
 
 Thus the changing error rate n exceeds the stationary rate by exactly
-0, 1/2, or 1. The threshold n>=6 is used to discard near-legal words;
-the cases n<6 and exact finite-budget offsets remain separate.
+0, 1/2, or 1. The proof is uniform for n>=5; the n=3,4
+cases are finite exact certificates below. Exact finite-budget offsets
+remain separate. For n=2 there are just two legal states, giving
+D_stat(e)=e+1 and D_changing(e)=2e+1; for n=1 the state is unique.
 
 ## Preliminaries
 
@@ -63,12 +65,18 @@ the orientation parity convention used in the prior graph notes.
 If w contains a nonedge row, weight both addresses of that row by 1.
 Every legal word is covered at cost 2. If it contains duplicated edge
 labels, weight the four addresses of two duplicate rows by 1, cost 4.
-For n>=6 these costs are <=n-1.
+For n>=5 these costs are <=n-1.
 
-If w is within distance one of a legal word, the general changing LP
-cover in 20261223_COLOUR_GRAPH_RATE.md has cost <=(2n+3)/3
-(including the possible unit slack for a legal word). Since the
-stationary cost is <= the changing LP value, S_w<=n-1 for n>=6.
+If w is within distance one of a legal word u, omit u. All other
+legal words are at distance at least two. By the separator lemma of
+20261223_SINGLE_COORDINATE_GRAPH_FINISH.md, when there are any
+distance-two candidates they all differ from u at a common coordinate
+j other than its discrepancy coordinate relative to w. Thus they all
+differ from w at j. Give j weight 2/3 and every other address weight
+1/3. All distance-two supports contain j, and longer supports are
+covered. If there are no distance-two candidates, uniform 1/3 suffices.
+The cost is <=(2n+1)/3<=n-1 already for n>=4. This removes the
+earlier unnecessary n>=6 threshold from the near-legal case.
 
 Otherwise w assigns all labels once, but is illegal. If both parities
 are wrong, there is no legal distance-two word: the only such moves
@@ -142,13 +150,43 @@ If l=1 and all other degrees >=4, the singleton contributes zero
 and all other cliques retain d(c)/2 after any omission. The lower
 bound is n-1/2. Together with the covers this proves the theorem.
 
+## Small graphs, n=3 and n=4
+
+The degree formula always predicts n-1 in these two sizes: the
+5 and 11 nonisomorphic graphs, respectively, are enumerated by the
+following construction. Starting with the empty graph, add an edge
+between old vertices or up to two new vertices, then canonically
+relabel within degree classes and deduplicate. Every simple graph
+without isolated vertices occurs by deleting an edge and reversing
+the construction. Degree classes and their sorted order are invariant
+under isomorphism.
+
+For any nonedge row the two addresses of that row give a cover of
+cost 2 <= n-1. If the answer word is at distance >=3 from all legal
+words, uniform weight 1/3 costs 2n/3 <= n-1. In the remaining case,
+a legal word u at distance <=2 is carried to the canonical word by
+permuting rows and reversing an even subset of rows, preserving the
+code (permutation sign and orientation parity are fixed, relative
+to the reference). Thus only valid-row words within distance two of
+the canonical word need be checked.
+
+The exact integer-grid audit below enumerates them, and constructs a
+nonnegative coordinate cover of total n-1 leaving at most one legal
+word uncovered. Weights are multiples of 1/2; every selected
+certificate is checked again against the literal code. This is a
+complete finite proof of the upper bound in these sizes, conditional
+on the symmetry reduction, not a sampled LP estimate. The orientation
+phantom supplies the lower bound n-1. No external solver is needed.
+
+    python scripts/cuberev-observation/audit_r030_small_stationary_colour_graphs.py
+
 ## Independent finite check
 
 python scripts/cuberev-observation/audit_r030_stationary_graph_rates.py
 
 Enumerates legal words within distance four of canonical sign and
 orientation phantoms, using a row-wise search with exact permutation
-and orientation parity and a distance bound. Ten graphs exercise
+and orientation parity and a distance bound. Thirteen graphs exercise
 all three rates, including K4, K4 with a leaf, K5 with one or two
 leaves, a star, a matching, a path, and a degree-two extension.
 Checks the constructed half-integer covers, omitted support
