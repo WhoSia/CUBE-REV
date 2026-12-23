@@ -1,0 +1,254 @@
+[
+  {
+    "graph": "matching",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 26,
+    "minimal_supports": 10,
+    "A": false,
+    "B": false,
+    "optima": [
+      9,
+      14,
+      19,
+      24,
+      29,
+      34
+    ]
+  },
+  {
+    "graph": "matching",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 26,
+    "minimal_supports": 10,
+    "A": false,
+    "B": false,
+    "optima": [
+      9,
+      14,
+      19,
+      24,
+      29,
+      34
+    ]
+  },
+  {
+    "graph": "single_pair",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 296,
+    "minimal_supports": 10,
+    "A": false,
+    "B": false,
+    "optima": [
+      9,
+      14,
+      19,
+      24,
+      29,
+      34
+    ]
+  },
+  {
+    "graph": "single_pair",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 296,
+    "minimal_supports": 10,
+    "A": false,
+    "B": false,
+    "optima": [
+      9,
+      14,
+      19,
+      24,
+      29,
+      34
+    ]
+  },
+  {
+    "graph": "path3",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 416,
+    "minimal_supports": 130,
+    "A": true,
+    "B": false,
+    "optima": [
+      9,
+      15,
+      19,
+      25,
+      29,
+      35
+    ]
+  },
+  {
+    "graph": "path3",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 416,
+    "minimal_supports": 130,
+    "A": true,
+    "B": false,
+    "optima": [
+      9,
+      15,
+      19,
+      25,
+      29,
+      35
+    ]
+  },
+  {
+    "graph": "triangle",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 576,
+    "minimal_supports": 130,
+    "A": true,
+    "B": false,
+    "optima": [
+      9,
+      15,
+      19,
+      25,
+      29,
+      35
+    ]
+  },
+  {
+    "graph": "triangle",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 576,
+    "minimal_supports": 130,
+    "A": true,
+    "B": false,
+    "optima": [
+      9,
+      15,
+      19,
+      25,
+      29,
+      35
+    ]
+  },
+  {
+    "graph": "two_P2",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 456,
+    "minimal_supports": 90,
+    "A": false,
+    "B": true,
+    "optima": [
+      9,
+      16,
+      19,
+      26,
+      29,
+      36
+    ]
+  },
+  {
+    "graph": "two_P2",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 456,
+    "minimal_supports": 90,
+    "A": false,
+    "B": true,
+    "optima": [
+      9,
+      16,
+      19,
+      26,
+      29,
+      36
+    ]
+  },
+  {
+    "graph": "path4",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 576,
+    "minimal_supports": 210,
+    "A": true,
+    "B": true,
+    "optima": [
+      9,
+      17,
+      19,
+      27,
+      29,
+      37
+    ]
+  },
+  {
+    "graph": "path4",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 576,
+    "minimal_supports": 210,
+    "A": true,
+    "B": true,
+    "optima": [
+      9,
+      17,
+      19,
+      27,
+      29,
+      37
+    ]
+  },
+  {
+    "graph": "cycle5",
+    "sign": 0,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 656,
+    "minimal_supports": 210,
+    "A": true,
+    "B": true,
+    "optima": [
+      9,
+      17,
+      19,
+      27,
+      29,
+      37
+    ]
+  },
+  {
+    "graph": "cycle5",
+    "sign": 1,
+    "states": 960,
+    "all_pair_count": 460320,
+    "supports": 656,
+    "minimal_supports": 210,
+    "A": true,
+    "B": true,
+    "optima": [
+      9,
+      17,
+      19,
+      27,
+      29,
+      37
+    ]
+  }
+]
