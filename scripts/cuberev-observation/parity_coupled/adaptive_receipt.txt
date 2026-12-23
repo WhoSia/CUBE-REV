@@ -1,0 +1,11 @@
+direct balanced base q0 replies[0..3]=1000
+direct balanced base q1 replies[0..3]=1000
+direct balanced base q2 replies[0..3]=1000
+direct balanced base q3 replies[0..3]=1000
+1+3 states=12 cap4=false optimum=5 calls=132 memo=29
+2+2 states=12 cap4=false optimum=5 calls=177 memo=36
+1+4 states=60 cap5=false optimum=6 calls=1355 memo=231
+2+3 states=60 cap5=false optimum=6 calls=1711 memo=281
+1+5 states=360 cap6=false optimum=7 calls=14465 memo=2012
+2+4 states=360 cap6=false optimum=7 calls=18327 memo=2511
+3+3 states=360 cap6=false optimum=7 calls=19451 memo=2617

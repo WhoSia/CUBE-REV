@@ -1,0 +1,16 @@
+supports 1+3 states=12 pairs=66 cross2=3 pure3=1 minimal=4
+supports 2+2 states=12 pairs=66 cross2=4 pure3=0 minimal=4
+supports 1+4 states=60 pairs=1770 cross2=4 pure3=4 minimal=8
+supports 2+3 states=60 pairs=1770 cross2=6 pure3=1 minimal=7
+supports 1+5 states=360 pairs=64620 cross2=5 pure3=10 minimal=15
+supports 2+4 states=360 pairs=64620 cross2=8 pure3=4 minimal=12
+supports 3+3 states=360 pairs=64620 cross2=9 pure3=2 minimal=11
+supports 1+6 states=2520 pairs=3173940 cross2=6 pure3=20 minimal=26
+supports 2+5 states=2520 pairs=3173940 cross2=10 pure3=10 minimal=20
+supports 3+4 states=2520 pairs=3173940 cross2=12 pure3=5 minimal=17
+8-puzzle e=1 fixed=13
+8-puzzle e=2 fixed=22
+8-puzzle e=3 fixed=31
+8-puzzle e=4 fixed=39
+8-puzzle e=5 fixed=48
+weighted cases=115 closed-form cases=45 PASS
