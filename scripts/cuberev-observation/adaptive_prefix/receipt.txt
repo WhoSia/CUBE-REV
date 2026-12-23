@@ -1,0 +1,3 @@
+sticker states=256 cases=56576 depth22=41728 depth23=14080 depth24=768 max_candidates=6 mean=22.276
+frame states=256 cases=197376 depth22=180850 depth23=15758 depth24=768 max_candidates=6 mean=22.0876
+seconds=18.0742

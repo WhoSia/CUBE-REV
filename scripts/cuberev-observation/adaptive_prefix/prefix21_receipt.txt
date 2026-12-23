@@ -1,0 +1,34 @@
+FAIL prefix21=RUUBLUFRLDFDFLDBDRFUB sign=1 sample=0 actual_error_pos=-1 candidates=9
+RUUBLUFRLDFDFLDBDRFUBLRB 0
+RURBLUFRLDFDFLDBDRFUBULB 1
+RULBLUFRLDFDFLDBDRFUBRUB 1
+RUUBLBFRLDFDFLDBDRFUBRLU 1
+RUUBLUFRLBFDFLDBDRFUBRLD 1
+RUUBLUFRLDFDBLDBDRFUBRLF 1
+RUUBLUFRLDFDFLRBDRFUBDLB 1
+RUUBLUFRLDFDFLLBDRFUBRDB 1
+RUUBLUFRLDFDFLDBDRFULBBR 1
+query=0 adversary=R survivors=9
+query=1 adversary=U survivors=9
+query=2 adversary=U survivors=7
+query=3 adversary=B survivors=9
+query=4 adversary=L survivors=9
+query=5 adversary=U survivors=8
+query=6 adversary=F survivors=9
+query=7 adversary=R survivors=9
+query=8 adversary=L survivors=9
+query=9 adversary=D survivors=8
+query=10 adversary=F survivors=9
+query=11 adversary=D survivors=9
+query=12 adversary=F survivors=8
+query=13 adversary=L survivors=9
+query=14 adversary=D survivors=7
+query=15 adversary=B survivors=9
+query=16 adversary=D survivors=9
+query=17 adversary=R survivors=9
+query=18 adversary=F survivors=9
+query=19 adversary=U survivors=9
+query=20 adversary=B survivors=8
+query=21 adversary=R survivors=6
+query=22 adversary=L survivors=6
+query=23 adversary=B survivors=5
