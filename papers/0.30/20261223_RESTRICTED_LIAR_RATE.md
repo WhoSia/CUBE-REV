@@ -57,6 +57,12 @@ For a state in which hypothesis `y` has `r_y - 1` errors left (`r_y = 0` if it i
 
 **Conjecture (strong form).** This holds for every family and every state. It would give the rate, and the policy that reads according to an optimal LP solution `t` at the maximising answer word is the natural candidate for the upper bound.
 
+### Toward a proof: the potential drops by two in two questions
+
+A proof of `D <= f` by induction needs a question that lowers `f` by 1 whatever the answer. That fails: for the family `{0},{1,2},{3}` and `{1},{2},{0,3}` at the start with `e = 8`, `f = 18`, and each question has an answer that leaves `f = 18`.
+
+Two questions are enough on everything tested so far. From every sampled state the questioner can choose a question, and after any answer a second one, so that `f` drops by at least the number of questions asked. Checked on 668 states (11 families with 4 hypotheses, `e <= 8`) with `potential_steps.py`. This would give `D <= f` by induction. **CONJECTURE**, under wider test.
+
 ## Why it matters here
 
 The cube theorem is the instance `R_1 = 12`. If the conjecture holds, every observation problem in this project with repeated noisy readings has a computable asymptotic price per error, and the hard part of each exact result is only the additive constant.
