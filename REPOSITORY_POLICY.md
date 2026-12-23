@@ -2,6 +2,31 @@
 
 CUBE-REV uses GitHub as the compact executable/reproducibility layer, not as the historical archive.
 
+## Research OS binding
+
+The global Research OS Runtime Bootstrap is the sole owner of cross-project runtime and authorship doctrine. This section is only the CUBE-REV routing binding; it must not fork or silently override global rules.
+
+```yaml
+cube_rev_research_os_binding:
+  schema: cube-rev.research-os-binding.v1
+  project_id: CUBE-REV
+  aliases: ["CUBE-REV", "CUBE REV"]
+  runtime_bootstrap_page: "3eaef561cf928120b0a6d2f0598f9b14"
+  lab_entry_card_page: "3c4ef561cf9281f49013e1fe8bed990f"
+  current_entry_index_page: "431ef561cf92813c9067f3101edbcecf"
+  scientific_owner_page: "424ef561cf92810d9670dbb2caaec307"
+  lineage_doctrine_page: "431ef561cf9281e68c0bfc5932de238d"
+  expected_human_author_login: "WhoSia"
+  branch_head_registry: "collection://bce82676-7d26-4118-a947-692187f8248c"
+  active_branch: "research/current"
+  history_authority: "human_only"
+  automation_mode: "read_only_compute_audit_receipts"
+```
+
+On each research resumption, follow the Bootstrap's order: read the global Bootstrap, this Lab's Entry Card/current Entry Index, the current Registry head, and the live Git branch/head. Resolve the active scientific owner by semantic ID, not page title or recency alone. If Notion owner, Registry, and Git head disagree, stop promotion and set the route to `MANUAL_REVIEW`; do not guess which source is authoritative. The 0.30 scientific mainline is distinct from Paper 1 publication maintenance and archived R1.x material.
+
+The physical-noise/error-budget work is a formal sensing subtrack. It is not evidence about human cognition or human observation behavior. Keep an explicit return edge to `CR-ORIGIN` / `CR-HUMAN` before making behavioral claims. This binding is a deterministic retrieval contract, not a background agent, scheduler, or cross-chat push; automation is request-driven and read-only.
+
 ## Durable branches
 
 - `main` — deployed/public surface. Keep stable unless a deliberate public release or deployment transition is authorized.
@@ -17,6 +42,14 @@ Do not create one branch per stage, court, generation, experiment, receipt, or s
 - Branches are not archival snapshots.
 
 The pre-P14 full-history bundle is the recovery surface for retired branches. Once a branch is represented in that sealed bundle and no longer serves the current executable lineage, delete the remote branch.
+
+## Human-authored history and read-only automation
+
+The Research OS Bootstrap prohibits AI/bot authorship and repository-history mutation. The assistant may prepare diffs, patches, tests, receipts, and rollback instructions, but must not create or sign commits, push, merge, tag, or mutate refs. The user performs any Git history operation through their own authenticated account; never impersonate the user by setting their author or committer identity.
+
+GitHub Actions and repository automation may compute, test, compare, and emit artifacts/receipts only. New or modified workflows must declare the minimum read-only token permission (`contents: read`), set `persist-credentials: false` on checkout, and must not write repository history or source-of-truth records. The P7 audit enforces the default-branch reachable author/committer check.
+
+A commit-ready unit is one reusable result or concrete falsifier with its source, deterministic test, frozen receipt, scope ceiling, active-set manifest update, and rollback path. Keep units small and reviewable, but do not create commits per chat turn or per exploratory loop: commit count is not progress. Do not separate a claim from the code and evidence required to reproduce it.
 
 ## Continuous cleanup rule
 

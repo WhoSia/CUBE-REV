@@ -12,14 +12,20 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Enforce exact active-only repository invariant
         run: |
           set -euo pipefail
+          git fetch --no-tags origin +refs/heads/research/current:refs/remotes/origin/research/current
           git ls-files | sort | tee /tmp/tracked-files.txt
           node - <<'NODE'
           const fs=require('fs');
+          const cp=require('child_process');
           const m=require('./g7/p7/active-set-manifest.json');
           const files=fs.readFileSync('/tmp/tracked-files.txt','utf8').trim().split(/\r?\n/).filter(Boolean);
           const actual=new Set(files);
@@ -27,15 +33,38 @@ jobs:
           const duplicateAllowed=m.allowed_paths.filter((p,i)=>m.allowed_paths.indexOf(p)!==i);
           const sortedAllowed=[...m.allowed_paths].sort();
           const manifestOrderOK=m.allowed_paths.every((p,i)=>p===sortedAllowed[i]);
-          const headAuthor=require('child_process').execFileSync('git',['show','-s','--format=%an <%ae> / %cn <%ce>','HEAD'],{encoding:'utf8'}).trim();
-          const botCommit=/github-actions\[bot\]|41898282\+github-actions\[bot\]/i.test(headAuthor);
+          const headAuthor=cp.execFileSync('git',['show','-s','--format=%an <%ae> / %cn <%ce>','HEAD'],{encoding:'utf8'}).trim();
+          const policy=fs.readFileSync('REPOSITORY_POLICY.md','utf8');
+          const requiredBinding=[
+            'schema: cube-rev.research-os-binding.v1',
+            'runtime_bootstrap_page: \"3eaef561cf928120b0a6d2f0598f9b14\"',
+            'lab_entry_card_page: \"3c4ef561cf9281f49013e1fe8bed990f\"',
+            'current_entry_index_page: \"431ef561cf92813c9067f3101edbcecf\"',
+            'scientific_owner_page: \"424ef561cf92810d9670dbb2caaec307\"',
+            'lineage_doctrine_page: \"431ef561cf9281e68c0bfc5932de238d\"',
+            'expected_human_author_login: \"WhoSia\"',
+            'branch_head_registry: \"collection://bce82676-7d26-4118-a947-692187f8248c\"',
+            'active_branch: \"research/current\"',
+            'history_authority: \"human_only\"',
+            'automation_mode: \"read_only_compute_audit_receipts\"'
+          ];
+          const missingBinding=requiredBinding.filter(line=>!policy.includes(line));
+          const historyText=cp.execFileSync('git',['log','origin/research/current','--format=%H%x09%an%x09%ae%x09%cn%x09%ce'],{encoding:'utf8'}).trim();
+          const history=historyText?historyText.split(/\r?\n/).filter(Boolean).map(line=>{const [sha,author,authorEmail,committer,committerEmail]=line.split('\t');return {sha,author,authorEmail,committer,committerEmail};}):[];
+          const botIdentity=/(?:\[\s*bot\s*\]|github-actions|dependabot|renovate|\bautomation\b|\bbot\b)/i;
+          const botHistory=history.filter(c=>botIdentity.test([c.author,c.authorEmail,c.committer,c.committerEmail].join(' ')));
           const unexpected=files.filter(p=>!allowed.has(p));
           const missing=m.allowed_paths.filter(p=>!actual.has(p));
           fs.writeFileSync('/tmp/unexpected-files.txt',unexpected.join('\n')+(unexpected.length?'\n':''));
           fs.writeFileSync('/tmp/missing-active-files.txt',missing.join('\n')+(missing.length?'\n':''));
+          fs.writeFileSync('/tmp/bot-history-violations.json',JSON.stringify(botHistory,null,2)+'\n');
           const top={}; for(const p of files){const k=p.split('/')[0];top[k]=(top[k]||0)+1;}
           const report={
-            schema_version:'cube-rev.p7.active-set-audit.v2',
+            schema_version:'cube-rev.p7.active-set-audit.v3',
+            default_branch:'research/current',
+            default_branch_history_commits:history.length,
+            default_branch_bot_identity_commits:botHistory,
+            repository_policy_binding_missing:missingBinding,
             tracked_files:files.length,
             allowed_files:m.allowed_paths.length,
             unexpected_files:unexpected,
@@ -43,22 +72,25 @@ jobs:
             duplicate_allowed_paths:duplicateAllowed,
             allowed_paths_sorted:manifestOrderOK,
             head_author_committer:headAuthor,
-            github_actions_bot_commit:botCommit,
             top_level_counts:Object.fromEntries(Object.entries(top).sort((a,b)=>b[1]-a[1])),
-            pass:unexpected.length===0&&missing.length===0&&duplicateAllowed.length===0&&manifestOrderOK&&!botCommit&&files.length===m.allowed_paths.length
+            pass:unexpected.length===0&&missing.length===0&&duplicateAllowed.length===0&&manifestOrderOK&&botHistory.length===0&&missingBinding.length===0&&files.length===m.allowed_paths.length
           };
           fs.writeFileSync('/tmp/active-set-audit.json',JSON.stringify(report,null,2)+'\n');
-          console.log('P7_REPO_ACTIVE_SET_AUDIT_V2');
+          console.log('P7_REPO_ACTIVE_SET_AUDIT_V3');
           console.log('TRACKED_FILES\t'+files.length);
           console.log('ALLOWED_FILES\t'+m.allowed_paths.length);
           console.log('UNEXPECTED_FILES\t'+unexpected.length);
           console.log('MISSING_ACTIVE_FILES\t'+missing.length);
           console.log('DUPLICATE_ALLOWED_PATHS\t'+duplicateAllowed.length);
           console.log('MANIFEST_SORTED\t'+manifestOrderOK);
+          console.log('DEFAULT_BRANCH_HISTORY_COMMITS\t'+history.length);
+          console.log('BOT_AUTHOR_OR_COMMITTER_COMMITS\t'+botHistory.length);
+          console.log('RESEARCH_OS_BINDING_MISSING\t'+missingBinding.length);
           console.log('HEAD_AUTHOR_COMMITTER\t'+headAuthor);
-          console.log('BOT_COMMIT_FORBIDDEN\t'+botCommit);
           if(unexpected.length) console.log('UNEXPECTED\n'+unexpected.join('\n'));
           if(missing.length) console.log('MISSING\n'+missing.join('\n'));
+          if(botHistory.length) console.log('BOT_HISTORY_VIOLATIONS\n'+JSON.stringify(botHistory,null,2));
+          if(missingBinding.length) console.log('RESEARCH_OS_BINDING_MISSING_LINES\n'+missingBinding.join('\n'));
           if(!report.pass) process.exit(1);
           console.log('P7_REPO_EXACT_ACTIVE_SET_PASS');
           NODE
@@ -70,5 +102,6 @@ jobs:
             /tmp/tracked-files.txt
             /tmp/unexpected-files.txt
             /tmp/missing-active-files.txt
+            /tmp/bot-history-violations.json
             /tmp/active-set-audit.json
           retention-days: 30
