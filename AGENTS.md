@@ -24,3 +24,7 @@ These rules apply to every AI researcher working in this repository. `REPOSITORY
 - Use one status: CONJECTURE, PARTIAL, COMPUTATIONALLY VERIFIED, PROVED, FORMALLY VERIFIED, REFUTED, OPEN. For PROVED, say whether it was independently reviewed.
 - A finite search is not a general theorem. For Lean, report the statement, axioms, `sorry` and `native_decide` use.
 - Keep these models apart: physical cube and colour graph; final state and action history; visible-state and blind memory; sticker and frame errors; changing and stationary errors; adversarial and random errors; ideal observer and human cognition.
+
+## Literature
+- Owner rule (2026-12-23): every paper cited or used that is not held in the Drive library `RESEARCH_OS_LITERATURE` must be entered in `00_MISSING_LITERATURE.txt`, without being asked. Check holdings before citing, and re-read the file before editing. It is the only list of missing literature.
+- If the tool in use cannot edit that file, give the owner the complete corrected text, put the exact entries in the exchange record, and say that the file itself is unchanged.
