@@ -1,0 +1,126 @@
+== margin_policy_dp
+1: 24 L24 (+0) U26
+2: 47 L41 (+6) U47
+3: 50 L48 (+2) U50
+4: 71 L65 (+6) U71
+5: 74 L72 (+2) U74
+6: 95 L89 (+6) U95
+7: 98 L96 (+2) U98
+8: 119 L113 (+6) U119
+9: 122 L120 (+2) U122
+10: 143 L137 (+6) U143
+11: 146 L144 (+2) U146
+12: 167 L161 (+6) U167
+13: 170 L168 (+2) U170
+14: 191 L185 (+6) U191
+15: 194 L192 (+2) U194
+16: 215 L209 (+6) U215
+17: 218 L216 (+2) U218
+18: 239 L233 (+6) U239
+19: 242 L240 (+2) U242
+20: 263 L257 (+6) U263
+21: 266 L264 (+2) U266
+22: 287 L281 (+6) U287
+23: 290 L288 (+2) U290
+24: 311 L305 (+6) U311
+25: 314 L312 (+2) U314
+26: 335 L329 (+6) U335
+27: 338 L336 (+2) U338
+28: 359 L353 (+6) U359
+29: 362 L360 (+2) U362
+30: 383 L377 (+6) U383
+31: 386 L384 (+2) U386
+32: 407 L401 (+6) U407
+33: 410 L408 (+2) U410
+34: 431 L425 (+6) U431
+35: 434 L432 (+2) U434
+36: 455 L449 (+6) U455
+37: 458 L456 (+2) U458
+38: 479 L473 (+6) U479
+39: 482 L480 (+2) U482
+40: 503 L497 (+6) U503
+41: 506 L504 (+2) U506
+42: 527 L521 (+6) U527
+43: 530 L528 (+2) U530
+44: 551 L545 (+6) U551
+45: 554 L552 (+2) U554
+46: 575 L569 (+6) U575
+47: 578 L576 (+2) U578
+48: 599 L593 (+6) U599
+49: 602 L600 (+2) U602
+50: 623 L617 (+6) U623
+51: 626 L624 (+2) U626
+52: 647 L641 (+6) U647
+53: 650 L648 (+2) U650
+54: 671 L665 (+6) U671
+55: 674 L672 (+2) U674
+56: 695 L689 (+6) U695
+57: 698 L696 (+2) U698
+58: 719 L713 (+6) U719
+59: 722 L720 (+2) U722
+60: 743 L737 (+6) U743
+== exhaustive_small_codes
+n6 q2 e4 |C|6 Lam2 worst 16 S2bound 17 bound 23 nodes 4385 ok
+n6 q2 e4 |C|8 Lam2 worst 16 S2bound 17 bound 23 nodes 6241 ok
+n6 q2 e4 |C|6 Lam2 worst 16 S2bound 17 bound 23 nodes 4387 ok
+n6 q2 e4 |C|4 Lam2 worst 16 S2bound 17 bound 23 nodes 2427 ok
+n6 q2 e4 |C|4 Lam2 worst 16 S2bound 17 bound 23 nodes 2661 ok
+n6 q2 e4 |C|4 Lam2 worst 16 S2bound 17 bound 23 nodes 2615 ok
+n6 q2 e5 |C|6 Lam2 worst 19 S2bound 20 bound 27 nodes 13246 ok
+n6 q2 e5 |C|6 Lam2 worst 19 S2bound 20 bound 27 nodes 13314 ok
+n6 q2 e5 |C|6 Lam2 worst 19 S2bound 20 bound 27 nodes 13532 ok
+n6 q2 e5 |C|6 Lam2 worst 19 S2bound 20 bound 27 nodes 13390 ok
+n6 q2 e5 |C|7 Lam2 worst 19 S2bound 20 bound 27 nodes 16340 ok
+n6 q2 e5 |C|6 Lam2 worst 19 S2bound 20 bound 27 nodes 13063 ok
+n7 q2 e4 |C|9 Lam3 worst 19 S2bound 20 bound 29 nodes 9510 ok
+n7 q2 e4 |C|11 Lam3 worst 19 S2bound 20 bound 29 nodes 13198 ok
+n7 q2 e4 |C|10 Lam3 worst 19 S2bound 20 bound 29 nodes 11840 ok
+n7 q2 e4 |C|8 Lam2 worst 18 S2bound 20 bound 24 nodes 9045 ok
+n7 q2 e4 |C|7 Lam2 worst 18 S2bound 20 bound 24 nodes 7644 ok
+n7 q2 e4 |C|8 Lam3 worst 19 S2bound 20 bound 29 nodes 8657 ok
+n6 q3 e3 |C|27 Lam4 worst 15 S2bound 14 bound 27 nodes 35145 ok
+n6 q3 e3 |C|27 Lam4 worst 15 S2bound 14 bound 27 nodes 35324 ok
+n6 q3 e3 |C|29 Lam4 worst 15 S2bound 14 bound 27 nodes 38727 ok
+n6 q3 e3 |C|5 Lam2 worst 12 S2bound 14 bound 19 nodes 3964 ok
+n6 q3 e3 |C|8 Lam2 worst 14 S2bound 14 bound 19 nodes 8700 ok
+n6 q3 e3 |C|6 Lam2 worst 13 S2bound 14 bound 19 nodes 5828 ok
+n7 q3 e2 |C|69 Lam5 worst 12 S2bound 13 bound 25 nodes 22659 ok
+n7 q3 e2 |C|70 Lam5 worst 12 S2bound 13 bound 25 nodes 22986 ok
+n7 q3 e2 |C|72 Lam5 worst 12 S2bound 13 bound 25 nodes 23761 ok
+n7 q3 e2 |C|3 Lam0 worst 8 S2bound 13 bound 13 nodes 388 ok
+n7 q3 e2 |C|7 Lam2 worst 10 S2bound 13 bound 16 nodes 1344 ok
+n7 q3 e2 |C|6 Lam1 worst 9 S2bound 13 bound 13 nodes 1141 ok
+n6 q3 e4 |C|29 Lam5 worst 18 S2bound 17 bound 38 nodes 181352 ok
+n6 q3 e4 |C|27 Lam4 worst 18 S2bound 17 bound 33 nodes 162353 ok
+n6 q3 e4 |C|27 Lam4 worst 19 S2bound 17 bound 33 nodes 172595 ok
+n6 q3 e4 |C|8 Lam2 worst 15 S2bound 17 bound 23 nodes 38241 ok
+n6 q3 e4 |C|5 Lam1 worst 16 S2bound 17 bound 19 nodes 23457 ok
+n6 q3 e4 |C|8 Lam3 worst 17 S2bound 17 bound 28 nodes 40022 ok
+n8 q2 e3 |C|17 Lam3 worst 17 S2bound 18 bound 25 nodes 7923 ok
+n8 q2 e3 |C|16 Lam3 worst 17 S2bound 18 bound 25 nodes 7493 ok
+n8 q2 e3 |C|17 Lam3 worst 17 S2bound 18 bound 25 nodes 8077 ok
+n8 q2 e3 |C|5 Lam2 worst 17 S2bound 18 bound 22 nodes 2093 ok
+n8 q2 e3 |C|6 Lam2 worst 17 S2bound 18 bound 22 nodes 2395 ok
+n8 q2 e3 |C|7 Lam2 worst 17 S2bound 18 bound 22 nodes 2667 ok
+PASS 42
+== cube_adversary
+ball3: d0=1 d3=48  max distance-3 neighbours per (address,symbol)=2
+e=4 lower 65 upper 71 observed m0:68 m1:49 m2:63 m3:49 m4:28
+e=5 lower 72 upper 74 observed m0:72 m1:52 m2:65 m3:52 m4:30
+e=6 lower 89 upper 95 observed m0:94 m1:58 m2:73 m3:54 m4:50
+e=7 lower 96 upper 98 observed m0:96 m1:64 m2:82 m3:56 m4:52
+e=8 lower 113 upper 119 observed m0:115 m1:75 m2:110 m3:58 m4:72
+e=9 lower 120 upper 122 observed m0:120 m1:70 m2:95 m3:59 m4:74
+e=10 lower 137 upper 143 observed m0:141 m1:78 m2:113 m3:62 m4:95
+e=11 lower 144 upper 146 observed m0:144 m1:83 m2:111 m3:64 m4:96
+e=16 lower 209 upper 215 observed m0:213 m1:104 m2:143 m3:72 m4:143
+e=17 lower 216 upper 218 observed m0:216 m1:109 m2:139 m3:76 m4:144
+PASS runs=3000 finishS1=2000 finishS2=1415 maxRivals=2
+== negative control (minimum distance 2 must fail)
+n6 q2 e4 |C|4 Lam2 worst 20 S2bound 17 bound 23 nodes 3464 FAIL
+== graph_rivals
+K5: n=10 d3=40 Lambda=2 maxdeg=4 ok
+K6: n=15 d3=120 Lambda=3 maxdeg=5 ok
+K222: n=12 d3=48 Lambda=2 maxdeg=4 ok
+K44: n=16 d3=64 Lambda=2 maxdeg=4 ok
+K3(control): n=3 d3=0 Lambda=0 maxdeg=2 ok
