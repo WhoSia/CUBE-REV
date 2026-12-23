@@ -1,0 +1,5 @@
+K5 n=10 v=5 ball=551 reports=3121 pairs=6940 phantom=30 high=14 budget_checks=199744
+K6 n=15 v=6 ball=2056 reports=11026 pairs=25725 phantom=60 high=23 budget_checks=705664
+K222 n=12 v=6 ball=781 reports=7021 pairs=12588 phantom=36 high=17 budget_checks=449344
+K44 n=16 v=8 ball=1361 reports=24529 pairs=34576 phantom=48 high=23 budget_checks=1569856
+visible_state_recurrence_state_checks=29078
