@@ -4,6 +4,8 @@ CUBE-REV 0.30 · 2026-12-23 · CR-PHYSICAL-NOISE / CR-ERROR-BELIEF / CR-CYCLE
 
 Status: **PROVED (written derivation, not independently reviewed)**, with finite controls listed at the end. No Lean proof, no novelty claim.
 
+Update: the gaps of 2 and 6 below are closed in `20261223_CHANGING_ERRORS_EXACT_OPTIMUM.md`, where `D(e)=L(e)`. The analysis here is still used there.
+
 ## Results
 
 `D(e)` is the deterministic worst-case adaptive number of paired frames that identifies a legal cube state when at most `e` replies are wrong and wrong replies may change between repeated reads of the same address. `L(e) = 12(e+1) + 5((e+1) mod 2)` is the inherited phantom lower bound for `e >= 1`.

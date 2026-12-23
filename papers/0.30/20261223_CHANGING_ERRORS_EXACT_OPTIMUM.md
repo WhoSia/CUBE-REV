@@ -1,0 +1,95 @@
+# Changing Errors Cost No More Than Stationary Errors: The Exact Adaptive Optimum
+
+CUBE-REV 0.30 · 2026-12-23 · CR-PHYSICAL-NOISE / CR-ERROR-BELIEF / CR-CYCLE
+
+Status: **PROVED (written derivation, not independently reviewed)**, with finite controls listed at the end. No Lean proof, no novelty claim. Builds on `20261223_CHANGING_ERRORS_ASYMPTOTIC_OPTIMUM.md` (below: AO), whose reading-phase analysis was re-derived line by line here, and closes the gaps of 2 and 6 left open there.
+
+## Results
+
+`D(e)` is the deterministic worst-case adaptive number of paired frames that identifies a legal cube state when at most `e` replies are wrong and wrong replies may change between repeated reads of one address.
+
+**Theorem 1.** For every `e >= 1`, in both the individual-sticker and the paired-frame error model,
+
+    D(e) = 12(e+1) + 5((e+1) mod 2).
+
+So `D(8)=113`, `D(9)=120`, `D(10)=137`. This is also the inherited optimum for stationary wrong answers: letting the errors change does not raise the worst case.
+
+What each case rests on: `e=2` and `e>=4` are proved below and do not use the earlier finite two-error certificate; `e=1` is one full scan; `e=3` is the inherited analytic value 48. The lower bound is the opposite-sign phantom bound, re-derived below. The count of at most two distance-3 neighbours per address and symbol is a finite enumeration (AO).
+
+**Theorem 2 (colour graphs).** Let `G` be a simple colour graph with `n` edges, `v` non-isolated vertices and all non-isolated degrees at least 4, with known permutation sign and even orientation sum. For all sufficiently large `e`,
+
+    D_G(e) = S_G(e) = n(e+1) + (n-v-1)((e+1) mod 2).
+
+It suffices that `e >= 4` and `(2n+1-2M)(floor(e/3)+1) + 2e + 2 + (M-2)(e+3) <= S_G(e)`, `M` the maximum degree. For the octahedron, K5, K6 and K44 this inequality was evaluated for every `e` from 4 to 3000 and always holds.
+
+**Theorem 3 (codes).** Let `C` have length `N >= 6` and minimum distance at least 3 over any finite alphabet, and let `Lambda` be as in AO. For a word `w` with no codeword within distance 1, let `G_w` be the graph on the coordinates whose edges are the two-element supports of the codewords at distance 2 from `w`. Let `tau` be the maximum over such `w` of `N` minus the size of a largest coordinate set spanning at most one edge of `G_w`. For `e = 2` and `e >= 4`, with `k = floor(e/2)`, the cost is at most the maximum of
+
+- `Nk + max(tau, 5)` for even `e`, or `max(N(k+1), Nk+8)` for odd `e`;
+- the near-codeword term `max_{1<=K<=floor(e/3)+1} (N-3-2Lambda)K + 2e + 2 + Lambda(e+3)`.
+
+## Policy
+
+Keep the AO policy: read a coordinate of smallest margin, and test S1 and S2 before each read. Add one rule, tested after them.
+
+- **Switch**: if every margin equals `k`, leave the margin rule. Let `B` be the number of non-lead replies.
+  - `e` odd and `B = 0`: read every coordinate once more and decode.
+  - otherwise: read the coordinates outside a largest set `U` spanning at most one edge of `G_w`, until one codeword is left.
+
+The AO analysis is tight for the AO policy. It lost its 2 or 6 reads only after this moment, by asking the margin rule to rule out all pairs.
+
+## Proof of Theorem 3
+
+Notation as in AO: lead word `w`, margins `m_1 <= m_2 <= ...`, `B`, `r = e-B`. A word differing from `w` on `S` has at least `B + sum_{i in S} m_i` errors, and `T <= sum m_i + 2B`.
+
+**At the switch.** All margins are `k` and neither S1 nor S2 fired. Since S2 did not fire (or a near codeword exists and S1 did not fire), `2k <= e-B`. So `B = 0` for even `e` and `B <= 1` for odd `e`. For `e = 2` and `e >= 4` we have `3k > e-B`: words at distance 3 or more are dead, and a codeword within distance 1 of `w` would have triggered S1. So every live codeword is at distance exactly 2 from `w`, with at most `e-B-2k` errors left.
+
+- *`e` odd, `B=0`.* `T = Nk`, one error is left. One full scan contains at most one error, and codewords differ in at least 3 places, so the scan leaves one codeword. Total `N(k+1)`.
+- *`e` odd, `B=1`.* `T <= Nk+2`, no errors are left, and the closing tail below costs at most `tau <= N-2`. Total at most `N(k+1)`.
+- *`e` even.* `T = Nk`, no errors are left. Total at most `Nk + tau`.
+
+**Closing tail.** All further replies are true. If a reply at `c` differs from `w_c`, every live codeword has `c` in its support. Two of them with the same symbol at `c` would be within distance 2 of each other, so the reply leaves one codeword. If all replies outside `U` agree with `w`, the live supports lie inside `U`, and there is at most one.
+
+**Finishing before the switch.** A margin can only become `k+1` by reading a coordinate of smallest margin `k` when all margins are `k`. The switch happens first, so the largest margin before the last read of the reading phase satisfies `K <= k`. AO bounds the S2 branch by `(N-6)K + 3e + 5`, or `(N-4)K + 2e + 2` when one codeword is live. With `N >= 6` and `K <= k` both are at most `Nk+5` for even `e` and `Nk+8` for odd `e`. The S1 branch is bounded in AO by the second term, unchanged. ∎
+
+## The closing graph
+
+**Lemma.** For the edge code of a colour graph as in Theorem 2, every `w` with no codeword within distance 1 has a set of `v+1` addresses spanning at most one edge of `G_w`. Hence `tau <= 2n-v-1`.
+
+*Proof.* A row is the pair of addresses of one edge cubie. All degrees are at least 4, so `2n >= 4v`.
+
+1. If some row of `w` is not an edge of `G`, every support meets that row. The other `2n-2` addresses span no edge.
+2. If two rows of `w` carry the same label, every support meets those two rows. The other `2n-4 >= v+1` addresses span no edge.
+3. Otherwise `w` assigns each label once. A support inside one row must flip that row: it keeps the permutation sign and changes the orientation sum. A support meeting two rows changes one address in each. Neither row can keep its label, so the two labels are exchanged; they share exactly one colour `c`, which both rows keep. This reverses the permutation sign and keeps the orientation sum. So only one kind can occur for a given `w`.
+   - Row flips: `G_w` is contained in a perfect matching, and one address per row gives `n >= 2v >= v+1` addresses spanning no edge.
+   - Exchanges: every edge of `G_w` joins two addresses of `V_c`, the addresses whose partner shows `c`. The `v` sets `V_c` partition the addresses. One address from each, plus one more, spans at most one edge. ∎
+
+**Theorem 2** follows: `N = 2n`, `N(k+1) = n(e+1)` for odd `e`, and `2nk + 2n-v-1 = S_G(e)` for even `e`. The terms `Nk+5` and `Nk+8` are smaller, because `n >= 2v >= 10`. AO gives `Lambda <= M-2 < n-3`, so the near-codeword term has smaller slope than `n`. The lower bound is next.
+
+**Lower bound, re-derived.** Let `w` come from a legal word by exchanging two labels that share a colour. This keeps the orientation sum and reverses the sign, so by case 3 of the Lemma the legal words at distance 2 have as supports exactly the pairs inside each `V_c`. Answer every read from `w`, and put `h = e+1`. A pair stays live while its two read counts sum to less than `h`; two live pairs make recovery impossible, and the answers can then be completed with a truth of the adversary's choice. In a block of size `d >= 4` ruling out every pair costs at least `d ceil(h/2) - (h mod 2)`. If exactly one pair survives, one of its counts is below `h/2`, so every count outside the pair is at least `ceil(h/2)`. Let `x` be the smallest of these. The two counts in the pair are at least `h-x`, and the cost is at least `2h+(d-4)x`, which saves at most 1 for odd `h` and nothing for even `h`. Only one block may keep a pair, so the total is at least `n(e+1)` for odd `e` and `n(e+2)-v-1` for even `e`, that is `S_G(e)`. This uses only fixed wrong answers, so it holds for stationary errors too. Degree at least 4 is needed in the step `(d-4)x`. For the cube, take `w` with solved corners and answer corner reads truthfully.
+
+**The cube.** Pair the 24 edge and 24 corner addresses bijectively. Two different corner words differ in at least 4 stickers: at least two rows differ, and each differing row differs in at least two. Take `w` with no codeword within distance 1.
+
+- If two codewords at distance 2 have different corner words, both corner words are at distance exactly 2 from that of `w` with disjoint discrepancy sets, and the same holds for any two corner words that occur. A support containing a two-element corner discrepancy set equals it, so `G_w` is a matching and 12 coordinates span no edge.
+- If all share one corner word, let `S` be its discrepancy set. For `|S| = 2` there is one support. For `|S| = 1` all supports share a coordinate, and the other 23 span no edge. For `S` empty the permutation sign is fixed and the Lemma applies to the octahedron, `n=12`, `v=6`.
+
+So `tau <= 17` for every pairing. With `Lambda <= 2` the near-codeword term is at most `17(floor(e/3)+1) + 4e + 8`, which is at most the claimed value for `e=2` and every `e>=4`: the values are 33, 58, 62, 83, 87 for `e=2,4,5,6,7` against 41, 65, 72, 89, 96, and for `e>=8` it is at most `(29/3)e + 25 <= 12e+12`. A paired-frame policy also handles individual-sticker errors, and the lower bound corrupts edge replies only. This proves Theorem 1. ∎
+
+For `e=3` the switch argument fails, because a distance-3 word can still be live when all margins are 1.
+
+## Controls
+
+`bash scripts/cuberev-observation/exact_changing_errors/replay.sh` (g++ with C++20, Node; about 75 s) reproduces `receipt.txt`.
+
+- `switch_policy_dp`: exact worst case of the policy in the abstract no-near-codeword game, `N=24`, tail 17, for `e=2..80`. It equals `L(e)` every time, and margin `k+1` is never reached.
+- `exhaustive_switch_codes`: every adversarial reply sequence on 66 explicit codes (`N=6..8`, alphabets 2 and 3, `e` in 2, 4, 5, 6). All are within Theorem 3, and the claimed structure holds at every switch. Two controls must fail and do: minimum distance 2, and a closing tail one read too short.
+  S1 and S2 are latched here, as in the proof: once one fires, its finish runs to the end. Repeating the test after each finishing read, as the AO programs do, gives the same worst case on all 66 codes. That is a finite comparison, not a proof of equivalence. It answers a scope concern raised in GPT's audit of AO.
+- `closing_graphs.mjs`: all words at distance 2 from a reference labelling for the octahedron, K5, K6 and K44, which is every relevant `w` up to symmetry. Cliques give exactly `v+1`; every other `w` leaves more room.
+- `cube_switch_runs`: 4,160 runs on the full paired cube code, edges and corners, for 13 budgets from 2 to 21. All decode correctly within `L(e)`, and the phantom adversaries reach `L(e)` at each budget. This is a stress test, not an exhaustive search.
+
+## Limits and next questions
+
+Computation and legal turns are free, addresses are freely routable, and errors are adversarial. Nothing here concerns physical sensors, random errors or people. The search-with-lies literature has not been checked for this result.
+
+Low degrees: for any simple graph with `n >= 4` and maximum degree `M <= n-2`, Theorem 3 gives `D_G(e) <= n(e+1)` for all sufficiently large odd `e`, and `D_G(e) <= n(e+2)-2` for all sufficiently large even `e`. This is an upper bound only; the lower bound above needs degrees at least 4.
+
+Open: a self-contained `e=3` proof in this framework; whether Theorem 2 holds for every `e>=1` and for degrees below 4; minimum distance `d > 3`; expected cost; a Lean proof of Theorem 3.

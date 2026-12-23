@@ -1,0 +1,109 @@
+== switch_policy_dp
+e=2..80 value equals L(e): PASS
+== exhaustive_switch_codes
+n6 q2 e2 |C|6 Lam2 tau2 worst 9 main 11 bound 15 switches 18 ok
+n6 q2 e2 |C|6 Lam2 tau2 worst 9 main 11 bound 15 switches 16 ok
+n6 q2 e2 |C|3 Lam1 tau1 worst 8 main 11 bound 12 switches 6 ok
+n6 q2 e2 |C|3 Lam1 tau0 worst 8 main 11 bound 12 switches 0 ok
+n6 q2 e2 |C|6 Lam2 tau2 worst 9 main 11 bound 15 switches 18 ok
+n6 q2 e2 |C|4 Lam1 tau1 worst 8 main 11 bound 12 switches 12 ok
+n8 q2 e2 |C|17 Lam3 tau3 worst 12 main 13 bound 20 switches 92 ok
+n8 q2 e2 |C|16 Lam3 tau3 worst 12 main 13 bound 20 switches 84 ok
+n8 q2 e2 |C|5 Lam2 tau1 worst 11 main 13 bound 17 switches 17 ok
+n8 q2 e2 |C|3 Lam0 tau1 worst 9 main 13 bound 13 switches 12 ok
+n8 q2 e2 |C|8 Lam3 tau2 worst 12 main 13 bound 20 switches 36 ok
+n8 q2 e2 |C|4 Lam2 tau1 worst 11 main 13 bound 17 switches 5 ok
+n6 q3 e2 |C|30 Lam4 tau2 worst 11 main 11 bound 21 switches 324 ok
+n6 q3 e2 |C|30 Lam4 tau2 worst 11 main 11 bound 21 switches 322 ok
+n6 q3 e2 |C|6 Lam1 tau2 worst 8 main 11 bound 12 switches 48 ok
+n6 q3 e2 |C|7 Lam1 tau2 worst 8 main 11 bound 12 switches 60 ok
+n6 q3 e2 |C|6 Lam1 tau1 worst 8 main 11 bound 12 switches 38 ok
+n6 q3 e2 |C|3 Lam1 tau1 worst 8 main 11 bound 12 switches 6 ok
+n7 q3 e2 |C|70 Lam5 tau3 worst 12 main 12 bound 25 switches 1075 ok
+n7 q3 e2 |C|69 Lam5 tau3 worst 12 main 12 bound 25 switches 1064 ok
+n7 q3 e2 |C|4 Lam0 tau1 worst 8 main 12 bound 12 switches 6 ok
+n7 q3 e2 |C|5 Lam1 tau1 worst 9 main 12 bound 13 switches 24 ok
+n7 q3 e2 |C|7 Lam1 tau1 worst 9 main 12 bound 13 switches 32 ok
+n7 q3 e2 |C|3 Lam0 tau1 worst 8 main 12 bound 12 switches 6 ok
+n6 q2 e4 |C|4 Lam1 tau1 worst 14 main 17 bound 19 switches 12 ok
+n6 q2 e4 |C|6 Lam2 tau2 worst 16 main 17 bound 23 switches 18 ok
+n6 q2 e4 |C|5 Lam2 tau2 worst 16 main 17 bound 23 switches 16 ok
+n6 q2 e4 |C|5 Lam2 tau2 worst 16 main 17 bound 23 switches 22 ok
+n6 q2 e4 |C|6 Lam2 tau2 worst 16 main 17 bound 23 switches 18 ok
+n6 q2 e4 |C|6 Lam2 tau2 worst 16 main 17 bound 23 switches 18 ok
+n7 q2 e4 |C|10 Lam3 tau2 worst 19 main 19 bound 29 switches 36 ok
+n7 q2 e4 |C|9 Lam3 tau2 worst 19 main 19 bound 29 switches 45 ok
+n7 q2 e4 |C|4 Lam2 tau1 worst 18 main 19 bound 24 switches 10 ok
+n7 q2 e4 |C|4 Lam0 tau1 worst 15 main 19 bound 19 switches 12 ok
+n7 q2 e4 |C|6 Lam2 tau2 worst 18 main 19 bound 24 switches 25 ok
+n7 q2 e4 |C|8 Lam2 tau2 worst 18 main 19 bound 24 switches 31 ok
+n8 q2 e4 |C|17 Lam3 tau3 worst 21 main 21 bound 30 switches 90 ok
+n8 q2 e4 |C|16 Lam3 tau3 worst 21 main 21 bound 30 switches 66 ok
+n8 q2 e4 |C|7 Lam2 tau2 worst 20 main 21 bound 26 switches 28 ok
+n8 q2 e4 |C|7 Lam2 tau2 worst 20 main 21 bound 26 switches 34 ok
+n8 q2 e4 |C|8 Lam2 tau2 worst 20 main 21 bound 26 switches 47 ok
+n8 q2 e4 |C|7 Lam2 tau2 worst 20 main 21 bound 26 switches 31 ok
+n6 q3 e4 |C|28 Lam4 tau2 worst 19 main 17 bound 33 switches 342 ok
+n6 q3 e4 |C|27 Lam4 tau2 worst 18 main 17 bound 33 switches 330 ok
+n6 q3 e4 |C|6 Lam1 tau1 worst 15 main 17 bound 19 switches 44 ok
+n6 q3 e4 |C|3 Lam1 tau1 worst 14 main 17 bound 19 switches 6 ok
+n6 q3 e4 |C|7 Lam2 tau1 worst 16 main 17 bound 23 switches 64 ok
+n6 q3 e4 |C|3 Lam1 tau1 worst 15 main 17 bound 19 switches 12 ok
+n6 q2 e5 |C|4 Lam1 tau1 worst 18 main 20 bound 22 switches 84 ok
+n6 q2 e5 |C|6 Lam2 tau2 worst 19 main 20 bound 27 switches 126 ok
+n6 q2 e5 |C|6 Lam2 tau2 worst 19 main 20 bound 27 switches 126 ok
+n6 q2 e5 |C|5 Lam2 tau2 worst 19 main 20 bound 27 switches 112 ok
+n6 q2 e5 |C|6 Lam2 tau2 worst 19 main 20 bound 27 switches 126 ok
+n6 q2 e5 |C|4 Lam2 tau1 worst 19 main 20 bound 27 switches 56 ok
+n7 q2 e5 |C|10 Lam3 tau2 worst 23 main 22 bound 34 switches 296 ok
+n7 q2 e5 |C|10 Lam3 tau2 worst 23 main 22 bound 34 switches 296 ok
+n7 q2 e5 |C|8 Lam3 tau2 worst 23 main 22 bound 34 switches 328 ok
+n7 q2 e5 |C|8 Lam3 tau2 worst 23 main 22 bound 34 switches 320 ok
+n7 q2 e5 |C|5 Lam2 tau1 worst 21 main 22 bound 28 switches 128 ok
+n7 q2 e5 |C|7 Lam2 tau2 worst 21 main 22 bound 28 switches 272 ok
+n6 q2 e6 |C|6 Lam2 tau2 worst 23 main 23 bound 31 switches 18 ok
+n6 q2 e6 |C|6 Lam2 tau2 worst 23 main 23 bound 31 switches 18 ok
+n6 q2 e6 |C|6 Lam2 tau2 worst 23 main 23 bound 31 switches 16 ok
+n6 q2 e6 |C|7 Lam2 tau2 worst 23 main 23 bound 31 switches 14 ok
+n6 q2 e6 |C|6 Lam2 tau2 worst 23 main 23 bound 31 switches 18 ok
+n6 q2 e6 |C|4 Lam2 tau2 worst 23 main 23 bound 31 switches 13 ok
+PASS 66 switches 7045
+== cube_switch_runs
+ball3: d0=1 d3=48  max distance-3 neighbours per (address,symbol)=2
+e=4 lower 65 upper 71 observed m0:68 m1:49 m2:63 m3:49 m4:28
+e=5 lower 72 upper 74 observed m0:72 m1:52 m2:65 m3:52 m4:30
+e=6 lower 89 upper 95 observed m0:94 m1:58 m2:73 m3:54 m4:50
+e=7 lower 96 upper 98 observed m0:96 m1:64 m2:82 m3:56 m4:52
+e=8 lower 113 upper 119 observed m0:115 m1:75 m2:110 m3:58 m4:72
+e=9 lower 120 upper 122 observed m0:120 m1:70 m2:95 m3:59 m4:74
+e=10 lower 137 upper 143 observed m0:141 m1:78 m2:113 m3:62 m4:95
+e=11 lower 144 upper 146 observed m0:144 m1:83 m2:111 m3:64 m4:96
+e=16 lower 209 upper 215 observed m0:213 m1:104 m2:143 m3:72 m4:143
+e=17 lower 216 upper 218 observed m0:216 m1:109 m2:139 m3:76 m4:144
+PASS runs=3000 finishS1=2000 finishS2=1415 maxRivals=2
+switch e=2 L 41 observed m0:41 m1:41 m2:24 m3:35
+switch e=4 L 65 observed m0:65 m1:65 m2:48 m3:50
+switch e=5 L 72 observed m0:72 m1:72 m2:52 m3:52
+switch e=6 L 89 observed m0:89 m1:89 m2:54 m3:70
+switch e=7 L 96 observed m0:96 m1:96 m2:56 m3:75
+switch e=8 L 113 observed m0:113 m1:113 m2:58 m3:93
+switch e=9 L 120 observed m0:120 m1:120 m2:60 m3:96
+switch e=10 L 137 observed m0:137 m1:137 m2:62 m3:116
+switch e=11 L 144 observed m0:144 m1:144 m2:64 m3:122
+switch e=14 L 185 observed m0:185 m1:185 m2:70 m3:166
+switch e=15 L 192 observed m0:192 m1:192 m2:71 m3:169
+switch e=20 L 257 observed m0:257 m1:257 m2:80 m3:237
+switch e=21 L 264 observed m0:264 m1:264 m2:78 m3:236
+PASS runs=4160 switches=2192 max closing tail=17
+== finish re-evaluated after each read, instead of latched
+PASS 66 switches 7045
+codes whose worst case differs: 0
+== negative control distance2 (must fail)
+n6 q2 e2 |C|3 Lam1 tau1 worst 9 main 11 bound 12 switches 8 FAIL
+== negative control shorttail (must fail)
+n6 q2 e2 |C|6 Lam2 tau2 worst 9 main 11 bound 15 switches 18 FAIL
+== closing_graphs
+octahedron_cube: n=12 v=6 words=6900 {"near":144,"clique":36,"matching":6144,"cover4":576} min|U|=7 non-clique min|U|=13 tau=17 uncovered budgets=[] ok
+K5: n=10 v=5 words=3040 {"near":120,"clique":30,"matching":2590,"cover4":300} min|U|=6 non-clique min|U|=11 tau=14 uncovered budgets=[] ok
+K6: n=15 v=6 words=10875 {"near":360,"clique":60,"matching":9435,"cover4":1020} min|U|=7 non-clique min|U|=16 tau=23 uncovered budgets=[] ok
+K44: n=16 v=8 words=24304 {"near":192,"clique":48,"matching":22720,"cover4":1344} min|U|=9 non-clique min|U|=17 tau=23 uncovered budgets=[] ok
