@@ -1,0 +1,9 @@
+# Claude entry notes
+
+Read `AGENTS.md` and `REPOSITORY_POLICY.md` first.
+
+- The owner authorized Claude on 2026-12-23 to commit and push verified work to `research/current` without asking each time.
+- Set the identity in this clone only: `WhoSia <71053804+WhoSia@users.noreply.github.com>` for author and committer. Add no co-author or attribution trailer. `.claude/settings.json` turns the default one off.
+- After each commit check `git log -1 --format='%an <%ae> | %cn <%ce>%n%B'`. After each push compare `git ls-remote origin refs/heads/research/current` with the local HEAD.
+- Not covered by that authorization: `main`, the Paper 1 branch, tags, releases, branch deletion, history rewriting, workflow changes.
+- If a push is refused, do not look for another route. Save `git format-patch` output to the exchange folder and report it.

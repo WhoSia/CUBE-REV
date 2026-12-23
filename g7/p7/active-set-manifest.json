@@ -3,6 +3,7 @@
   "phase": "G7-P7",
   "principle": "research/current is an exact executable/reproducibility allowlist, not a historical archive.",
   "allowed_paths": [
+    ".claude/settings.json",
     ".github/workflows/cuberev-016-lean.yml",
     ".github/workflows/cuberev-017-invariants.yml",
     ".github/workflows/cuberev-017-lean.yml",
@@ -246,6 +247,8 @@
     ".github/workflows/p7-repo-active-set-audit.yml",
     ".gitignore",
     ".mailmap",
+    "AGENTS.md",
+    "CLAUDE.md",
     "Cargo.lock",
     "Cargo.toml",
     "README.md",

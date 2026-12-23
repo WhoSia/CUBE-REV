@@ -45,6 +45,12 @@ The pre-P14 full-history bundle is the recovery surface for retired branches. On
 
 ## Human-authored history and read-only automation
 
+### Owner authorization (2026-12-23)
+
+The owner of the WhoSia account authorized Claude to commit and push verified work to `research/current` under the WhoSia identity without per-commit approval. For Claude on that branch, this replaces the patch-only rule in the next paragraph. It does not cover `main`, the Paper 1 branch, tags, releases, branch deletion, history rewriting, workflow changes or GitHub Actions/bot commits. Other agents keep the rule below unless the owner says otherwise. The binding block above keeps its audited `human_only` and read-only values; they still describe GitHub Actions and bots.
+
+### Default rule
+
 The Research OS Bootstrap prohibits AI/bot authorship and repository-history mutation. The assistant may prepare diffs, patches, tests, receipts, and rollback instructions, but must not create or sign commits, push, merge, tag, or mutate refs. The user performs any Git history operation through their own authenticated account; never impersonate the user by setting their author or committer identity.
 
 GitHub Actions and repository automation may compute, test, compare, and emit artifacts/receipts only. New or modified workflows must declare the minimum read-only token permission (`contents: read`), set `persist-credentials: false` on checkout, and must not write repository history or source-of-truth records. The P7 audit enforces the default-branch reachable author/committer check.
