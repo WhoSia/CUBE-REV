@@ -1,0 +1,14 @@
+{
+  "e4_disagreement": {"histories": 6480, "compatible_pairs": 466560, "majority_patterns": 84240, "max_tail_in_length_four": 10},
+  "e5_disagreement": {"histories": 5832, "compatible_pairs": 2721600, "majority_patterns": 171072, "max_tail_in_length_four": 15},
+  "normalized_distance_three_rivals": 48,
+  "one_sticker_transcripts": 120,
+  "ambiguous_one_sticker_transcripts": 72,
+  "rival_occurrences": 144,
+  "max_rivals": 2,
+  "e5_D1_r0_pair_checks": 31104,
+  "e5_D1_r1_fixed_q_pair_checks": 31104,
+  "e5_D1_r2_spent_checks": 15552,
+  "near_reference_binary_patterns": 72,
+  "minimum_distance_two_negative_control": true
+}
