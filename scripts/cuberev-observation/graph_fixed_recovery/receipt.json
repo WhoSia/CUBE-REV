@@ -1,0 +1,51 @@
+{
+  "star4": {
+    "states": 96,
+    "supports": 95,
+    "literal_triple_witnesses": 32,
+    "budget_support_checks": 6080,
+    "pair_method": "all pairs"
+  },
+  "triangle_tail": {
+    "states": 96,
+    "supports": 195,
+    "literal_triple_witnesses": 32,
+    "budget_support_checks": 12480,
+    "pair_method": "all pairs"
+  },
+  "star3_plus_edge": {
+    "states": 96,
+    "supports": 99,
+    "literal_triple_witnesses": 32,
+    "budget_support_checks": 6336,
+    "pair_method": "all pairs"
+  },
+  "star5": {
+    "states": 960,
+    "supports": 461,
+    "literal_triple_witnesses": 80,
+    "budget_support_checks": 29504,
+    "pair_method": "all pairs"
+  },
+  "cycle4_plus_diagonal": {
+    "states": 960,
+    "supports": 928,
+    "literal_triple_witnesses": 80,
+    "budget_support_checks": 59392,
+    "pair_method": "all pairs"
+  },
+  "K4": {
+    "states": 11520,
+    "supports": 3893,
+    "literal_triple_witnesses": 160,
+    "budget_support_checks": 249152,
+    "pair_method": "normalized support profile superset"
+  },
+  "star6": {
+    "states": 11520,
+    "supports": 2007,
+    "literal_triple_witnesses": 160,
+    "budget_support_checks": 128448,
+    "pair_method": "normalized support profile superset"
+  }
+}
