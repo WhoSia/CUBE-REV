@@ -1398,6 +1398,7 @@
     "scripts/cuberev-observation/explore_active_p48_b3_horizons.py",
     "scripts/cuberev-observation/export_19_policy_certificate.py",
     "scripts/cuberev-observation/fault_tolerant_function/exact_costs.cpp",
+    "scripts/cuberev-observation/fault_tolerant_function/partial_counterexample.py",
     "scripts/cuberev-observation/fault_tolerant_function/receipt.txt",
     "scripts/cuberev-observation/fault_tolerant_function/replay.sh",
     "scripts/cuberev-observation/fault_tolerant_function/slopes.py",

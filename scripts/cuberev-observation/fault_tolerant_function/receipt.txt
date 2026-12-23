@@ -16,4 +16,6 @@
 105 3 7 11 15 19 23 27
 n=2: functions 3, E<=20, R=FC+1 on all, D_E - (FC+1)(E+1) in [-1.000, -1.000]
 n=3: functions 13, E<=6, R=FC+1 on all, D_E - (FC+1)(E+1) in [-1.000, 0.000]
+n=4: functions 221, E<=0, R=FC+1 on all, D_E - (FC+1)(E+1) in [-1.000, 1.000]
 n=4: 150 random functions, R=FC+1 on all
+partial function, FC=1: 2 5 8 11 14 17 20 23 26 29 32

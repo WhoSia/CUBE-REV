@@ -16,7 +16,7 @@ Status: theorem **PROVED** (written proof, no human review). The lower bound is 
 
 So one more allowed lie costs `FC(f)+1` questions on average. The lower bound is attained for every `E` by `AND_n`, whose known value is `n(E+1)+E`.
 
-The theorem needs `f` to be defined on all words. For a partial function the lower bound still holds with `y` restricted to the domain. The upper bound is **OPEN** there: Step 2 uses that the answer word is itself an input. Identifying one of several hypotheses is a different case, treated in `20261223_RESTRICTED_LIAR_RATE.md`.
+The theorem needs `f` to be defined on all words. For a partial function the lower bound still holds with `y` restricted to the domain. The upper bound with slope `FC(f)+1` is **REFUTED** there. Identify `x` in `{100, 010, 001}`: one letter certifies each input, so `FC = 1`, but the exact values are `D_E = 3(E+1) - 1` (checked for `E <= 10`), and the rate theorem of `20261223_RESTRICTED_LIAR_RATE.md` gives slope 3 with the answer word `000`. The proof fails in Step 2, which uses that the answer word is itself an input.
 
 ## Lower bound
 
@@ -44,11 +44,14 @@ This is linear in `z` on `A` and monotone, so it is enough to show it for `p` in
 
 ## Computation
 
-`bash scripts/cuberev-observation/fault_tolerant_function/replay.sh` (about 20 seconds).
+`bash scripts/cuberev-observation/fault_tolerant_function/replay.sh` (about 40 seconds).
 
-- Exact `D_E(f)` for all nonconstant boolean functions up to symmetry on 2 variables (3 functions, `E <= 20`) and 3 variables (13 functions, `E <= 6`): `D_E(f) - (FC(f)+1)(E+1)` is always `-1` or `0`. Functions on fewer variables are included.
-- `R = FC(f)+1` by linear programming on these 16 functions and on 150 random functions of 4 variables.
+- Exact `D_E(f)` for all nonconstant boolean functions up to symmetry. On 2 variables (3 functions, `E <= 20`) and 3 variables (13 functions, `E <= 6`), `D_E(f) - (FC(f)+1)(E+1)` is `-1` or `0`. On 4 variables (221 functions, `E = 0` only) it reaches `+1`, so `A_f = 0` is false in general. Functions on fewer variables are included.
+- `partial_counterexample.py`: exact values for the partial function above.
+- `R = FC(f)+1` by linear programming on these 237 functions and on 150 random functions of 4 variables.
 - `FC` was an integer in all these cases, so a fractional value has not been tested by exact game values.
+
+A second AI model reviewed the proofs of this note and of the colour-graph note. It found no error in the main theorems and found the partial-function counterexample above, which an earlier draft had listed as open. With its own code it also compared exact values for functions on a 3 by 3 grid with any number of values. This is not a human review.
 
 ## Literature
 
@@ -59,5 +62,5 @@ This is linear in `z` on `A` and monotone, so it is enough to show it for `p` in
 ## Next
 
 1. The constant `A_f`. Is `D_E(f) <= (FC(f)+1)(E+1) + D(f)` always true? No counterexample in the data above; not proved.
-2. Partial functions.
+2. The exact rate for partial functions. The lower bound `FC+1` is not sharp.
 3. An exact game value for a function with non-integral `FC`.
