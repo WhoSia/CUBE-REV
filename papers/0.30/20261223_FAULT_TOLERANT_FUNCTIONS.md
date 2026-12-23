@@ -44,7 +44,7 @@ This is linear in `z` on `A` and monotone, so it is enough to show it for `p` in
 
 ## Computation
 
-`bash scripts/cuberev-observation/fault_tolerant_function/replay.sh` (about 40 seconds).
+`bash scripts/cuberev-observation/fault_tolerant_function/replay.sh` (about 2 minutes).
 
 - Exact `D_E(f)` for all nonconstant boolean functions up to symmetry. On 2 variables (3 functions, `E <= 20`) and 3 variables (13 functions, `E <= 6`), `D_E(f) - (FC(f)+1)(E+1)` is `-1` or `0`. On 4 variables (221 functions, `E = 0` only) it reaches `+1`, so `A_f = 0` is false in general. Functions on fewer variables are included.
 - `partial_counterexample.py`: exact values for the partial function above.
@@ -52,6 +52,16 @@ This is linear in `z` on `A` and monotone, so it is enough to show it for `p` in
 - `FC` was an integer in all these cases, so a fractional value has not been tested by exact game values.
 
 A second AI model reviewed the proofs of this note and of the colour-graph note. It found no error in the main theorems and found the partial-function counterexample above, which an earlier draft had listed as open. With its own code it also compared exact values for functions on a 3 by 3 grid with any number of values. This is not a human review.
+
+## Partial functions: a bracket, not a rate
+
+Let `f` be defined on a set of words `X`. In the definition of `G_A` let `v` range over all words outside `A`, including words outside `X`, and call the resulting maximum `R_all`. Then
+
+    (FC(f)+1)(E+1) - 1 <= D_E(f) <= R_all (E+1) + O(1).
+
+**PROVED** (written). Only Step 2 changes. If the answer word `w` is outside `X`, it lies in no class, so any live hypothesis may be raised, and `P_w^A` is among the sets that define `G_A`. The general potential theorem behind this is formal (`LieUpperBound.upper`); this instance is not. For total functions `R_all = FC(f)+1`, and for identification `R_all` is the `R` of the companion note.
+
+In exact data for small `E` both inequalities look strict. For the words `9, 15, 2, 12, 5` (bits of 4 letters) with values `1, 0, 0, 1, 0`, the exact values are `D_E = 3E+2` for `E <= 12`, while `FC(f)+1 = 5/2` and `R_all = 4`. Restricting `v` to `X` gives `R_dom = 5/2` here, which is below the measured slope 3, so `R_dom` does not look like an upper bound. These slopes are measured on finitely many `E`, not proved. In 350 random partial functions the measured slope was always between `FC(f)+1` and `R_all`; it equalled `FC(f)+1` in 346 of them (`partial_rates.py`, slopes over the last 4 to 6 budgets). The exact rate is **OPEN**.
 
 ## Literature
 
@@ -62,5 +72,5 @@ A second AI model reviewed the proofs of this note and of the colour-graph note.
 ## Next
 
 1. The constant `A_f`. Is `D_E(f) <= (FC(f)+1)(E+1) + D(f)` always true? No counterexample in the data above; not proved.
-2. The exact rate for partial functions. The lower bound `FC+1` is not sharp.
+2. The exact rate for partial functions, inside the bracket above.
 3. An exact game value for a function with non-integral `FC`.
