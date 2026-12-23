@@ -1472,6 +1472,8 @@
     "scripts/cuberev-observation/reproduce_erasure5_milp.py",
     "scripts/cuberev-observation/restricted_liar_rate/bounded_potential.py",
     "scripts/cuberev-observation/restricted_liar_rate/exhaustive_families.cpp",
+    "scripts/cuberev-observation/restricted_liar_rate/offset_check.py",
+    "scripts/cuberev-observation/restricted_liar_rate/offset_receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/potential_steps.py",
     "scripts/cuberev-observation/restricted_liar_rate/potential_steps_receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/r1_r2_receipt.txt",

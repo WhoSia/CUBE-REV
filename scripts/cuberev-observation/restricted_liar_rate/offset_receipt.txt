@@ -1,0 +1,6 @@
+inputs: exhaustive_families 3 24 9; exhaustive_families 4 24 20; random_families 5 12 400 1; random_families 6 6 60 2
+M=3: families 3, D(e) - R(e+1) in [-1.000, -1.000] over all computed e
+M=4: families 42, D(e) - R(e+1) in [-1.000, 0.000] over all computed e
+M=5: families 400, D(e) - R(e+1) in [-1.000, 0.000] over all computed e
+M=6: families 60, D(e) - R(e+1) in [-1.000, 0.000] over all computed e
+lower bound holds on all of them

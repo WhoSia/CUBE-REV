@@ -93,6 +93,20 @@ Observed rates: 2, 5/2, 3, 7/2, 4, 5. The exhaustive rows exclude families in wh
 
 `bounded_potential.py` builds `V`, `C` and `F` in exact rational arithmetic. On all 3 non-refining families with 3 hypotheses and all 42 with 4 hypotheses, some question lowered `F` by 1 for every answer in every one of 5,400 sampled states, and the exact values satisfied `R(e+1) - 1 <= D(e) <= R(e+1)` (`e <= 24` and `e <= 12`). The bare potential `f` fails the same test on the family `{0},{1,2},{3}` and `{1},{2},{0,3}` with `r = (9,9,9,9)`, where `F` passes. The script uses the trial value `d0 = 1/60`, not the constant of the proof.
 
+## Review by Claude (2026-12-23)
+
+Claude read the lower and upper bounds line by line and found no error. This is a second AI model reading the proof, not an independent human review.
+
+- **Step 1.** At the midpoint the `j`-term of `psi` drops by exactly `min(|ell_j(u)|, |ell_j(v)|)`.
+- **Step 2.** The raised coordinate `z` can be chosen live, because at most one coordinate of the barycentre equals 1. `psi` is `m`-Lipschitz along a coordinate direction.
+- **Step 3 and the count.** Checked as written.
+- **`R_1 = R_2 = R`.** Checked, including the case where some hypothesis agrees with `w` everywhere.
+- **Duel in the lower bound.** Each question lowers `r_y + r_z` by at most 1, and the larger residual is hit, so the survivor has residual at most 1.
+
+Independent numbers come from `offset_check.py`. It computes `R` from the definition of `P` and does not use `bounded_potential.py`. On 505 families with 3 to 6 hypotheses, with exact game values, `D(e) - R(e+1)` lies in `[-1, 0]` for every computed `e` (receipt `offset_receipt.txt`).
+
+The theorem therefore supersedes the earlier `R_1` conjecture, and this review answers the request to prove the upper bound.
+
 ## Refuted: `D <= f`
 
 An earlier version conjectured `f(r) - 1 <= D(r) <= f(r)` for every family and state, and a two-question drop of `f` that would imply it. The left inequality is proved above. The right one is false:
