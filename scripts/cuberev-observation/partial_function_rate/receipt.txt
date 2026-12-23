@@ -31,3 +31,26 @@ share of answer 0 to the first question 1/4: value 16/9
 share of answer 0 to the first question 2/4: value 2/1
 share of answer 0 to the first question 3/4: value 16/9
 share of answer 0 to the first question 4/4: value 7/4
+== a state where the old formula is too small
+old 4/1, last rival 9/2 with word 1000, D(j r): 4 9 13 18 22 27
+== every state of that family
+states 16065, formulas differ at 10
+  old       : D - value in [-1/1, 1/2], pairs where one more residual lowers the value: 15
+  last rival: D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+== every state of random families
+functions 40, equal rates at the start in 40
+states 111840, formulas differ at 0
+  old       : D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+  last rival: D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+functions 40, equal rates at the start in 40
+states 157428, formulas differ at 0
+  old       : D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+  last rival: D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+functions 40, equal rates at the start in 40
+states 76576, formulas differ at 0
+  old       : D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+  last rival: D - value in [-1/1, 0/1], pairs where one more residual lowers the value: 0
+== both formulas at the start
+functions 3000, equal rates at the start in 3000
+functions 2000, equal rates at the start in 2000
+functions 1000, equal rates at the start in 1000
