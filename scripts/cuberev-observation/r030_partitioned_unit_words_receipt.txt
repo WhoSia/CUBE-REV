@@ -1,0 +1,1 @@
+PASS partitions n=2..7 E=0..3 cases=148 memo_states=1591486
