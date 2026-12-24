@@ -4,4 +4,4 @@ defaultTargets = ["CubeRev030"]
 
 [[lean_lib]]
 name = "CubeRev030"
-roots = ["Strategy", "PermSign", "CubeModel", "PhantomLowerBound", "SwitchPolicy", "CubeCode", "CubeOptimum", "LiarRateLowerBound", "FaultTolerantFunction", "LiePotential", "LieUpperBound"]
+roots = ["Strategy", "PermSign", "CubeModel", "PhantomLowerBound", "SwitchPolicy", "CubeCode", "CubeOptimum", "LiarRateLowerBound", "FaultTolerantFunction", "LiePotential", "LieUpperBound", "PartialFunctionLower"]

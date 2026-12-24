@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: the lower bound (Theorem) is **PROVED** (written proof, no human review, no Lean). That it is also the upper bound is a **CONJECTURE**; in every computed case `D_E - R*(E+1)` stayed between -1 and 1. The same formula for unequal starting residuals is **REFUTED**; a stronger lower bound that repairs it is **PROVED** (see The last rival). The computations are **COMPUTATIONALLY VERIFIED** for the listed finite ranges only. Novelty has not been checked.
+Status: the lower bound is **FORMALLY VERIFIED** in Lean in its stronger form, Theorem 2; no human review. That it is also the upper bound is a **CONJECTURE**; in every computed case `D_E - R*(E+1)` stayed between -1 and 1. The same formula for unequal starting residuals is **REFUTED**; Theorem 2 repairs it (see The last rival). The computations are **COMPUTATIONALLY VERIFIED** for the listed finite ranges only. Novelty has not been checked.
 
 ## Setting
 
@@ -52,13 +52,15 @@ For a state `r` and live hypotheses only, let `L+(w; A, v)` be the supremum of `
 
 *Proof.* The proof above works with any feasible `x` for the target that occurs. The weight of `v` always counts, because `v` is live during all of Phase 1. All other weights are nonnegative, so hypotheses that are already dead only make the constraints stronger than needed. Hence the live weights that miss an answer `w_q` add up to at most 1, the potential falls by at most 1 per question, and at the critical question the live hypotheses outside `A` contribute at most 1. Phase 2 uses only weights in `A`. If `L+` is unbounded, the argument would give arbitrarily long games, so such a target does not occur. ∎
 
+**Lean.** `formal/030/PartialFunctionLower.lean`, theorem `last_rival`: for any types of questions, answers, hypotheses and values, a finite list `l` of hypotheses, an answer word `w`, and any state with two possible values of `f`, every strategy of depth `d` that resolves `f` against `e` changing lies has a target `(A, v)`, with `v` and a member of `A` possible, such that every feasible integer `x` with common denominator `s` satisfies `sum x_y r_y <= s(d+1)`. Weights of hypotheses that are already excluded may be taken as 0, which gives the bound over live hypotheses only. That a rational linear program has a rational optimum, which turns this into the stated maximum, is standard and not formalized. Lean 4.34.1, no Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`. Build with `lake build` in `formal/030`. The first Theorem is the case `x_v >= 0`.
+
 **The state version of the conjecture is REFUTED.** Take the words `0000, 0101, 0110, 1001, 1010, 1100, 1111` with values `0, 0, 1, 0, 1, 1, 1` and residuals `k(1, 1, 2, 1, 2, 2, 2)`. Then `V = 4k` and `V+ = 9k/2`, so `D(r) - V(r) >= k/2 - 1` is unbounded. The exact values for `k = 1..6` are `4, 9, 13, 18, 22, 27`, against `V = 4, 8, 12, 16, 20, 24`.
 
 The reason is visible at `w = 0100`. The value 4 comes from the rival `1001`. But `1001` and `0101` have equal residuals, and wherever they differ `0101` agrees with `w`. So `1001` never outlives `0101` and cannot be the last rival. Against the possible last rivals `0000` and `0101` the weights on the seven words, in the order above,
 
     (1/2, 1, 1/2, 0, 1/2, 1/2, 0)   and   (1, 1/2, 1/2, 0, 0, 1/2, 1/2)
 
-have value `9k/2`.
+have value `9k/2`. The bound `D(r) >= 9k/2 - 1` for every `k >= 1` is **FORMALLY VERIFIED** (`seven_words`), with one integer weight vector for each last rival. The value `V = 4k` comes from the exact rational programs and is not formalized.
 
 The same defect shows as a failure of monotonicity. Giving a hypothesis one more residual cannot help the strategy, so `D` is monotone. `V` is not: when a rival dies the minimum runs over fewer targets, and `V` can jump up. A formula that is not monotone cannot be exact. In all computed states `V+` was monotone.
 
@@ -114,4 +116,3 @@ A repair would show that an adversary who mixes two answers to one question gain
 
 1. Prove the upper bound with `V+`, which is monotone in all data, or find a state where `D - V+` grows. An adversary that changes its word more than once, or to a word that is no hypothesis, is still not covered.
 2. Decide whether `R+ = R*` always.
-3. A Lean version of Theorem 2, which contains the Theorem. The adversary argument is close to `LiarRateLowerBound.main`. Lean was not run for this note, because the toolchain was not available in the sessions.
