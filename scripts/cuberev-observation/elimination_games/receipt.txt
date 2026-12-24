@@ -1,0 +1,4 @@
+raise: games 400, pairs 115524, largest increase 1
+scaling: states 112455, violations 45, largest excess 3
+counterexample: D(k r), k = 1..16: [3, 8, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58, 63, 68, 73, 78]
+at least one correct reply: D(r), D(2r) = 7 16
