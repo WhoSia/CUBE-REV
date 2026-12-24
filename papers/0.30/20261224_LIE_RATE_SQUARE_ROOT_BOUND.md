@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorem 1 and Lemmas 2 and 3 are **PROVED** (written proofs, no human review). Lemma 1 is also **FORMALLY VERIFIED** in Lean 4.34.1. The bound `D(kr) <= ϱ(r)k + O(1)` stays **OPEN**. Novelty has not been checked; smoothing a value function by an infimal convolution is a standard device.
+Status: Theorem 1 and Lemmas 2 and 3 are **PROVED** (written proofs, no human review). Lemma 1 is also **FORMALLY VERIFIED** in Lean 4.34.1. The bound `D(kr) <= ϱ(r)k + O(1)` stays **OPEN**. Smoothing a value function by an infimal convolution is a standard device. For identification with every yes/no question the rate 3 is classical (see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`); the first literature check found no statement of the general bound, and it was not exhaustive.
 
 ## Result
 

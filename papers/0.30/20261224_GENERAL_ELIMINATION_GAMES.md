@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorems 1 and 2 are **PROVED** (written proofs, no human review). Lemma 1 and the counterexample of Theorem 3 are **FORMALLY VERIFIED** in Lean 4.34.1. Novelty has not been checked: this is a multi-budget elimination game, and the literature on repeated games with vector payoffs and on first-order Hamilton–Jacobi equations may contain Theorems 1 and 2.
+Status: Theorems 1 and 2 are **PROVED** (written proofs, no human review). Lemma 1 and the counterexample of Theorem 3 are **FORMALLY VERIFIED** in Lean 4.34.1. A first literature check (see Prior work) found no statement of Theorems 1 to 3 in this generality; it was not exhaustive, so no novelty is claimed.
 
 ## Game
 
@@ -69,6 +69,19 @@ Take `M = 4`, `f = (0, 1, 0, 0)` and three questions with two replies each, with
 Lean: `scaling_fails` in `formal/030/EliminationGame.lean`, by evaluating the game in the kernel (`decide`, no `native_decide`); axioms `propext`, `Quot.sound`.
 
 So `D(mr) + 1 <= m (D(r) + 1)` needs some assumption on the replies. It is proved when every truth has exactly one correct reply. At least one correct reply is not enough: with `f = (0,1,0,1)`, reply sets `{0,1,2,3}, {1,2,3}, {0}`; `{3}, {0,2}`; `{1}, {2}, {2,3}`; `{0,1,3}, {}`, and `r = (2,3,2,2)`, one has `D(r) = 7` and `D(2r) = 16` (computed). In the computations `D(kr) = 5k - 2` for `k <= 16`, so the rate is presumably 5 and `D(r) = ϱ(r) - 2`; that is a **CONJECTURE**. **OPEN:** is there a constant `c_M` with `D(r) >= ϱ(r) - c_M` in every game?
+
+## Prior work
+
+One case of the rate is classical. Take `f` the identity and every yes/no question, so that `D(E+1, ..., E+1)` is the number of questions needed against `E` changing lies. Spencer and Winkler, "Three thresholds for a liar" (read in the 1991 author manuscript), Version B: with at most `rq` lies among `q` questions and `n >= 5`, the questioner wins for `r < 1/3` once `q` is large enough and cannot win for `r >= 1/3`. Hence the rate at the uniform state is 3. The same threshold for three or more messages goes back to Berlekamp's 1964 thesis (read only as restated in Gupta, Guruswami and Zhang, arXiv 2212.05673, introduction and Appendix A.2). Their impossibility proof for `n >= 5` uses the potential `x_1 + x_2 + min(x_3, E+1)` of the three smallest lie counts, which grows by at most 1 per question: an explicit lower certificate of the kind that the OPEN subsolution question above asks for.
+
+Other neighbours:
+
+- Dumitriu and Spencer, "The liar game over an arbitrary channel" (author manuscript): arbitrary lie types, but a fixed number of lies and a growing number of hypotheses, the opposite limit.
+- Ahlswede, Cicalese and Deppe, "Searching with lies under error cost constraints": weighted lies under a total cost; the asymptotics are again in the number of questions with a fixed budget (seen only as a fetched summary).
+- Abernethy and Warmuth, "Repeated games against budgeted adversaries" (NeurIPS 2010): the player mixes and pays an expected loss; for diagonal losses the value is the expected length of a random walk (fetched summary only). It is a different game.
+- Kobzar, Kohn and Wang, arXiv 1911.01641 (abstract, introduction and set-up read): sub- and supersolutions of a PDE serve as potentials for the two players of prediction with expert advice. The method of Theorem 2, a supersolution used as a strategy, is therefore a known kind of argument.
+
+Not checked: the general convergence theory of discrete schemes for first-order equations and differential games, which may give Theorems 1 and 2 as special cases, and the literature on multi-dimensional energy games.
 
 ## Replay
 

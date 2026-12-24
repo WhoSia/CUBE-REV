@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty has not been checked.
+Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty of Theorems 1 to 3 has not been established; for classical neighbours see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`.
 
 ## Setting
 
