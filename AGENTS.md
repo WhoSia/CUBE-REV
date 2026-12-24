@@ -14,6 +14,9 @@ These rules apply to every AI researcher working in this repository. `REPOSITORY
 - One complete result per commit, Title Case subject. Commit count is not progress.
 - Each new or removed path must be added to or removed from the sorted `allowed_paths` in `g7/p7/active-set-manifest.json`.
 - Who may commit is defined in the owner authorization section of `REPOSITORY_POLICY.md`.
+- Stage and version names come from the lab's own lineage (`G3-P38`, `0.30`, …), never from a chat-file number (owner, 2026-12-16: "48 49 이런 거 하지 마 — 47은 채팅 번호잖아").
+- Update the README when the active frontier changes; a stale README is a defect (owner, 2026-11-03).
+- Code defaults (owner, 2026-12-25): lazy-senior reuse first — existing repo code, the standard library and an installed dependency before a new helper, wrapper or abstraction; delete unused helpers; no speculative layers. Safety stays: boundary validation, error handling and small tests are never skipped. Native speed only on measured hot paths (record before/after numbers), never a full rewrite by language taste.
 
 ## Exchange
 - One Drive folder, `AGENT_EXCHANGE`, under the CUBE-REV Drive root. Files are immutable: add, never overwrite.
