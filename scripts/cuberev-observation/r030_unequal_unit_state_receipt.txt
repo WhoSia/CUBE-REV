@@ -1,0 +1,1 @@
+PASS n=2..5 residual=1..4; n=6 residual=1..3; cases=14602 changing_states=62462 stationary_states=1823702
