@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorem 1 and Lemmas 2 and 3 are **PROVED** (written proofs, no human review). Lemma 1 also has a Lean proof, checked with Lean 4.33.0 and not yet with the pinned 4.34.1. The bound `D(kr) <= ϱ(r)k + O(1)` stays **OPEN**. Novelty has not been checked; smoothing a value function by an infimal convolution is a standard device.
+Status: Theorem 1 and Lemmas 2 and 3 are **PROVED** (written proofs, no human review). Lemma 1 is also **FORMALLY VERIFIED** in Lean 4.34.1. The bound `D(kr) <= ϱ(r)k + O(1)` stays **OPEN**. Novelty has not been checked; smoothing a value function by an infimal convolution is a standard device.
 
 ## Result
 
@@ -24,7 +24,7 @@ The strategy of the proof asks a question that lowers a smoothed rate function, 
 
 The hypothesis must be live. A dead hypothesis that comes back can cost arbitrarily many questions.
 
-Lean: `raise_one` in `formal/030/LieScaling.lean`, for arbitrary types; axioms `propext`, `Classical.choice`, `Quot.sound`; no Mathlib, `sorry` or `native_decide`. Dropping "live", or replacing `+ 1` by `+ 0`, makes the proof fail.
+Lean: `raise_one` in `formal/030/LieScaling.lean`, for arbitrary types; axioms `propext`, `Classical.choice`, `Quot.sound`; no Mathlib, `sorry` or `native_decide`. Dropping "live", or replacing `+ 1` by `+ 0`, makes the proof fail. Checked with the pinned Lean 4.34.1 at commit `119a694` (`lake build` in `formal/030`, `leanchecker`).
 
 ## The rate as a function of real states
 

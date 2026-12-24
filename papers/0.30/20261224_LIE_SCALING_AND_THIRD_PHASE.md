@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 also has a Lean proof that was checked with Lean 4.33.0 only, not yet with the pinned 4.34.1 (see Lean); Theorems 2 and 3 have none. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty has not been checked.
+Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty has not been checked.
 
 ## Setting
 
@@ -60,7 +60,7 @@ Example: the function on `1001, 1111, 0100, 0011, 1010` with values `1, 0, 0, 1,
 
 No Mathlib, no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound`. The proof stops repeating `q` when an answer `a` has `2c_a >= s + m`, instead of a lead of `m` over every other answer. The estimates are the same, and the case of a question with a single possible answer needs no separate treatment.
 
-**Toolchain.** The pinned Lean 4.34.1 was not available in the session. The file and its two imports were checked with Lean 4.33.0 from conda-forge, and the compiled files were replayed with `leanchecker`. Five altered versions (a bound smaller by 1, `3e+1`, `3e+3`, a stronger Lemma (a), one changed value) were all rejected. Other files in `formal/030` do not build with 4.33.0, because they use lemma names from 4.34. So this is not a check of the pinned package: run `lake build LieScaling` in `formal/030` with 4.34.1 before writing FORMALLY VERIFIED.
+**Check.** Fresh clone of commit `119a694`, pinned Lean 4.34.1 (`5045d005`): `lake build` in `formal/030` completed all 15 jobs, `leanchecker` replayed the 13 modules, and no output mentions `sorryAx`. Five altered versions of the file (a bound smaller by 1, `3e+1`, `3e+3`, a stronger Lemma (a), one changed value) were all rejected.
 
 ## Theorem 2: binary letters
 
@@ -130,4 +130,4 @@ For binary letters the recursion of Theorem 2 is a monotone difference scheme fo
 
 1. A function with rate larger than `R+` at the uniform start, or a proof that there is none.
 2. An upper bound `D(kr) <= ϱ(r)k + O(1)`.
-3. Build `LieScaling.lean` with the pinned Lean 4.34.1.
+3. Lean proof of Theorem 3.
