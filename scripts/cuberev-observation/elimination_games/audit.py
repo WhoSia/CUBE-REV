@@ -3,7 +3,8 @@
 
 A reply to a question is an arbitrary set of hypotheses for which it is wrong. On random games:
 one more residual of a live hypothesis costs at most one question; D(m r) + 1 <= m (D(r) + 1) is
-counted and does fail. Then the game of the Lean counterexample is evaluated for multiples of its state.
+counted and does fail. Then the game of the Lean counterexample is evaluated for multiples of its state,
+and the example of the lower certificate is compared with exact costs.
 """
 import functools
 import itertools
@@ -67,5 +68,27 @@ def main():
     print("at least one correct reply: D(r), D(2r) =", D((2, 3, 2, 2)), D((4, 6, 4, 4)))
 
 
+
+def lower():
+    """Theorem 4, example: identification with any separating yes/no questions."""
+    rng = random.Random(2)
+    games = states = 0
+    low = 10**6
+    while games < 300:
+        M = rng.randint(3, 5)
+        sides = [rng.randrange(1, (1 << M) - 1) for _ in range(rng.randint(2, 6))]
+        if len({tuple(a >> y & 1 for a in sides) for y in range(M)}) < M:
+            continue
+        games += 1
+        D = game([[a, (1 << M) - 1 - a] for a in sides], list(range(M)))
+        for r in itertools.product(range(5), repeat=M):
+            if sum(map(bool, r)) >= 2:
+                states += 1
+                low = min(low, D(r) - sum(sorted(r)[-3:]))
+    print(f"lower: games {games}, states {states}, smallest D(r) - (three largest) = {low}")
+    assert low >= -1
+
+
 if __name__ == "__main__":
     main()
+    lower()
