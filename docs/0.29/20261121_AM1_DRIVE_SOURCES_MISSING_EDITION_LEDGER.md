@@ -1,6 +1,6 @@
 # CUBE-REV 0.29 AM1 — Drive source-custody and missing-primary ledger
 
-> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). This AM1 ledger is a 2026-11-21 snapshot.
+> **Canonical ledger (synced 2026-12-24):** the single Research OS missing-literature ledger is the Google Doc [Google Doc `00_MISSING_LITERATURE`](https://docs.google.com/document/d/163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY/edit). This AM1 ledger is a 2026-11-21 snapshot.
 
 **2026-11-21 · scoped recheck against connected Google Drive and 38–40 archives · branch `research/current`**
 

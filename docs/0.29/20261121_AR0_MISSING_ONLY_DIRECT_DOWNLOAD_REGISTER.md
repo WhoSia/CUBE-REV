@@ -1,6 +1,6 @@
 # CUBE-REV 0.29 AT1 — Missing ONLY: three primary original works/editions
 
-> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). Register new missing items there; this page is a CUBE-REV missing-only snapshot.
+> **Canonical ledger (synced 2026-12-24):** the single Research OS missing-literature ledger is the Google Doc [Google Doc `00_MISSING_LITERATURE`](https://docs.google.com/document/d/163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY/edit). Register new missing items there; this page is a CUBE-REV missing-only snapshot.
 
 **Current as of 2026-11-21, after the AS and AT original-edition intake sweeps.** This is a *living missing-only canonical pointer*. The original AR0 eight-item version, AS1 five-item version and all their dated differences remain recoverable in Git history. Do not repeat previously acquired or textually different versions in a missing-only output.
 
