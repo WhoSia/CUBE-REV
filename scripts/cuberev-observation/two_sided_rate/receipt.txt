@@ -1,0 +1,9 @@
+raise: 300 weighted games, 87120 pairs, none above max c, 8788 equal to it
+adversary: 60 games, 8532 states, a reply always exists, forced cost - bound >= 2.12, largest (rate - forced cost) = 3
+control: without protection the adversary fails or does worse at 7524 states
+gpt: 150 weighted stationary games and 21078 unit-word states agree
+M 3 R 128 maxhit 1 games 300: 2D(r)-D(2r) in [-1,0], games whose extremes grow with the range of r, up to 64: 0
+M 3 R 128 maxhit 3 games 300: 2D(r)-D(2r) in [-2,2], games whose extremes grow with the range of r, up to 64: 19
+M 4 R 40 maxhit 1 games 100: 2D(r)-D(2r) in [-1,0], games whose extremes grow with the range of r, up to 20: 0
+M 4 R 40 maxhit 2 games 100: 2D(r)-D(2r) in [-2,2], games whose extremes grow with the range of r, up to 20: 3
+M 2 R 1000 maxhit 3 games 300: 2D(r)-D(2r) in [-1,1], games whose extremes grow with the range of r, up to 500: 0

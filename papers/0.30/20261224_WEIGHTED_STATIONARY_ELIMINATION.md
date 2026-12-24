@@ -33,7 +33,7 @@ To upper bound, ask each q once, stopping if already closed. The fixed w is now 
 
 This also gives an explicit stationary-rate procedure: enumerate the finite reply words and output classes; solve a linear program for each. Its dual maximizes sum_{y outside B}r_y z_y subject to z_y>=0 and sum_y A_w(q,y) z_y <= c_q. No single common output class needs to minimize the programs for distinct w. No stochastic or independence assumption enters.
 
-For unit costs and 0/1 hits, the changing game admits every stationary word, so its asymptotic rate (whose existence is established in 20261224_GENERAL_ELIMINATION_GAMES.md) is at least F(r). An arbitrary weighted changing rate is not established by this argument. Non-additive pose/routing costs also fall outside this theorem.
+For unit costs and 0/1 hits, the changing game admits every stationary word, so its asymptotic rate (whose existence is established in 20261224_GENERAL_ELIMINATION_GAMES.md) is at least F(r). An arbitrary weighted changing rate is not established by this argument; its existence is proved in 20261224_TWO_SIDED_RATE_THEOREM.md. Non-additive pose/routing costs also fall outside this theorem.
 
 ## Example: rigorous finite correction is necessary
 
