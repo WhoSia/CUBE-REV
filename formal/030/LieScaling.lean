@@ -8,8 +8,9 @@ import PartialFunctionLower
   A state gives every hypothesis `y` a residual `r y`; `y` is live while `1 ≤ r y` and loses 1 with every reply
   that is wrong for it. The game is closed when all live hypotheses have the same value of `f`.
   `Win r d`: from `r` some strategy closes the game within `d` questions, that is `D(r) ≤ d`.
-  Result: `Win r d` gives `Win (m r) (m (d + 1) - 1)`, for every state, every `m`, and arbitrary types of
-  questions, replies, hypotheses and values. No Mathlib, no `sorry`, no `native_decide`.
+  Results: `Win r d` gives `Win (m r) (m (d + 1) - 1)`, for every state, every `m`, and arbitrary types of
+  questions, replies, hypotheses and values; and `D(r + e_y) ≤ D(r) + 1` for a live `y`
+  (Lemma 1 of `papers/0.30/20261224_LIE_RATE_SQUARE_ROOT_BOUND.md`). No Mathlib, no `sorry`, no `native_decide`.
 -/
 
 namespace LieScaling
@@ -68,6 +69,40 @@ theorem lower (j : Nat) : ∀ {d : Nat} {r : S → Nat}, Win ans f r (d + 2 * j)
   | succ j ih =>
     intro d r h
     exact (ih (lower_one (d := d + 2 * j) h)).mono fun y => by omega
+
+/-- **One more residual costs at most one question**, if the hypothesis `y` is live:
+`D(r + e_y) ≤ D(r) + 1`. When a reply would exclude `y` in the game from `r`, the question is asked again. -/
+theorem raise_one : ∀ {d : Nat} {r r' : S → Nat} {y : S}, Win ans f r d → 1 ≤ r y → r' y ≤ r y + 1 →
+    (∀ z, z ≠ y → r' z ≤ r z) → Win ans f r' (d + 1) := by
+  have cl : ∀ {r r' : S → Nat} {y : S}, Closed f r → 1 ≤ r y → (∀ z, z ≠ y → r' z ≤ r z) → Closed f r' :=
+    fun {r r' y} h hy hz u v hu hv => by
+      have live : ∀ x, 1 ≤ r' x → 1 ≤ r x := fun x hx => by
+        by_cases h1 : x = y
+        · exact h1 ▸ hy
+        · exact Nat.le_trans hx (hz x h1)
+      exact h u v (live u hu) (live v hv)
+  intro d
+  induction d with
+  | zero => intro r r' y h hy _ hz; exact (cl h hy hz).win _
+  | succ d ih =>
+    intro r r' y h hy hy' hz
+    rcases h with h | ⟨q, h⟩
+    · exact (cl h hy hz).win _
+    refine .inr ⟨q, fun a => ?_⟩
+    by_cases hs : 1 ≤ step ans r q a y
+    · exact ih (h a) hs (by simp only [step] at hs ⊢; omega) fun z hne => Nat.sub_le_sub_right (hz z hne) _
+    · refine .inr ⟨q, fun b => ?_⟩
+      have hya : ans q y ≠ a := fun h' => hs (by simp [step, h', hy])
+      by_cases hb : ans q y = b
+      · subst hb
+        refine (h (ans q y)).mono fun z => ?_
+        by_cases hne : z = y
+        · rw [hne]; simp only [step, hya, ite_true, ite_false]; omega
+        · have := hz z hne; simp only [step]; omega
+      · refine (h a).mono fun z => ?_
+        by_cases hne : z = y
+        · rw [hne]; simp only [step, hya, hb, ite_false] at hs ⊢; omega
+        · have := hz z hne; simp only [step]; omega
 
 /-- `c a` replies `a` among `s` replies: all that the proof uses about the counts. -/
 structure Counts (c : A → Nat) (s : Nat) : Prop where
@@ -293,6 +328,7 @@ theorem five_words (e d : Nat) :
 
 end LieScaling
 
+#print axioms LieScaling.raise_one
 #print axioms LieScaling.scaling
 #print axioms LieScaling.scaling_budget
 #print axioms LieScaling.five_words

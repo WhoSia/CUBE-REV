@@ -1,0 +1,10 @@
+lip: pairs 916640 largest increase 1 | control, dead y: 10
+sta: checks 4800 with equality 4455
+pot: M=3 delta=2.0 r=4: rate 12, exact 11, potential strategy 11, bound 54.0
+pot: M=3 delta=2.0 r=8: rate 24, exact 23, potential strategy 23, bound 102.0
+pot: M=3 delta=2.0 r=12: rate 36, exact 35, potential strategy 35, bound 150.0
+pot: states 912, smallest guaranteed drop 1.00000 (lemma: 1)
+pot: M=4 delta=3.0 r=4: rate 12, exact 11, potential strategy 12, bound 48.0
+pot: M=4 delta=3.0 r=8: rate 24, exact 23, potential strategy 23, bound 84.0
+pot: M=4 delta=3.0 r=12: rate 36, exact 35, potential strategy 35, bound 120.0
+pot: states 5818, smallest guaranteed drop 1.00000 (lemma: 1)

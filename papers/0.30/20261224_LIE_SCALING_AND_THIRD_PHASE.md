@@ -49,7 +49,7 @@ So `D_E >= ϱ(E+1) - 1` holds with the true rate `ϱ` of `f`, not only with the 
 
 Example: the function on `1001, 1111, 0100, 0011, 1010` with values `1, 0, 0, 1, 0` has `R* = 3` and `D_0 = 2`. So `D_E = 3E + 2` for every `E`. The earlier note had this for `E <= 14` only and listed the upper bound as not proved.
 
-**OPEN:** an upper bound `D(kr) <= ϱ(r) k + O(1)`.
+**OPEN:** an upper bound `D(kr) <= ϱ(r) k + O(1)`. With `O(sqrt(k))` instead of `O(1)` it is proved in `20261224_LIE_RATE_SQUARE_ROOT_BOUND.md`.
 
 ### Lean
 
