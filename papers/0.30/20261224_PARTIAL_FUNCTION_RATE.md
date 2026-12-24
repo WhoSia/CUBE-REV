@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: the lower bound is **FORMALLY VERIFIED** in Lean in its stronger form, Theorem 2; no human review. That it is also the upper bound is a **CONJECTURE**; in every computed case `D_E - R*(E+1)` stayed between -1 and 1. The same formula for unequal starting residuals is **REFUTED**; Theorem 2 repairs it (see The last rival). The computations are **COMPUTATIONALLY VERIFIED** for the listed finite ranges only. Novelty has not been checked.
+Status: the lower bound is **FORMALLY VERIFIED** in Lean in its stronger form, Theorem 2; no human review. That it is also the upper bound is a **CONJECTURE**; in every computed case `D_E - R*(E+1)` stayed between -1 and 1. The same formula for unequal starting residuals is **REFUTED**; Theorem 2 gives a better lower bound (see The last rival), but the corrected formula is also **REFUTED** at some unequal states by `20261224_LIE_SCALING_AND_THIRD_PHASE.md`. The computations are **COMPUTATIONALLY VERIFIED** for the listed finite ranges only. Novelty has not been checked.
 
 ## Setting
 
@@ -64,7 +64,7 @@ have value `9k/2`. The bound `D(r) >= 9k/2 - 1` for every `k >= 1` is **FORMALLY
 
 The same defect shows as a failure of monotonicity. Giving a hypothesis one more residual cannot help the strategy, so `D` is monotone. `V` is not: when a rival dies the minimum runs over fewer targets, and `V` can jump up. A formula that is not monotone cannot be exact. In all computed states `V+` was monotone.
 
-**Corrected conjecture.** `D(r) = V+(r) + O(1)` for every state. This would make `R+` the exact rate.
+**Corrected conjecture: REFUTED** by Theorem 3 of `20261224_LIE_SCALING_AND_THIRD_PHASE.md`. It said `D(r) = V+(r) + O(1)` for every state. Whether `R+` is the exact rate from the uniform start is still OPEN.
 
 **OPEN: is `R+ = R*` for every function?** The conjecture `D_E <= R*(E+1) + O(1)` needs it, since `R+ > R*` for a single function would refute it by Theorem 2. No such function was found. The example above has `R+ = R* = 3`.
 
@@ -76,7 +76,7 @@ The same defect shows as a failure of monotonicity. Giving a hypothesis one more
 - **Partial functions:** `R* <= R_all` by the theorem and the upper bound there. The conjecture is therefore proved whenever `R* = R_all`.
 - **The gap `R* - FC(f) - 1` is unbounded.** Identifying one of `n` unit words has `FC = 1` and, with `w = 0`, `R* >= n`.
 
-For the function on the words `1001, 1111, 0100, 0011, 1010` with values `1, 0, 0, 1, 0` the companion note measured slope 3 against `FC+1 = 5/2`. The word `w = 1011` has `min L = 3`, so `D_E >= 3E + 2` for all `E`. **PROVED**, given the exact rational programs. Equality holds for `E <= 14` by exact computation. The matching upper bound for all `E` is not proved.
+For the function on the words `1001, 1111, 0100, 0011, 1010` with values `1, 0, 0, 1, 0` the companion note measured slope 3 against `FC+1 = 5/2`. The word `w = 1011` has `min L = 3`, so `D_E >= 3E + 2` for all `E`. **PROVED**, given the exact rational programs. Equality holds for `E <= 14` by exact computation. The matching upper bound for all `E` follows from `D_0 = 2` (Corollary 2 of `20261224_LIE_SCALING_AND_THIRD_PHASE.md`), so `D_E = 3E + 2`.
 
 ## Computation
 
@@ -114,5 +114,5 @@ A repair would show that an adversary who mixes two answers to one question gain
 
 ## Next
 
-1. Prove the upper bound with `V+`, which is monotone in all data, or find a state where `D - V+` grows. An adversary that changes its word more than once, or to a word that is no hypothesis, is still not covered.
+1. The upper bound with `V+` fails at some states (`20261224_LIE_SCALING_AND_THIRD_PHASE.md`): there the adversary gains by changing its word more than once. For the uniform start it is open.
 2. Decide whether `R+ = R*` always.
