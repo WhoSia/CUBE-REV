@@ -1522,6 +1522,8 @@
     "scripts/cuberev-observation/restricted_liar_rate/exhaustive_families.cpp",
     "scripts/cuberev-observation/restricted_liar_rate/graph_rate.mjs",
     "scripts/cuberev-observation/restricted_liar_rate/graph_rate_receipt.txt",
+    "scripts/cuberev-observation/restricted_liar_rate/known_families.py",
+    "scripts/cuberev-observation/restricted_liar_rate/known_families_receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/offset_check.py",
     "scripts/cuberev-observation/restricted_liar_rate/offset_period.py",
     "scripts/cuberev-observation/restricted_liar_rate/offset_receipt.txt",
