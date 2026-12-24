@@ -31,6 +31,12 @@ These rules apply to every AI researcher working in this repository. `REPOSITORY
 ## Literature
 - Owner rule (2026-12-23): every paper cited or used that is not held in the Drive library `RESEARCH_OS_LITERATURE` must be entered in the Google Doc `00_MISSING_LITERATURE`, without being asked. Check holdings before citing. Edit it directly with the Google Docs connector (document ID `163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY`): re-read first, append at the end with continuous numbering, pass `writeControl.requiredRevisionId`, and read back. If the session has no Docs connector, list the entries in the session report under "Ledger pending". It is the only list of missing literature; do not hand over separate files or full replacements.
 
+## Scope and upkeep (owner, 2026-12-25)
+
+- `README.md` holds the current state only. Replace the status text instead of stacking dated entries on top; history lives in Git, Drive and Notion.
+- Extend an existing experiment or document before adding one. Actively work at most three lines at once; park one with a one-line reason before opening another.
+- Fetch and re-read the exchange folder before saying what the other model did or did not do.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
