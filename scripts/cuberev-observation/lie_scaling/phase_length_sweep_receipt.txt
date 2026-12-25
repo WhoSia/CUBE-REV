@@ -1,0 +1,24 @@
+$ python3 phase_length_sweep.py nine   (about 3 minutes; elapsed line removed)
+== nine
+  scanned 16 first words x T=j/12, j=12..36 (T >= 1); alive-feasible pairs: 180, pruned at uniform t: 88
+  witnesses above the old total 13/3: 6
+  1110 T=5/2 G>=23/12 total=53/12 leaves=152 empty=129
+  1110 T=29/12 G>=143/72 total=317/72 leaves=152 empty=129
+  1110 T=7/3 G>=37/18 total=79/18 leaves=180 empty=149
+  replay 1110 T=5/2 G=23/12: ok leaves=152 empty=129 lowest_plan=23/12
+  control G+1/96: NOT PROVED at t = [0.41666667 0.83333333 0.41666667 0.83333333], bound 23/12
+  regression first 1110 T=2 G>=7/3: ok leaves=172 empty=133
+  exact table k=1..13: (T+G)k-1 holds for even k: True; (T+G)k-2 for all k: True
+  rate lower bound: 53/12
+$ python3 phase_length_sweep.py seven  (about 2 minutes; elapsed line removed)
+== seven
+  scanned 16 first words x T=j/12, j=12..36 (T >= 1); alive-feasible pairs: 150, pruned at uniform t: 59
+  witnesses above the old total 17/4: 4
+  0111 T=7/3 G>=47/24 total=103/24 leaves=214 empty=75
+  0111 T=9/4 G>=65/32 total=137/32 leaves=225 empty=94
+  0111 T=13/6 G>=101/48 total=205/48 leaves=225 empty=94
+  replay 0111 T=7/3 G=47/24: ok leaves=214 empty=75 lowest_plan=47/24
+  control G+1/96: NOT PROVED at t = [0.58333333 0.875      0.58333333 0.29166667], bound 47/24
+  regression first 0111 T=2 G>=9/4: ok leaves=178 empty=69
+  exact table k=1..14: (T+G)k-1 holds for even k: True; (T+G)k-2 for all k: True
+  rate lower bound: 103/24
