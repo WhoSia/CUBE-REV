@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty of Theorems 1 to 3 has not been established; for classical neighbours see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`.
+Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty of Theorems 1 to 3 has not been established; for classical neighbours see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`. Proposition 4 sharpens the lower bounds of Theorem 3 with exact rational dual certificates (`phase_length_sweep.py`); no human review.
 
 ## Setting
 
@@ -91,16 +91,35 @@ So `D(kr) - V+(kr)` is unbounded, and the state form of the corrected conjecture
 
 has size `sum z' + sum z'' >= G`, where `G = 7/3` for X9 and `9/4` for X7. If this failed at some `t`, there would be a rival `v_w` and a small plan for each word `w`. `three_phase.py` branches over the choices of `v_w` for a few words and refutes every branch by a linear program in `t` and the plans. The programs include the boundary `a_v(t) = 0`, which only makes the claim stronger. The multipliers of every program are checked in exact fractions: 305 branches for X9 and 247 for X7, each with four second words. The total is `2k + Gk - 1`. The values of `V+` are exact rational programs. ∎
 
-For this first word, a first phase of `2k` questions and the last-rival bound afterwards, `G` cannot be raised: numerically the bound is attained at `t = (1/3, 2/3, 1/3, 2/3)` for X9 and `t = (1/2, 3/4, 1/2, 1/4)` for X7. Other first words, other lengths and better continuations are not excluded.
+For this first word, a first phase of `2k` questions and the last-rival bound afterwards, `G` cannot be raised: numerically the bound is attained at `t = (1/3, 2/3, 1/3, 2/3)` for X9 and `t = (1/2, 3/4, 1/2, 1/4)` for X7. Other first words, other lengths and better continuations are not excluded; the next section takes the first two.
+
+## Proposition 4: another first word and phase length
+
+The proof of Theorem 3 spends `2k` questions on one word. The same argument works for a rational `T > 0` and any first word `w`. The adversary answers `w` for the first `floor(T k)` questions. If letter `q` was asked `c_q` times, `s_q = c_q / k` satisfies `s >= 0`, `sum s <= T`, so `s` extends to a `t` with `sum t = T`, and `a_y(s) >= a_y(t)`. The certificate condition is the one of Theorem 3 with `t` in the simplex `sum t = T`: for every `t` there is a word `w` such that every live rival `v` needs a plan of size `>= G`. Then
+
+    D(kr) >= (T + G) k - 2   for every k >= 1,
+
+and `(T + G) k - 1` when `k T` is an integer.
+
+**Proposition 4.** The following exact certificates hold, with both values kept alive during phase 1 for every `t`:
+
+| state | first word | `T` | `G` | `T + G` | leaves / impossible leaves |
+|---|---|---|---|---|---|
+| X9 | `1110` | `5/2` | `23/12` | `53/12` | 152 / 129 |
+| X7 | `0111` | `7/3` | `47/24` | `103/24` | 214 / 75 |
+
+So `ϱ(X9 r) >= 53/12` and `ϱ(X7 r) >= 103/24`. For X9 the alive test gives residuals at least `k/6` (value 0) and `k` (value 1); for X7, `k` (value 0) and `2k/9` (value 1). The control `G + 1/96` is rejected at `t = (5/12, 5/6, 5/12, 5/6)` for X9 and at `t = (7/12, 7/8, 7/12, 7/24)` for X7.
+
+The scan (`phase_length_sweep.py`) covers all 16 first words and `T = j/12` for `j = 12..36` (`T >= 1`); 180 pairs for X9 and 150 for X7 keep both values alive, and the last alive-feasible length is `35/12` for both (the alive test fails for every larger `T` checked up to `T = 5`). Pairs whose fixed-`t` value at the uniform `t = (T/4, ..., T/4)` is below the target are skipped (a skipped pair cannot add a certificate; 88 and 59 pairs were skipped). The best `T + G` found is `53/12` for X9 and `103/24` for X7; the old `T = 2` bounds are reproduced as controls. The bounds stay below the conjectured rates `9/2` and `13/3`; other continuations, non-uniform phase lengths or a fourth phase are not excluded.
 
 The exact values suggest that the true rates are larger than these bounds:
 
 | state | `D(kr)`, `k = 1, 2, ...` | proved bracket for the rate |
 |---|---|---|
-| X9 | 4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58 | `13/3 <= ϱ <= 59/13` |
-| X7 | 4, 8, 13, 17, 21, 26, 30, 34, 39, 43, 47, 52, 56, 60 | `17/4 <= ϱ <= 61/14` |
+| X9 | 4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58 | `53/12 <= ϱ <= 59/13` |
+| X7 | 4, 8, 13, 17, 21, 26, 30, 34, 39, 43, 47, 52, 56, 60 | `103/24 <= ϱ <= 61/14` |
 
-The values follow `floor(9k/2)` and `floor(13k/3)`; that these are the rates is a **CONJECTURE**. The upper ends come from Corollary 1.
+The values follow `floor(9k/2)` and `floor(13k/3)`; that these are the rates is a **CONJECTURE**. The lower ends come from Proposition 4 (Theorem 3 gave `13/3` and `17/4`); the upper ends come from Corollary 1.
 
 From the uniform start both functions have rate exactly 4 (`D_0 = 3 = R* - 1` and Corollary 2). So `R+` is still not refuted as the rate `lim D_E/E`, but the formula it came from is not the value of the game, and an induction over states cannot use `V+`.
 
@@ -124,10 +143,11 @@ For binary letters the recursion of Theorem 2 is a monotone difference scheme fo
 
 ## Replay
 
-`sh scripts/cuberev-observation/lie_scaling/replay.sh` (about 1 minute), and `replay.sh full` with the exhaustive run (8 minutes; output in `receipt.txt`). The scaling theorem and part (a) of the Lemma were compared with exact residual tables at about 1.2 million pairs `(r, m)` for binary, ternary and 5-ary letters and up to 3 values. The minimum slack is 0, so the constant 1 cannot be lowered; without it the inequality fails. Another AI agent of the same model family checked the proofs, found no error, and tested the stronger induction claim with its own code at 94,020,004 triples `(r, m, w)` without a failure; its corrections are included. This is not an independent human review.
+`sh scripts/cuberev-observation/lie_scaling/replay.sh` (about 1 minute), and `replay.sh full` with the exhaustive run (8 minutes; output in `receipt.txt`). Proposition 4: `python3 scripts/cuberev-observation/lie_scaling/phase_length_sweep.py nine` and the same with `seven` (about 3 and 2 minutes; output in `phase_length_sweep_receipt.txt`). The scaling theorem and part (a) of the Lemma were compared with exact residual tables at about 1.2 million pairs `(r, m)` for binary, ternary and 5-ary letters and up to 3 values. The minimum slack is 0, so the constant 1 cannot be lowered; without it the inequality fails. Another AI agent of the same model family checked the proofs, found no error, and tested the stronger induction claim with its own code at 94,020,004 triples `(r, m, w)` without a failure; its corrections are included. This is not an independent human review.
 
 ## Next
 
 1. A function with rate larger than `R+` at the uniform start, or a proof that there is none.
 2. An upper bound `D(kr) <= ϱ(r)k + O(1)`.
 3. Lean proof of Theorem 3.
+4. Close the gap from `53/12` to `9/2` (X9) and from `103/24` to `13/3` (X7): other continuations or a fourth phase below, supersolutions above (`20261224_GENERAL_ELIMINATION_GAMES.md`).
