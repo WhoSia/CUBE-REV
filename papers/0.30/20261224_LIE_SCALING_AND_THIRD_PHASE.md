@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty of Theorems 1 to 3 has not been established; for classical neighbours see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`. Proposition 4 sharpens the lower bounds of Theorem 3 with exact rational dual certificates (`phase_length_sweep.py`); no human review.
+Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review). Theorem 1 is also **FORMALLY VERIFIED** in Lean (see Lean); Theorems 2 and 3 have no Lean proof. The state form of the corrected conjecture in `20261224_PARTIAL_FUNCTION_RATE.md` is **REFUTED** by Theorem 3, whose finite part is checked in exact fractions. Tables are **COMPUTATIONALLY VERIFIED** for the listed ranges. Novelty of Theorems 1 to 3 has not been established; for classical neighbours see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`. Proposition 4 sharpens the lower bounds of Theorem 3 with exact rational dual certificates (`phase_length_sweep.py`, refined in `phase_length_refine.py`); no human review.
 
 ## Setting
 
@@ -105,21 +105,23 @@ and `(T + G) k - 1` when `k T` is an integer.
 
 | state | first word | `T` | `G` | `T + G` | leaves / impossible leaves |
 |---|---|---|---|---|---|
+| X9 | `1110` | `18/7` | `13/7` | `31/7` | 152 / 129 |
+| X7 | `0111` | `12/5` | `19/10` | `43/10` | 214 / 75 |
 | X9 | `1110` | `5/2` | `23/12` | `53/12` | 152 / 129 |
 | X7 | `0111` | `7/3` | `47/24` | `103/24` | 214 / 75 |
 
-So `ϱ(X9 r) >= 53/12` and `ϱ(X7 r) >= 103/24`. For X9 the alive test gives residuals at least `k/6` (value 0) and `k` (value 1); for X7, `k` (value 0) and `2k/9` (value 1). The control `G + 1/96` is rejected at `t = (5/12, 5/6, 5/12, 5/6)` for X9 and at `t = (7/12, 7/8, 7/12, 7/24)` for X7.
+So `ϱ(X9 r) >= 31/7` and `ϱ(X7 r) >= 43/10`. For X9 the alive test gives residuals at least `k/7` (value 0) and `k` (value 1); for X7, `k` (value 0) and `k/5` (value 1). For the refined rows the control `G + 1/768` (X9) and `G + 1/6144` (X7) is rejected at `t = (4/7, 1, 0, 1)` and `t = (3/5, 9/10, 3/5, 3/10)`; for the coarse rows the control `G + 1/96` is rejected at `t = (5/12, 5/6, 5/12, 5/6)` for X9 and at `t = (7/12, 7/8, 7/12, 7/24)` for X7.
 
-The scan (`phase_length_sweep.py`) covers all 16 first words and `T = j/12` for `j = 12..36` (`T >= 1`); 180 pairs for X9 and 150 for X7 keep both values alive, and the last alive-feasible length is `35/12` for both (the alive test fails for every larger `T` checked up to `T = 5`). Pairs whose fixed-`t` value at the uniform `t = (T/4, ..., T/4)` is below the target are skipped (a skipped pair cannot add a certificate; 88 and 59 pairs were skipped). The best `T + G` found is `53/12` for X9 and `103/24` for X7; the old `T = 2` bounds are reproduced as controls. The bounds stay below the conjectured rates `9/2` and `13/3`; other continuations, non-uniform phase lengths or a fourth phase are not excluded.
+The scan (`phase_length_sweep.py`) covers all 16 first words and `T = j/12` for `j = 12..36` (`T >= 1`); 180 pairs for X9 and 150 for X7 keep both values alive, and the last alive-feasible length is `35/12` for both (the alive test fails for every larger `T` checked up to `T = 5`). Pairs whose fixed-`t` value at the uniform `t = (T/4, ..., T/4)` is below the target are skipped (a skipped pair cannot add a certificate; 88 and 59 pairs were skipped). The best `T + G` found on that grid is `53/12` for X9 and `103/24` for X7; the old `T = 2` bounds are reproduced as controls. `phase_length_refine.py` refines `T` off the grid around the sweep winner in two passes (`T = T0 + i/16`, then `+ j/256` around the best point), simplifies the best total to the rational with denominator at most 64, and certifies it with the same tree: `T = 18/7`, `G = 13/7` for X9 and `T = 12/5`, `G = 19/10` for X7. Both coarse certificates and the `T = 2` certificates are replayed as regression controls with their recorded leaf counts. The bounds stay below the conjectured rates `9/2` and `13/3`; other continuations, non-uniform phase lengths or a fourth phase are not excluded.
 
 The exact values suggest that the true rates are larger than these bounds:
 
 | state | `D(kr)`, `k = 1, 2, ...` | proved bracket for the rate |
 |---|---|---|
-| X9 | 4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58 | `53/12 <= ϱ <= 59/13` |
-| X7 | 4, 8, 13, 17, 21, 26, 30, 34, 39, 43, 47, 52, 56, 60 | `103/24 <= ϱ <= 61/14` |
+| X9 | 4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58 | `31/7 <= ϱ <= 59/13` |
+| X7 | 4, 8, 13, 17, 21, 26, 30, 34, 39, 43, 47, 52, 56, 60 | `43/10 <= ϱ <= 61/14` |
 
-The values follow `floor(9k/2)` and `floor(13k/3)`; that these are the rates is a **CONJECTURE**. The lower ends come from Proposition 4 (Theorem 3 gave `13/3` and `17/4`); the upper ends come from Corollary 1.
+The values follow `floor(9k/2)` and `floor(13k/3)`; that these are the rates is a **CONJECTURE**. The lower ends come from Proposition 4 (`phase_length_refine.py`; Theorem 3 gave `13/3` and `17/4`, the coarse sweep `53/12` and `103/24`); the upper ends come from Corollary 1.
 
 From the uniform start both functions have rate exactly 4 (`D_0 = 3 = R* - 1` and Corollary 2). So `R+` is still not refuted as the rate `lim D_E/E`, but the formula it came from is not the value of the game, and an induction over states cannot use `V+`.
 
