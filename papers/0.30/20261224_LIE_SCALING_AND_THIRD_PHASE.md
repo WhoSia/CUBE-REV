@@ -152,4 +152,4 @@ For binary letters the recursion of Theorem 2 is a monotone difference scheme fo
 1. A function with rate larger than `R+` at the uniform start, or a proof that there is none.
 2. An upper bound `D(kr) <= ϱ(r)k + O(1)`.
 3. Lean proof of Theorem 3.
-4. Close the gap from `53/12` to `9/2` (X9) and from `103/24` to `13/3` (X7): other continuations or a fourth phase below, supersolutions above (`20261224_GENERAL_ELIMINATION_GAMES.md`).
+4. Close the gap from `31/7` to `9/2` (X9) and from `43/10` to `13/3` (X7): other continuations or a fourth phase below, supersolutions above (`20261224_GENERAL_ELIMINATION_GAMES.md`).
