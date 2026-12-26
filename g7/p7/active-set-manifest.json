@@ -1465,6 +1465,7 @@
     "scripts/cuberev-observation/lie_scaling/certify_rates.cpp",
     "scripts/cuberev-observation/lie_scaling/lattice.hpp",
     "scripts/cuberev-observation/lie_scaling/phase_length_refine.py",
+    "scripts/cuberev-observation/lie_scaling/phase_length_refine_receipt.txt",
     "scripts/cuberev-observation/lie_scaling/phase_length_sweep.py",
     "scripts/cuberev-observation/lie_scaling/phase_length_sweep_receipt.txt",
     "scripts/cuberev-observation/lie_scaling/receipt.txt",

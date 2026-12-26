@@ -1,0 +1,21 @@
+$ python3 phase_length_refine.py all   (about 40 s)
+nine: first word 1110, T=18/7, G=13/7, T+G=31/7 (4.428571)
+  proved: leaves=152 empty=129 lowest_plan=13/7
+  alive: value 0 keeps a residual >= 1/7 k
+  alive: value 1 keeps a residual >= 1 k
+  control G+1/768: NOT PROVED at t = [0.57142857 1.         0.         1.        ], bound 13/7
+  regression T=2: first 1110 T=2 G>=7/3: proved leaves=172 empty=133 lowest_plan=7/3
+  regression coarse: first 1110 T=5/2 G>=23/12: proved leaves=152 empty=129 lowest_plan=23/12
+  coarse control G+1/96: NOT PROVED at t = [0.41666667 0.83333333 0.41666667 0.83333333], bound 23/12
+  exact table k=1..13: (T+G)k-2 for all k: True; (T+G)k-1 for even k: True
+  rate lower bound: 31/7
+seven: first word 0111, T=12/5, G=19/10, T+G=43/10 (4.300000)
+  proved: leaves=214 empty=75 lowest_plan=19/10
+  alive: value 0 keeps a residual >= 1 k
+  alive: value 1 keeps a residual >= 1/5 k
+  control G+1/6144: NOT PROVED at t = [0.6 0.9 0.6 0.3], bound 19/10
+  regression T=2: first 0111 T=2 G>=9/4: proved leaves=178 empty=69 lowest_plan=9/4
+  regression coarse: first 0111 T=7/3 G>=47/24: proved leaves=214 empty=75 lowest_plan=47/24
+  coarse control G+1/96: NOT PROVED at t = [0.58333333 0.875      0.58333333 0.29166667], bound 47/24
+  exact table k=1..14: (T+G)k-2 for all k: True; (T+G)k-1 for even k: True
+  rate lower bound: 43/10
