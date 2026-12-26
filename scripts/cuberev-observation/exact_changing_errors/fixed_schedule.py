@@ -1,4 +1,4 @@
-"""Fixed schedules: brute-force optimum on two four-edge graph codes against 2(K+(n-3)ceil(K/3)), K=2e+1 (Theorem 5 of the manuscript)."""
+"""Fixed schedules: brute-force optimum on two four-edge graph codes against 2(K+(n-3)ceil(K/3)), K=2e+1 (Theorem 4 of the manuscript)."""
 from itertools import permutations, product
 
 def supports(edges, sign):
