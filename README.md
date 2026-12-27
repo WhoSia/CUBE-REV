@@ -16,6 +16,29 @@ CUBE-REV studies exact query complexity for finite hidden states under restricte
 
 This is a computer-assisted exact theorem with disclosed evaluation dependencies. It is not a theorem about move-optimal solving, randomized expected cost, noisy sensors or larger cubes. Submission readiness remains separate from proof acceptance.
 
+## Draft baseline — 0.30 (not submitted)
+
+The 0.30 draft, [manuscript.tex](papers/0.30/changing_errors_manuscript/manuscript.tex), gives exact worst-case
+costs for identifying a Rubik's Cube from single-sticker readings with at most e adversarial errors, and for
+edge-labelled graph codes: the cube cost is 12(e+1) + 5((e+1) mod 2) readings for every e >= 1, both for
+changing and for stationary errors. It also proves a general upper bound for codes of minimum distance 3 and
+the fixed-schedule optimum, whose ratio to the adaptive cost tends to 4/3.
+
+Status: draft with written proofs and independent programs; the written proofs have not yet been checked by
+an independent human reader. The cube theorem for changing errors is formalised in Lean 4.34.1 in
+`formal/030/CubeOptimum.lean` (`cube_optimum`); no external library, axioms `propext`, `Classical.choice`,
+`Quot.sound`, no `sorry` or `native_decide`.
+
+Reproduce the 0.30 checks:
+
+```sh
+cd scripts/cuberev-observation/exact_changing_errors
+python3 check_manuscript_claims.py     # closed forms, Table 1, citation keys, Lean tokens, receipt milestones
+python3 -I fixed_schedule.py
+bash replay.sh                        # about 90 s; needs g++ and Node
+cd ../../../formal/030 && lake build   # Lean 4.34.1
+```
+
 ## 0.30 research program
 
 1. Preserve and independently reproduce the exact 0.29 result; reconcile active-set custody and the manuscript with the final theorem and its actual trust boundary.
@@ -23,7 +46,8 @@ This is a computer-assisted exact theorem with disclosed evaluation dependencies
 3. Extract structural explanations and simpler certificates or strategies from the Hall/Burnside/sign reductions; benchmark against the existing immutable certificates.
 4. Generalize only when a precise theorem or counterexample supports the extension.
 
-The 0.30 general theory is a research program, not yet a claimed general optimality theorem.
+The 0.30 manuscript above states the draft theorems; the broader program below is not a claimed general
+optimality theorem beyond what that draft states.
 
 ## Reproduce
 
@@ -36,7 +60,7 @@ python3 validate_19_corner_schedule.py
 lake build
 ```
 
-See the [formal package](formal/029/README.md), [working manuscript](papers/0.29/20261122_AX_LEAN_FIRST_PHYSICAL_IDENTIFICATION_WORKING.md), and [repository policy](REPOSITORY_POLICY.md). The pinned source bytes are restored from committed compressed data and verified against their digests.
+See the [formal package](formal/029/README.md), the 0.29 [working manuscript](papers/0.29/20261122_AX_LEAN_FIRST_PHYSICAL_IDENTIFICATION_WORKING.md), the 0.30 [draft manuscript](papers/0.30/changing_errors_manuscript/manuscript.tex), and [repository policy](REPOSITORY_POLICY.md). The pinned source bytes are restored from committed compressed data and verified against their digests.
 
 ## Research custody
 
