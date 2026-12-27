@@ -1,0 +1,13 @@
+kinks in dimension 2, 25 games, 12 states each: w falls by >= 1.000000; control fails in 25 games, extreme 0.001026
+kinks in dimension 2, 25 games, 12 states each: v falls by <= 1.000000; control fails in 25 games, extreme 1.665158
+kinks in dimension 3, 3 games, 6 states each: w falls by >= 1.000000; control fails in 3 games, extreme 0.667247
+kinks in dimension 3, 3 games, 6 states each: v falls by <= 0.777778; control fails in 3 games, extreme 1.333333
+two-kink: 49 faces, need 6, max height 4655, kappa 9309; 300 non-nested pairs, smallest joint slack 12.12
+  exact D - G over 3600 states with all residuals positive: -1.0 .. -0.5
+  300 states: w falls by >= 1.000000, v falls by <= 1.000000
+three-sum: 391 faces, need 6, max height 7.596e+05, kappa 1.519e+06; 300 non-nested pairs, smallest joint slack 12.12
+  exact D - G over 13824 states with all residuals positive: -1 .. -1
+  60 states: w falls by >= 1.000000, v falls by <= 1.000000
+top-three: 949 faces, need 6, max height 6.585e+06, kappa 1.317e+07; 300 non-nested pairs, smallest joint slack 82.42
+  exact D - G over 20736 states with all residuals positive: -1 .. -1
+  25 states: w falls by >= 1.000000, v falls by <= 1.000000

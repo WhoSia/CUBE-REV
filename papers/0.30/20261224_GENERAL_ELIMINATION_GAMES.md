@@ -68,7 +68,7 @@ Take `M = 4`, `f = (0, 1, 0, 0)` and three questions with two replies each, with
 
 Lean: `scaling_fails` in `formal/030/EliminationGame.lean`, by evaluating the game in the kernel (`decide`, no `native_decide`); axioms `propext`, `Quot.sound`.
 
-So `D(mr) + 1 <= m (D(r) + 1)` needs some assumption on the replies. It is proved when every truth has exactly one correct reply. At least one correct reply is not enough: with `f = (0,1,0,1)`, reply sets `{0,1,2,3}, {1,2,3}, {0}`; `{3}, {0,2}`; `{1}, {2}, {2,3}`; `{0,1,3}, {}`, and `r = (2,3,2,2)`, one has `D(r) = 7` and `D(2r) = 16` (computed). In the computations `D(kr) = 5k - 2` for `k <= 16`, so the rate is presumably 5 and `D(r) = ϱ(r) - 2`; that is a **CONJECTURE**. **OPEN:** is there a constant `c_M` with `D(r) >= ϱ(r) - c_M` in every game? A lower bound with a square root error is proved in `20261224_TWO_SIDED_RATE_THEOREM.md`.
+So `D(mr) + 1 <= m (D(r) + 1)` needs some assumption on the replies. It is proved when every truth has exactly one correct reply. At least one correct reply is not enough: with `f = (0,1,0,1)`, reply sets `{0,1,2,3}, {1,2,3}, {0}`; `{3}, {0,2}`; `{1}, {2}, {2,3}`; `{0,1,3}, {}`, and `r = (2,3,2,2)`, one has `D(r) = 7` and `D(2r) = 16` (computed). In the computations `D(kr) = 5k - 2` for `k <= 16`, so the rate is presumably 5 and `D(r) = ϱ(r) - 2`; that is a **CONJECTURE**. **OPEN:** is there a constant `c_M` with `D(r) >= ϱ(r) - c_M` in every game? A lower bound with a square root error is proved in `20261224_TWO_SIDED_RATE_THEOREM.md`; the constant exists by `20261228_BOUNDED_RATE_ERROR.md`.
 
 ## Theorem 4: certificates for lower bounds
 

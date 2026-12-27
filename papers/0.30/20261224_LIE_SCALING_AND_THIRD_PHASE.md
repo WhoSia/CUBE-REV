@@ -49,7 +49,7 @@ So `D_E >= ϱ(E+1) - 1` holds with the true rate `ϱ` of `f`, not only with the 
 
 Example: the function on `1001, 1111, 0100, 0011, 1010` with values `1, 0, 0, 1, 0` has `R* = 3` and `D_0 = 2`. So `D_E = 3E + 2` for every `E`. The earlier note had this for `E <= 14` only and listed the upper bound as not proved.
 
-**OPEN:** an upper bound `D(kr) <= ϱ(r) k + O(1)`. With `O(sqrt(k))` instead of `O(1)` it is proved in `20261224_LIE_RATE_SQUARE_ROOT_BOUND.md`.
+**OPEN:** an upper bound `D(kr) <= ϱ(r) k + O(1)`. With `O(sqrt(k))` instead of `O(1)` it is proved in `20261224_LIE_RATE_SQUARE_ROOT_BOUND.md`. Update 2026-12-28: `O(1)` is proved in `20261228_BOUNDED_RATE_ERROR.md`.
 
 ### Lean
 
@@ -150,6 +150,6 @@ For binary letters the recursion of Theorem 2 is a monotone difference scheme fo
 ## Next
 
 1. A function with rate larger than `R+` at the uniform start, or a proof that there is none.
-2. An upper bound `D(kr) <= ϱ(r)k + O(1)`.
+2. An upper bound `D(kr) <= ϱ(r)k + O(1)` (done: `20261228_BOUNDED_RATE_ERROR.md`).
 3. Lean proof of Theorem 3.
 4. Close the gap from `31/7` to `9/2` (X9) and from `43/10` to `13/3` (X7): other continuations or a fourth phase below, supersolutions above (`20261224_GENERAL_ELIMINATION_GAMES.md`).

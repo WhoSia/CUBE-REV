@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review, not in Lean). Lemma 1 is **FORMALLY VERIFIED** in Lean 4.34.1 for natural-number costs; the same written proof covers real costs. No literature check was made for this note beyond the one recorded in `20261224_GENERAL_ELIMINATION_GAMES.md`; no novelty is claimed. An error of `O(1)` stays **OPEN**.
+Status: Theorems 1 to 3 are **PROVED** (written proofs, no human review, not in Lean). Lemma 1 is **FORMALLY VERIFIED** in Lean 4.34.1 for natural-number costs; the same written proof covers real costs. No literature check was made for this note beyond the one recorded in `20261224_GENERAL_ELIMINATION_GAMES.md`; no novelty is claimed. An error of `O(1)` was left open here; it is proved in `20261228_BOUNDED_RATE_ERROR.md`.
 
 This note answers three questions left open earlier the same day: a lower bound for `D(r)` in terms of the rate in every game, the missing boundary condition for lower certificates, and the existence of the rate with weights and an adversary who may change replies.
 
@@ -100,7 +100,7 @@ If the adversary must repeat its reply to a repeated question, the weighted rate
 
 ## What stays open
 
-- **OPEN:** `D(r) = ϱ(r) + O(1)`. In exact tables for 1,100 random games (two to four hypotheses, hits up to 3, unit costs) `2D(r) - D(2r)` stayed between -2 and 2. Its extremes over the states with all `r_y <= S` still changed when `S` was raised from its smallest value (4, 5 or 7) in 22 games, all with hits above 1. This is a finite search and proves nothing. Heuristically, a growing error would need a kink or curvature of `ϱ` that one player can use again and again.
+- `D(r) = ϱ(r) + O(1)`: open when this note was written, now **PROVED** in `20261228_BOUNDED_RATE_ERROR.md`. In exact tables for 1,100 random games (two to four hypotheses, hits up to 3, unit costs) `2D(r) - D(2r)` stayed between -2 and 2. Its extremes over the states with all `r_y <= S` still changed when `S` was raised from its smallest value (4, 5 or 7) in 22 games, all with hits above 1. This is a finite search and proves nothing. Heuristically, a growing error would need a kink or curvature of `ϱ` that one player can use again and again.
 - **OPEN:** whether `ϱ` is always piecewise linear.
 - The rate itself: no formula is given here.
 

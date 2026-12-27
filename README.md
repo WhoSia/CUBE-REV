@@ -39,6 +39,10 @@ bash replay.sh                        # about 90 s; needs g++ and Node
 cd ../../../formal/030 && lake build   # Lean 4.34.1
 ```
 
+Related 0.30 theory: for every finite elimination game with changing errors that can always be finished, the exact worst-case cost stays within
+a constant (depending on the game only) of a homogeneous rate
+([note](papers/0.30/20261228_BOUNDED_RATE_ERROR.md); written proof, no human review, not in Lean).
+
 ## 0.30 research program
 
 1. Preserve and independently reproduce the exact 0.29 result; reconcile active-set custody and the manuscript with the final theorem and its actual trust boundary.

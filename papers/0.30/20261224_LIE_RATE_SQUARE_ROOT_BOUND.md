@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-24 · CR-ERROR-BELIEF
 
-Status: Theorem 1 and Lemmas 2 and 3 are **PROVED** (written proofs, no human review). Lemma 1 is also **FORMALLY VERIFIED** in Lean 4.34.1. The bound `D(kr) <= ϱ(r)k + O(1)` stays **OPEN**. Smoothing a value function by an infimal convolution is a standard device. For identification with every yes/no question the rate 3 is classical (see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`); the first literature check found no statement of the general bound, and it was not exhaustive.
+Status: Theorem 1 and Lemmas 2 and 3 are **PROVED** (written proofs, no human review). Lemma 1 is also **FORMALLY VERIFIED** in Lean 4.34.1. The bound `D(kr) <= ϱ(r)k + O(1)` was open here and is proved in `20261228_BOUNDED_RATE_ERROR.md`. Smoothing a value function by an infimal convolution is a standard device. For identification with every yes/no question the rate 3 is classical (see Prior work in `20261224_GENERAL_ELIMINATION_GAMES.md`); the first literature check found no statement of the general bound, and it was not exhaustive.
 
 ## Result
 
@@ -72,7 +72,7 @@ For `δ >= M` we have `1/(1 - M/(2δ)) <= 1 + M/δ`, because `1/(1-x) <= 1 + 2x`
 ## What this settles and what it does not
 
 - The error term of the rate law is `O(sqrt(E))` for every partial function. Before, only the existence of the rate and the lower side were known. For identification and total functions the error is `O(1)` by the companion notes.
-- No growth of the difference was seen in the computed ranges, so the square root may be an artefact of the smoothing. **OPEN:** `O(1)`.
+- No growth of the difference was seen in the computed ranges, so the square root may be an artefact of the smoothing. It is: `O(1)` is proved in `20261228_BOUNDED_RATE_ERROR.md`.
 - The theorem does not identify the rate. Whether `ϱ = R+` or `R*` at the uniform start is still **OPEN**. A refutation can now also be read from one finite value: `D_E > R+(E+1) + 2M sqrt(R+(E+1)) + M^2` would refute it. This is far outside the ranges computed so far.
 
 ## Remark: stationary wrong replies
@@ -93,5 +93,5 @@ Another AI agent of the same model family looked for counterexamples before read
 
 ## Next
 
-1. `O(1)` instead of the square root, or a function whose difference grows.
+1. `O(1)` instead of the square root (done: `20261228_BOUNDED_RATE_ERROR.md`).
 2. The value of the rate at the uniform start.
