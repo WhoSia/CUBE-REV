@@ -33,9 +33,9 @@ readings in the worst case, for every $e\ge 1$. This equals the cost when a stic
 
 \section{Introduction}
 
-In the R\'enyi--Ulam game a questioner identifies an unknown object by queries, and a bounded number of the answers may be lies; Pelc~\cite{Pelc} surveys the subject. The classical questions are arbitrary subsets of the search space. When the questions are restricted to the coordinates of an unknown word, repetition is the natural defence, and the game becomes the model of decision trees with faulty answers introduced by Kenyon and Yao~\cite{KenyonYao}: a query may be repeated, and at most $e$ answers in total are wrong, wherever the adversary chooses to put them. For Boolean functions this model has a generic upper bound $\D_0(e+1)+e$, where $\D_0$ is the cost without errors~\cite{MaharjanWatson}, and bounds of the form $O(n+Ce)$ in terms of the certificate size~$C$~\cite{KenyonYao,MaharjanWatson}. Exact values are known for very few natural problems.
+In the R\'enyi--Ulam game a questioner identifies an unknown object by queries, and a bounded number of the answers may be lies; Pelc~\cite{Pelc} surveys the subject. The classical questions are arbitrary subsets of the search space. When the questions are restricted to the coordinates of an unknown word, repetition is the natural defence, and the game becomes the model of decision trees with faulty answers introduced by Kenyon and Yao~\cite{KenyonYao}: a query may be repeated, and at most $e$ answers in total are wrong, wherever the adversary chooses to put them. For Boolean functions this model has a generic upper bound $\D_0(e+1)+e$, where $\D_0$ is the cost without errors~\cite{MaharjanWatson}, and bounds of the form $O(n+Ce)$ in terms of the certificate size~$C$~\cite{KenyonYao,MaharjanWatson}. Exact values are known for very few natural problems. For bit questions, where a query reads one bit of an $n$-bit word, the exact adaptive cost was determined by Dhagat, G\'acs and Winkler~\cite{DhagatGacsWinkler}: it is $(n+1)e+n$. For arbitrary subset questions the rate is $3$~\cite{Berlekamp,SpencerWinkler}, and for comparison questions the threshold fraction of lies is $1/3$~\cite{RivestErrors,SpencerWinkler}.
 
-We determine the exact cost for a natural identification problem with a large and irregular set of objects: the $4.3\cdot10^{19}$ reachable states of the $3\times3\times3$ Rubik's Cube. In one \emph{frame} the observer sees one edge sticker and one corner sticker of their choice. The observer knows which states are reachable, chooses each frame after seeing the previous readings, and must name the state with certainty although up to $e$ readings are wrong. The bound $e$ always counts readings: a wrong answer that is repeated counts again.
+We determine the exact cost for a natural identification problem with a large and irregular set of objects: the $4.3\cdot10^{19}$ reachable states~\cite{RokickiDiameter} of the $3\times3\times3$ Rubik's Cube. In one \emph{frame} the observer sees one edge sticker and one corner sticker of their choice. The observer knows which states are reachable, chooses each frame after seeing the previous readings, and must name the state with certainty although up to $e$ readings are wrong. The bound $e$ always counts readings: a wrong answer that is repeated counts again.
 
 \begin{theorem}\label{thm:cube}
 Let $e\ge1$. The least number of frames that identifies every reachable state of the Rubik's Cube in the worst case, when at most $e$ readings are wrong, is
@@ -72,7 +72,11 @@ The lower bounds come from a \emph{phantom}, a word that is not a labelling but 
 Theorem~\ref{thm:cube} for changing errors, with errors counted per sticker or per frame, is proved in Lean~4 without external libraries; Section~\ref{sec:formal} states exactly what was verified. The remaining theorems are proved on paper only.
 
 \subsection*{Related work}
-Besides the literature surveyed in~\cite{Pelc}, exact query learning with a bounded number of non-persistent errors has been studied for hidden partitions by DePavia, Medrano Mart\'in del Campo and Tani~\cite{Partitions}, where a gap remains between the bounds. Maharjan and Watson~\cite{MaharjanWatson} give an algorithm that computes the optimal fault-tolerant depth of a Boolean function from its truth table; the state space here is far outside its reach. We found no earlier exact result for the cube or for the graph codes of Theorem~\ref{thm:graph}, but our search was limited to the sources cited here and to web searches.
+Besides the literature surveyed in~\cite{Pelc}, exact query learning with a bounded number of non-persistent errors has been studied for hidden partitions by DePavia, Medrano Mart\'in del Campo and Tani~\cite{Partitions}, where a gap remains between the bounds. Maharjan and Watson~\cite{MaharjanWatson} give an algorithm that computes the optimal fault-tolerant depth of a Boolean function from its truth table; the state space here is far outside its reach. The model of coordinate queries with a global error budget is the fault-tolerant decision-tree model of Kenyon and Yao~\cite{KenyonYao}, who also prove the monotone lower bound and an $O(n+(s_P+t_P)e)$ upper bound; the fractional certificate size is discussed in~\cite{KulkarniTal}.
+
+For bit questions the exact adaptive cost is already known: Dhagat, G\'acs and Winkler~\cite{DhagatGacsWinkler} show that $Q$ bit questions suffice if and only if $N\le 2^{\lfloor (Q-\lfloor rQ\rfloor)/(\lfloor rQ\rfloor+1)\rfloor}$, which in our notation is $(n+1)e+n$ for an $n$-bit word, the special case of our rate result for the full cube. For arbitrary subset questions the rate $3$ is classical~\cite{Berlekamp,SpencerWinkler}, for comparison questions the threshold $1/3$ is due to~\cite{RivestErrors,SpencerWinkler}, and prefix-bounded lies were studied by~\cite{AslamDhagat}. Persistent errors in membership queries go back to~\cite{AngluinMalicious}. Small-set and restricted-size questions, advice, integer feedback, cooperative search, and noiseless feedback codes are treated in~\cite{FraknoiRestricted,AngelopoulosAdvice,MartinssonQuery,GerbnerCoop,GuptaKatona,GuptaFeedback,EllisPathological,DumitriuSpencer}. Random noise on queries is a different model~\cite{FeigeNoisy,MathieuKing,GuNoisy}, and the distributional question is analysed in~\cite{DaganEntropy}. Non-adaptive schedules are equivalent to codes of minimum distance $2e+1$~\cite{Hamming,Pelc}.
+
+The cube diameter and scrambling literature~\cite{RokickiDiameter,QuScrambling} concerns the noiseless group. We found no earlier exact result for the cube or for the graph codes of Theorem~\ref{thm:graph}, but our search was limited to the sources cited here and to web searches.
 
 \section{Model and two finishing moves}\label{sec:model}
 
@@ -286,7 +290,7 @@ the values are $33,58,62,83,87$ for $e=2,4,5,6,7$, and for $e\ge8$ the bound $\t
 
 \section{Fixed schedules}
 
-A \emph{fixed schedule} chooses all readings in advance. If cell $i$ is read $r_i$ times, a schedule identifies codewords in spite of $e$ changing errors if and only if $\sum_{i:x_i\ne y_i}r_i\ge2e+1$ for all codewords $x\ne y$.
+A \emph{fixed schedule} chooses all readings in advance. If cell $i$ is read $r_i$ times, a schedule identifies codewords in spite of $e$ changing errors if and only if $\sum_{i:x_i\ne y_i}r_i\ge2e+1$ for all codewords $x\ne y$~\cite{Hamming,Pelc}.
 
 \begin{theorem}\label{thm:fixed}
 Let $G$ be a simple graph with $n\ge4$ edges and a vertex of degree at least~$3$. For $e\ge1$ and $R=2e+1$ the least length of a fixed schedule is
@@ -329,7 +333,7 @@ The model is idealised. Any edge sticker can be combined with any corner sticker
 \item Determine the adaptive cost for graphs with vertices of degree less than~$4$. The upper bounds of Section~\ref{sec:policy} still give slope at most $n$ when the maximum degree is at most $n-1$, but the lower bound uses degree at least~$4$.
 \item Is there a finite code for which changing errors cost strictly more than stationary ones, asymptotically?
 \item Extend Theorem~\ref{thm:code} to larger minimum distance. The switch should then occur when all margins equal a different fraction of~$e$.
-\item Determine the expected cost under a uniformly random state, or with random errors.
+\item Determine the expected cost under a uniformly random state, or with random errors; for random noise on queries see~\cite{FeigeNoisy,MathieuKing,GuNoisy}, and for the distributional worst case see~\cite{DaganEntropy}.
 \end{enumerate}
 
 \subsection*{Code and data}
@@ -338,10 +342,32 @@ The proofs, programs and Lean files are in the repository \url{https://github.co
 \subsection*{Use of AI}
 The policy, the proofs, the programs, the Lean development and the text of this draft were produced by Claude (Anthropic) in a project directed by the author, building on earlier lower bounds and small cases developed in the same project with GPT (OpenAI). A separate Claude instance refereed the draft and found an error in the proof of Proposition~\ref{prop:three}, since corrected. The written proofs have not yet been checked by an independent human reader.
 
-\begin{thebibliography}{9}
-\bibitem{Partitions} A.~F.~DePavia, O.~Medrano Mart\'in del Campo and E.~Tani, \emph{Error-tolerant exact query learning of finite set partitions with same-cluster oracle}, arXiv:2305.13402 (2023).
-\bibitem{KenyonYao} C.~Kenyon and A.~C.~Yao, \emph{On evaluating Boolean functions with unreliable tests}, International Journal of Foundations of Computer Science \textbf{1} (1990), 1--10.
-\bibitem{MaharjanWatson} R.~Maharjan and T.~Watson, \emph{Complexity of fault tolerant query complexity}, 42nd IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2022), LIPIcs \textbf{250}, 26:1--26:11.
+\begin{thebibliography}{99}
 \bibitem{Pelc} A.~Pelc, \emph{Searching games with errors---fifty years of coping with liars}, Theoretical Computer Science \textbf{270} (2002), 71--109.
+\bibitem{KenyonYao} C.~Kenyon and A.~C.~Yao, \emph{On evaluating Boolean functions with unreliable tests}, International Journal of Foundations of Computer Science \textbf{1} (1990), 1--10.
+\bibitem{MaharjanWatson} R.~Maharjan and T.~Watson, \emph{Complexity of fault tolerant query complexity}, FSTTCS 2022, LIPIcs \textbf{250}, 26:1--26:11.
+\bibitem{Partitions} A.~F.~DePavia, O.~Medrano Mart\'in del Campo and E.~Tani, \emph{Optimal algorithms for learning partitions with faulty oracles}, Advances in Neural Information Processing Systems \textbf{37} (NeurIPS 2024), 20225--20258; arXiv:2305.13402.
+\bibitem{Berlekamp} E.~R.~Berlekamp, \emph{Block coding with noiseless feedback}, PhD thesis, Massachusetts Institute of Technology, 1964.
+\bibitem{SpencerWinkler} J.~H.~Spencer and P.~M.~Winkler, \emph{Three thresholds for a liar}, Combinatorics, Probability and Computing \textbf{1} (1992), 81--93.
+\bibitem{DumitriuSpencer} I.~Dumitriu and J.~H.~Spencer, \emph{The liar game over an arbitrary channel}, Combinatorica \textbf{25} (2005), 537--559.
+\bibitem{EllisPathological} R.~B.~Ellis, V.~Ponomarenko and C.~H.~Yan, \emph{The R\'enyi--Ulam pathological liar game with a fixed number of lies}, Journal of Combinatorial Theory, Series A \textbf{112} (2005), 328--336.
+\bibitem{RivestErrors} R.~L.~Rivest, A.~R.~Meyer, D.~J.~Kleitman, K.~Winklmann and J.~H.~Spencer, \emph{Coping with errors in binary search procedures}, Journal of Computer and System Sciences \textbf{20} (1980), 396--404.
+\bibitem{FeigeNoisy} U.~Feige, P.~Raghavan, D.~Peleg and E.~Upfal, \emph{Computing with noisy information}, SIAM Journal on Computing \textbf{23} (1994), 1001--1018.
+\bibitem{DaganEntropy} Y.~Dagan, Y.~Filmus, D.~M.~Kane and S.~Moran, \emph{The entropy of lies: playing twenty questions with a liar}, ITCS 2021, LIPIcs \textbf{185}, 1:1--1:16.
+\bibitem{FraknoiRestricted} \'A.~Frakn\'oi, D.~\'A.~M\'arton, D.~G.~Simon and D.~Lenger, \emph{On the R\'enyi--Ulam game with restricted size queries}, Discrete Optimization \textbf{48} (2023), 100772.
+\bibitem{AngelopoulosAdvice} S.~P.~Angelopoulos and S.~Kamali, \emph{R\'enyi--Ulam games and online computation with imperfect advice}, MFCS 2023, LIPIcs \textbf{272}, 13:1--13:15.
+\bibitem{GuptaFeedback} M.~Gupta, V.~Guruswami and R.~Y.~Zhang, \emph{Binary error-correcting codes with minimal noiseless feedback}, STOC 2023, 1475--1487; arXiv:2212.05673.
+\bibitem{MartinssonQuery} A.~Martinsson, \emph{Optimal schemes for combinatorial query problems with integer feedback}, Combinatorial Theory \textbf{3} (2023), no. 2.
+\bibitem{GerbnerCoop} D.~Gerbner, B.~Keszegh, K.~Nagy, B.~Patk\'os and G.~Wiener, \emph{Cooperation in combinatorial search}, Optimization Letters \textbf{19} (2024), 329--345.
+\bibitem{GuptaKatona} A.~Gupta and G.~O.~H.~Katona, \emph{Finding one excellent element in case of one lie}, Journal of Statistical Theory and Practice \textbf{20} (2026), 47.
+\bibitem{GuNoisy} Y.~Gu, X.~Li and Y.~Xu, \emph{Tight bounds for noisy computation of high-influence functions, connectivity, and threshold}, arXiv:2502.04632 (2025).
+\bibitem{QuScrambling} Y.~Qu, T.~Rokicki and H.~Yang, \emph{Rubik's Cube scrambling requires at least 26 random moves}, arXiv:2410.20630 (2024).
+\bibitem{RokickiDiameter} T.~Rokicki, H.~Kociemba, M.~Davidson and J.~Dethridge, \emph{The diameter of the Rubik's Cube group is twenty}, SIAM Review \textbf{56} (2014), 645--670.
+\bibitem{DhagatGacsWinkler} A.~Dhagat, P.~G\'acs and P.~Winkler, \emph{On playing ``Twenty Questions'' with a liar}, Boston University Computer Science Technical Report BUCS-91-006 (1991).
+\bibitem{AslamDhagat} J.~A.~Aslam and A.~Dhagat, \emph{Searching in the presence of linearly bounded errors}, STOC (1991), 486--493.
+\bibitem{AngluinMalicious} D.~Angluin, M.~Kri\c{k}is, R.~H.~Sloan and G.~Tur\'an, \emph{Malicious omissions and errors in answers to membership queries}, Machine Learning \textbf{28} (1997), 211--255.
+\bibitem{MathieuKing} C.~Mathieu and V.~King, \emph{On boolean decision trees with faulty nodes}, Random Structures and Algorithms \textbf{5} (1994), 451--458.
+\bibitem{Hamming} R.~W.~Hamming, \emph{Error detecting and error correcting codes}, Bell System Technical Journal \textbf{29} (1950), 147--160.
+\bibitem{KulkarniTal} R.~Kulkarni and A.~Tal, \emph{On fractional block sensitivity}, Chicago Journal of Theoretical Computer Science (2016), 8.
 \end{thebibliography}
 \end{document}
