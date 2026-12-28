@@ -1,0 +1,10 @@
+self-test: M 2, U 1, C 1: b 9341, K 1.214e+05 (= 13 b)
+two-kink: M 2, U 2, C 1; largest height b 31030.3 (L of size 2), kappa 31030.3
+  proof constant K 651636; exact D - G over 3600 states with all residuals positive: -1.0 .. -0.5; worst |D - G| 1; ratio K / worst 6.516e+05
+  b_L by |L|: |L| 1: min 3879, max 3879; |L| 2: min 3.103e+04, max 3.103e+04
+three-sum: M 3, U 2, C 1; largest height b 8.71331e+06 (L of size 3), kappa 8.71331e+06
+  proof constant K 3.74672e+08; exact D - G over 13824 states with all residuals positive: -1 .. -1; worst |D - G| 1; ratio K / worst 3.747e+08
+  b_L by |L|: |L| 1: min 1164, max 1164; |L| 2: min 6.625e+04, max 6.625e+04; |L| 3: min 8.713e+06, max 8.713e+06
+top-three: M 4, U 2, C 1; largest height b 9.1831e+07 (L of size 4), kappa 9.1831e+07
+  proof constant K 6.70367e+09; exact D - G over 20736 states with all residuals positive: -1 .. -1; worst |D - G| 1; ratio K / worst 6.704e+09
+  b_L by |L|: |L| 1: min 1552, max 1552; |L| 2: min 8.833e+04, max 8.833e+04; |L| 3: min 1.162e+07, max 1.162e+07; |L| 4: min 9.183e+07, max 9.183e+07
