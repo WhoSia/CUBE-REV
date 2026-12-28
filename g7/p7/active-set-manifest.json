@@ -1394,6 +1394,7 @@
     "scripts/cuberev-observation/b5_independent_48sticker_seed_search.cpp",
     "scripts/cuberev-observation/b6_independent_48sticker_goals.py",
     "scripts/cuberev-observation/bounded_rate_error/audit.py",
+    "scripts/cuberev-observation/bounded_rate_error/constant.py",
     "scripts/cuberev-observation/bounded_rate_error/receipt.txt",
     "scripts/cuberev-observation/build_b6_stabilizer_goals.py",
     "scripts/cuberev-observation/certify_active_p48_b2_adaptive_gap.py",
