@@ -27,9 +27,22 @@ The note `20261228_BOUNDED_RATE_ERROR.md` proves `|D(r) - ϱ(r)| <= K` for every
 
 **FAIL** if the assumption check fails, if some state has `|D - G| > K`, or if the exact ranges differ from the earlier receipt.
 
-## Result
+## Result — PASS
 
-Pending.
+Replay: `python3 scripts/cuberev-observation/bounded_rate_error/constant.py` (about 21 s; NumPy and SciPy via `audit.py`; output in `constant_receipt.txt`).
+
+| game | M, U | b (largest height) | K (proof) | exact `D - G` (positive states) | worst `\|D - G\|` | K / worst |
+|---|---|---|---|---|---|---|
+| two-kink | 2, 2 | 1,024,000/33 ≈ 3.103e4 | 7,168,000/11 ≈ 651,636 | −1 .. −0.5 (3,600 states) | 1 | 6.5e5 |
+| three-sum | 3, 2 | 95,846,400/11 ≈ 8.713e6 | 4,121,395,200/11 ≈ 3.747e8 | −1 .. −1 (13,824 states) | 1 | 3.7e8 |
+| top-three | 4, 2 | 134,348,800,000/1463 ≈ 9.183e7 | 9,807,462,400,000/1463 ≈ 6.704e9 | −1 .. −1 (20,736 states) | 1 | 6.7e9 |
+
+- The assumption check passes for all three games; the self-test confirms the arithmetic of `K` on a synthetic M = 2, U = 1 game (`K = 13b`).
+- `b_L` increases with `|L|` in every game: two-kink, `|L|` 1: 3,879, `|L|` 2: 3.103e4; three-sum, 1: 1,164, 2: 6.625e4, 3: 8.713e6; top-three, 1: 1,552, 2: 8.833e4, 3: 1.162e7, 4: 9.183e7.
+- At every state of the boxes `|D - G| <= K`, and the exact ranges reproduce the receipt of `20261228_BOUNDED_RATE_ERROR.md` (`two-kink` −1 .. −0.5; the other two −1 .. −1).
+
+Read plainly: the written proof gives a finite constant, but it exceeds the worst exact defect seen on these boxes by factors of `6.5e5` to `6.7e9`. The constant is produced by the smallest non-nested face gap `γ` and the chained `ε_k`, so it is set by the arrangement's geometry, not by the game value. This says nothing about the smallest `K`; with unit costs `|2D(r) - D(2r)|` stayed at most 3 in all tables so far, and the true bound may be of that order.
+
 
 ## Scope
 
