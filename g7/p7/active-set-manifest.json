@@ -982,6 +982,7 @@
     "papers/0.30/20261224_UNEQUAL_UNIT_WORD_STATE.md",
     "papers/0.30/20261224_WEIGHTED_STATIONARY_ELIMINATION.md",
     "papers/0.30/20261228_BOUNDED_RATE_ERROR.md",
+    "papers/0.30/20261229_BOUNDED_RATE_CONSTANT.md",
     "papers/0.30/changing_errors_manuscript/manuscript.tex",
     "scripts/cube/full-notation-normal-form.mjs",
     "scripts/cube/replay-exact-trajectories.mjs",
