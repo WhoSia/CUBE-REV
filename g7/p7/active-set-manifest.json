@@ -1350,7 +1350,6 @@
     "scripts/cuberev-observation/audit_r14_p817_common_observation_bridge.py",
     "scripts/cuberev-observation/audit_r14_p818_exact_uniform_basis_sampler.py",
     "scripts/cuberev-observation/audit_r14_p819_b5_b6_transition.py",
-    "scripts/cuberev-observation/audit_r14_p820_np_source_disambiguation.py",
     "scripts/cuberev-observation/audit_r14_p821_np_explicit_p48.py",
     "scripts/cuberev-observation/audit_r14_p823_full_group_radius10_bridge.py",
     "scripts/cuberev-observation/audit_r14_p824_independent_48_sticker_b7_collision.py",
