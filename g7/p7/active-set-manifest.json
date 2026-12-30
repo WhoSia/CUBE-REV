@@ -1011,7 +1011,6 @@
     "scripts/cuberev-017/test-observation-congruence.py",
     "scripts/cuberev-017/test-profile-signatures.py",
     "scripts/cuberev-017/test-return-maximality.py",
-    "scripts/cuberev-018/certify-mass20-k33.py",
     "scripts/cuberev-018/certify-physical-cover-components.py",
     "scripts/cuberev-018/export-independent-component-smt2.py",
     "scripts/cuberev-018/export-known34-hints.mjs",
