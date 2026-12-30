@@ -1388,6 +1388,7 @@
     "scripts/cuberev-observation/bounded_rate_error/constant.py",
     "scripts/cuberev-observation/bounded_rate_error/constant_receipt.txt",
     "scripts/cuberev-observation/bounded_rate_error/m3_rate_court.py",
+    "scripts/cuberev-observation/bounded_rate_error/m3_rate_court_rs.py",
     "scripts/cuberev-observation/bounded_rate_error/m3_rate_receipt.json",
     "scripts/cuberev-observation/bounded_rate_error/m3_rate_receipt.txt",
     "scripts/cuberev-observation/bounded_rate_error/pair_rate.py",
