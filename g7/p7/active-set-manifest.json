@@ -1625,7 +1625,6 @@
     "scripts/cuberev-observation/verify_b6_41_mitm_p48.cpp",
     "scripts/cuberev-observation/verify_b6_basis_exchange_failure.py",
     "scripts/cuberev-observation/verify_b6_complete_4845_p48.py",
-    "scripts/cuberev-observation/verify_b6_corner_orbit_stabilizer.py",
     "scripts/cuberev-observation/verify_b6_cross_core_bridge.py",
     "scripts/cuberev-observation/verify_b6_failure_orbit_independence.py",
     "scripts/cuberev-observation/verify_b6_fixed_corner_quotient.py",
