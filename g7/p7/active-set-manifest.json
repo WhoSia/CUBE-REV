@@ -1638,7 +1638,6 @@
     "scripts/cuberev-observation/verify_b6_obstruction_filtration.py",
     "scripts/cuberev-observation/verify_b6_one_erasure_exact19.py",
     "scripts/cuberev-observation/verify_b6_sensor_exchange_graph.py",
-    "scripts/cuberev-observation/verify_b6_sensor_strata.py",
     "scripts/cuberev-observation/verify_b6_stabilizer_group_structure.py",
     "scripts/cuberev-observation/verify_b7_base_orbits.py",
     "scripts/cuberev-observation/verify_b7_distance_profile.py",
