@@ -1643,7 +1643,6 @@
     "scripts/cuberev-observation/verify_b7_distance_profile.py",
     "scripts/cuberev-observation/verify_b7_support_completion.py",
     "scripts/cuberev-observation/verify_cube_48_symmetry.py",
-    "scripts/cuberev-observation/verify_cuboctahedral_support_graph.py",
     "scripts/cuberev-observation/verify_l7_11_cover.py",
     "scripts/cuberev-observation/verify_l7_15_cover.py",
     "scripts/cuberev-observation/verify_l7_25_cover.py",
