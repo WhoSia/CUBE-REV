@@ -22,3 +22,7 @@ The two old workflows were the only non-archived workflow references to the 0.11
 ## Evidence and links
 
 Historic `docs/0.16/**` papers/receipts are retained as context; source links for any retired program should be pinned to the immutable [pre-retirement Git tree](https://github.com/WhoSia/CUBE-REV/tree/7904b9d2822aa58f61a5b4890f7f3cba7ea02184/scripts/cuberev-016) or restored from the Drive ZIP. Original source SHA, archive manifest and CI custody run allow exact-byte restoration. The P7 active-set allowlist is reconciled atomically with this deletion. No `github-actions[bot]` authored commits are permitted. The CI artifact's 90-day provider retention is not the canonical archive; Drive is.
+
+## Correction (2026-12-31)
+
+The cut removed `scripts/cuberev-013/cross4-pdb.mjs`, which the held `scripts/cuberev-015/**` cohort and the `cuberev-018/019` exporters still import. The 0.19 five-turn court failed on it with `ERR_MODULE_NOT_FOUND`. That one file is restored byte-for-byte from the parent of `80ace589`; the other 41 retired files stay retired.

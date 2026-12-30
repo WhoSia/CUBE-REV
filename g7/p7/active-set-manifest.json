@@ -997,6 +997,7 @@
     "scripts/cube/sticker-cube.mjs",
     "scripts/cube/test-full-notation-normal-form.mjs",
     "scripts/cube/test-simple-face-word-normal-form.mjs",
+    "scripts/cuberev-013/cross4-pdb.mjs",
     "scripts/cuberev-015/active-first-two-and-lift.mjs",
     "scripts/cuberev-015/five-edge-fiber.mjs",
     "scripts/cuberev-015/future-distance-refinement.mjs",
