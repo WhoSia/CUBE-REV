@@ -1560,7 +1560,6 @@
     "scripts/cuberev-observation/restricted_liar_rate/stationary_gap_receipt.txt",
     "scripts/cuberev-observation/restricted_liar_rate/value_function.py",
     "scripts/cuberev-observation/reversible_pair_audit.py",
-    "scripts/cuberev-observation/robust_bad_pair_hypergraph.py",
     "scripts/cuberev-observation/robust_observation.py",
     "scripts/cuberev-observation/run_b6_41_mitm.sh",
     "scripts/cuberev-observation/search_r14_p73_five_edge_counterexample.py",
