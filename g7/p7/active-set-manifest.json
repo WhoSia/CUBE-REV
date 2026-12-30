@@ -1020,7 +1020,6 @@
     "scripts/cuberev-018/solve-mstar25-pb.py",
     "scripts/cuberev-018/solve-rowcore-k33.py",
     "scripts/cuberev-018/test-p6-oracle-bridge.mjs",
-    "scripts/cuberev-018/test-two-physical34-witnesses.py",
     "scripts/cuberev-018/verify-sat-witness-physical.mjs",
     "scripts/cuberev-019/L6_collision_refinement_kernel.cpp",
     "scripts/cuberev-019/compile-L5-R5-exact-seven-receipt.py",
