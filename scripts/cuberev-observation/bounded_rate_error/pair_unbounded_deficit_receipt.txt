@@ -1,0 +1,7 @@
+B=1 N=U=32 R=608 D<=37 rho=38 gap>=1 local_states=532
+B=2 N=U=64 R=4704 D<=145 rho=147 gap>=2 local_states=8916
+B=3 N=U=96 R=15744 D<=325 rho=328 gap>=3 local_states=45562
+B=4 N=U=128 R=37184 D<=577 rho=581 gap>=4 local_states=144422
+B=5 N=U=160 R=72480 D<=901 rho=906 gap>=5 local_states=353116
+B=6 N=U=192 R=125088 D<=1297 rho=1303 gap>=6 local_states=732800
+PASS local_states=1285348 reply_branches=2570696 question_witnesses=672
