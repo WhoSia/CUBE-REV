@@ -97,7 +97,7 @@ These steps end, because each one shrinks `K - Z` or `K`. While `v > b`, some `s
 
 ## What stays open
 
-- Whether `ϱ` is always piecewise linear, and whether it is rational at integer states. Theorem 1 only says that `D` stays within a bounded distance of a homogeneous function.
+- Whether `ϱ` is always piecewise linear, and whether it is rational at integer states. (Settled for two hypotheses in `20261230_PAIR_RATE.md`.) Theorem 1 only says that `D` stays within a bounded distance of a homogeneous function.
 - The size of the best `K`. With unit costs, `2D(r) - D(2r)` had absolute value at most 3 in the exact tables of this note and of `20261224_TWO_SIDED_RATE_THEOREM.md`; with unequal costs it is larger (see Replay).
 - The seven- and nine-word rates of `20261224_LIE_SCALING_AND_THIRD_PHASE.md`: Theorem 1 gives no new number.
 
