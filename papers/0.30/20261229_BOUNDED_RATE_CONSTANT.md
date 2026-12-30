@@ -2,7 +2,7 @@
 
 CUBE-REV 0.30 · 2026-12-29 · CR-ERROR-BELIEF
 
-Status: pre-registered, then computed (see Result). Companion to `20261228_BOUNDED_RATE_ERROR.md`.
+Status: pre-registered, then computed (see Result). **Corrected 2026-12-30:** the first version used `B = 4 C0 M U`, twice the `B = 4CMU = 2 C0 M U` of the proof, and took for `U` the largest sum of a reply vector instead of its largest entry. That made `K` too large by factors 2, 6.9 and 7.1. The verdict is unchanged; all numbers below are the corrected ones. Companion to `20261228_BOUNDED_RATE_ERROR.md`.
 
 ## Question (pre-registered)
 
@@ -10,8 +10,8 @@ The note `20261228_BOUNDED_RATE_ERROR.md` proves `|D(r) - ϱ(r)| <= K` for every
 
 ## Setup
 
-- Games and exact tables as in `scripts/cuberev-observation/bounded_rate_error/audit.py` (`GAMES`, `exact_cost`): `two-kink` (M = 2, 2 questions, replies of size up to 2), `three-sum` (M = 3, 3 questions), `top-three` (M = 4, the three 2|2 pair splits). Unit costs `C = 1`, `U = 2`.
-- Constant of the proof (section "Upper bound", last line): `C0 = 2C = 2`, `B = 4 C0 M U`, `b` = largest height of `φ_L` over every nonempty subset `L` of hypotheses, `κ = b/C`, and
+- Games and exact tables as in `scripts/cuberev-observation/bounded_rate_error/audit.py` (`GAMES`, `exact_cost`): `two-kink` (M = 2, 2 questions, replies of size up to 2), `three-sum` (M = 3, 3 questions), `top-three` (M = 4, the three 2|2 pair splits). Unit costs `C = 1`; the largest entry of a reply is `U = 2, 1, 1`.
+- Constant of the proof (section "Upper bound", last line): `C0 = 2C = 2`, `B = 4CMU = 2 C0 M U`, `b` = largest height of `φ_L` over every nonempty subset `L` of hypotheses, `κ = b/C`, and
 
       K = b + M b + M κ (C0 M U + C).
 
@@ -29,19 +29,19 @@ The note `20261228_BOUNDED_RATE_ERROR.md` proves `|D(r) - ϱ(r)| <= K` for every
 
 ## Result — PASS
 
-Replay: `python3 scripts/cuberev-observation/bounded_rate_error/constant.py` (about 21 s; NumPy and SciPy via `audit.py`; output in `constant_receipt.txt`).
+Replay: `python3 scripts/cuberev-observation/bounded_rate_error/constant.py` (about 12 s; NumPy and SciPy via `audit.py`; output in `constant_receipt.txt`).
 
 | game | M, U | b (largest height) | K (proof) | exact `D - G` (positive states) | worst `\|D - G\|` | K / worst |
 |---|---|---|---|---|---|---|
-| two-kink | 2, 2 | 1,024,000/33 ≈ 3.103e4 | 7,168,000/11 ≈ 651,636 | −1 .. −0.5 (3,600 states) | 1 | 6.5e5 |
-| three-sum | 3, 2 | 95,846,400/11 ≈ 8.713e6 | 4,121,395,200/11 ≈ 3.747e8 | −1 .. −1 (13,824 states) | 1 | 3.7e8 |
-| top-three | 4, 2 | 134,348,800,000/1463 ≈ 9.183e7 | 9,807,462,400,000/1463 ≈ 6.704e9 | −1 .. −1 (20,736 states) | 1 | 6.7e9 |
+| two-kink | 2, 2 | 512,000/33 ≈ 1.552e4 | 3,584,000/11 ≈ 325,818 | −1 .. −0.5 (3,600 states) | 1 | 3.3e5 |
+| three-sum | 3, 1 | 23,961,600/11 ≈ 2.178e6 | 599,040,000/11 ≈ 5.446e7 | −1 .. −1 (13,824 states) | 1 | 5.4e7 |
+| top-three | 4, 1 | 33,587,200,000/1463 ≈ 2.296e7 | 1,377,075,200,000/1463 ≈ 9.413e8 | −1 .. −1 (20,736 states) | 1 | 9.4e8 |
 
 - The assumption check passes for all three games; the self-test confirms the arithmetic of `K` on a synthetic M = 2, U = 1 game (`K = 13b`).
-- `b_L` increases with `|L|` in every game: two-kink, `|L|` 1: 3,879, `|L|` 2: 3.103e4; three-sum, 1: 1,164, 2: 6.625e4, 3: 8.713e6; top-three, 1: 1,552, 2: 8.833e4, 3: 1.162e7, 4: 9.183e7.
+- `b_L` increases with `|L|` in every game: two-kink, `|L|` 1: 1,939, `|L|` 2: 1.552e4; three-sum, 1: 291, 2: 1.656e4, 3: 2.178e6; top-three, 1: 388, 2: 2.208e4, 3: 2.904e6, 4: 2.296e7.
 - At every state of the boxes `|D - G| <= K`, and the exact ranges reproduce the receipt of `20261228_BOUNDED_RATE_ERROR.md` (`two-kink` −1 .. −0.5; the other two −1 .. −1).
 
-Read plainly: the written proof gives a finite constant, but it exceeds the worst exact defect seen on these boxes by factors of `6.5e5` to `6.7e9`. The constant is produced by the smallest non-nested face gap `γ` and the chained `ε_k`, so it is set by the arrangement's geometry, not by the game value. This says nothing about the smallest `K`; with unit costs `|2D(r) - D(2r)|` stayed at most 3 in all tables so far, and the true bound may be of that order.
+Read plainly: the written proof gives a finite constant, but it exceeds the worst exact defect seen on these boxes by factors of `3.3e5` to `9.4e8`. The constant is produced by the smallest non-nested face gap `γ` and the chained `ε_k`, so it is set by the arrangement's geometry, not by the game value. This says nothing about the smallest `K`; with unit costs `|2D(r) - D(2r)|` stayed at most 3 in all tables so far, and the true bound may be of that order.
 
 
 ## Scope

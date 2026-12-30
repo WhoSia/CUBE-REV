@@ -41,7 +41,7 @@ cd ../../../formal/030 && lake build   # Lean 4.34.1
 
 Related 0.30 theory: for every finite elimination game with changing errors that can always be finished, the exact worst-case cost stays within
 a constant (depending on the game only) of a homogeneous rate
-([note](papers/0.30/20261228_BOUNDED_RATE_ERROR.md); written proof, no human review, not in Lean). The constant that proof produces for the three named games is explicit but loose, K = 651,636 / 3.75e8 / 6.70e9 against a worst exact defect of 1 ([constant](papers/0.30/20261229_BOUNDED_RATE_CONSTANT.md)).
+([note](papers/0.30/20261228_BOUNDED_RATE_ERROR.md); written proof, no human review, not in Lean). The constant that proof produces for the three named games is explicit but loose, K = 325,818 / 5.45e7 / 9.41e8 against a worst exact defect of 1 ([constant](papers/0.30/20261229_BOUNDED_RATE_CONSTANT.md)).
 
 ## 0.30 research program
 

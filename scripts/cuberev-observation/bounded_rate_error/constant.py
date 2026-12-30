@@ -4,9 +4,9 @@ For the three named unit-cost games of the note (two-kink, three-sum, top-three)
 the constant the written proof actually produces, and compares it with the exact worst
 |D(r) - G(r)| over a full box of states.
 
-Proof constant (Upper bound, last line): for C = 1, C0 = 2C, U the largest reply size,
+Proof constant (Upper bound, last line): for C = 1, C0 = 2C, U the largest entry of a reply vector,
 b = largest height over all arrangements phi_L (every nonempty subset L of hypotheses,
-heights scaled with B = 4 C0 M U) and kappa = b / C,
+heights scaled with B = 2 C0 M U = 4 C M U) and kappa = b / C,
 
     K = b + M b + M kappa (C0 M U + C).
 
@@ -40,8 +40,9 @@ def assumption_holds(questions, M):
 
 
 def heights(questions, M, U, C=1):
-    """b = max over nonempty L of max height of phi_L, C0 = 2C, B = 4 C0 M U."""
-    C0, B = 2 * C, F(4 * 2 * C * M * U)
+    """b = max over nonempty L of max height of phi_L, C0 = 2C, B = 2 C0 M U = 4 C M U."""
+    C0 = 2 * C
+    B = F(2 * C0 * M * U)
     b, per = F(0), {}
     for mask in range(1, 1 << M):
         L = [i for i in range(M) if mask >> i & 1]
@@ -80,7 +81,7 @@ def main():
     self_test()
     for name, g in GAMES.items():
         qs, M = g["questions"], len(g["pieces"][0])
-        U = max(sum(u) for q in qs for u in q)
+        U = max(max(u) for q in qs for u in q)
         assert assumption_holds(qs, M), name
         K, b, kappa, per = constant(qs, M, U)
         n, lo, hi, worst = exact_worst(qs, g["kind"], g["pieces"])
