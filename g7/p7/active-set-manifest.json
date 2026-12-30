@@ -1564,7 +1564,6 @@
     "scripts/cuberev-observation/run_b6_41_mitm.sh",
     "scripts/cuberev-observation/search_r14_p73_five_edge_counterexample.py",
     "scripts/cuberev-observation/sensor_symmetry.py",
-    "scripts/cuberev-observation/solve_sampled_milp.py",
     "scripts/cuberev-observation/test_18_lifted_dag_mutations.py",
     "scripts/cuberev-observation/test_19_policy_certificate_negative.py",
     "scripts/cuberev-observation/test_active_p48_b2_adaptive_certificate.py",
