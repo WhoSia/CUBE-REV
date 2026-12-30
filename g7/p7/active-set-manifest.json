@@ -1024,7 +1024,6 @@
     "scripts/cuberev-019/L6_collision_refinement_kernel.cpp",
     "scripts/cuberev-019/compile-L5-R5-exact-seven-receipt.py",
     "scripts/cuberev-019/compile-L5-full-original-exact-eight-receipt.py",
-    "scripts/cuberev-019/compile-P13-original-full-exact-eight.py",
     "scripts/cuberev-019/export-L5-physical.mjs",
     "scripts/cuberev-019/export-L6-rank5-partitions.cpp",
     "scripts/cuberev-019/generate-L5-R5-integer-dual-candidates.py",
