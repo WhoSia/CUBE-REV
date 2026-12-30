@@ -1016,7 +1016,6 @@
     "scripts/cuberev-018/prove-four-slot-minimum-seven-stdlib.py",
     "scripts/cuberev-018/prove-physical-component-minima.py",
     "scripts/cuberev-018/reduce-by-source-implication.py",
-    "scripts/cuberev-018/solve-double-quotient-k33.py",
     "scripts/cuberev-018/solve-mstar-unrestricted.py",
     "scripts/cuberev-018/solve-mstar25-pb.py",
     "scripts/cuberev-018/solve-rowcore-k33.py",
