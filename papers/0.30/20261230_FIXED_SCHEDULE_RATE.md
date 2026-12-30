@@ -1,0 +1,82 @@
+# Polyhedral Fixed-Schedule Rates And A Growing Adaptivity Gap
+
+CUBE-REV 0.30 | 2026-12-30 | CR-ERROR-BELIEF
+
+Status: PROVED (written proof, no independent review or Lean); exact finite tests COMPUTATIONALLY VERIFIED. Novelty unchecked. This treats *changing* adversarial answers under nonadaptive questions, not stationary answers. It complements the general adaptive-rate theorem and the two-hypothesis result, without asserting piecewise linearity of the general adaptive rate.
+
+## Model
+
+Use the finite elimination game of 20261224_TWO_SIDED_RATE_THEOREM.md: live hypotheses indexed by i, output labels f(i), strictly positive integer residuals r_i, finite queries q with costs c_q>0, finite allowed nonnegative integer hit vectors u_(q,a). At least two output labels live. For every open pair (different labels) P={i,j}, assume some query has no zero projected hit on P. This is equivalent to the usual termination assumption on every open live set. Remove already dead hypotheses before applying the theorem.
+
+Let A(r) be the adaptive minimax cost (called D in the prior notes). Let F_int(r) be the minimum cost of a predetermined finite query multiset which is guaranteed to close the game for all reply sequences. Order does not matter because hits add and are nonnegative. Early stopping may be allowed: the worst-case cost of a minimum successful multiset is the full cost, since otherwise a proper prefix already succeeds and costs less. We charge positive query costs only.
+
+## A finite rational polyhedral program
+
+Normalize a nonnegative pair price vector to p=(lambda,1-lambda), lambda in [0,1]. Define
+
+    h_(q,P)(lambda) = min_a [lambda u_(q,a,i)+(1-lambda)u_(q,a,j)].
+
+Let Lambda_P include 0, 1, and every intersection in [0,1] of two distinct affine functions inside the same q in this expression (ignore identical or parallel lines). Each h is piecewise linear on the resulting common subdivision.
+
+Define F(r) as the minimum of sum_q c_q t_q over real t_q>=0 such that for every open pair P, one may pick its own lambda_P in Lambda_P with
+
+    sum_q t_q h_(q,P)(lambda_P) >= lambda_P r_i+(1-lambda_P)r_j.       (1)
+
+Each choice of one lambda per pair is an ordinary LP in t. This finite union of polyhedra is not one convex program. Termination makes F finite (for each pair, repeat a query with a positive minimum in the direction lambda=1/2; a maximizing breakpoint also works). Positive costs ensure attainment. For strictly positive r and a fixed live support, F is piecewise linear, homogeneous and continuous; rational at rational r and rational costs.
+
+**Theorem 1.** Writing C_sum=sum_q c_q,
+
+    F(r)-C_sum <= F_int(r) <= F(r)+C_sum,
+    lim_{k->infinity} F_int(kr)/k = F(r).
+
+The error bound is independent of hit cap U, even though there may be many different replies.
+
+### Pair separation and rounding proof
+
+For a nonnegative real count vector t, the possible *fractional* aggregate hits on P are the Minkowski sum K_t=sum_q t_q conv{(u_i,u_j):a}. Write K_t^+=K_t+R_+^2. This is a closed convex upper set. Separation by a linear functional implies
+
+    b in K_t^+ iff sum_q t_q h_(q,P)(lambda) <= lambda b_i+(1-lambda)b_j
+                    for every lambda in [0,1].
+
+Indeed a separating functional with finite lower support on the upper set must be nonnegative and can be normalized. The difference of the two sides is affine on each subdivision interval, so testing the breakpoints suffices. If every breakpoint inequality is strict, then b-epsilon(1,1) is in K_t^+ for some epsilon>0, by finiteness.
+
+Upper: choose an optimal fractional t, round each count up, and issue that fixed multiset. For each pair, condition (1) implies its aggregate weighted hits are at least p dot r in every actual reply word. If both residuals are positive at the end, both aggregate hits are strictly below their respective r_i, and their p-weighted sum is strictly below p dot r, a contradiction. The rounded schedule costs at most F+C_sum.
+
+Lower: suppose a predetermined integer multiset n costs strictly less than F(r)-C_sum. Then t_q=n_q+1 costs strictly less than F, so some open pair fails (1) at *all* breakpoints, strictly. By separation there are fractional reply mixes on that pair with total hits strictly below both residuals. For each query separately, a mean hit vector in its convex hull can be replaced by a coordinatewise no-larger Pareto-minimal point (minimize coordinate sum among dominated points of the convex hull). That point is on the lower boundary of a convex polygon and is a convex combination of at most two reply points; a degenerate line or singleton also has such a representation.
+
+Use these mixes to realize precisely n_q integer replies. For a two-point mix p u+(1-p)v with 0<p<1, take k=floor((n_q+1)p) copies of u and n_q-k of v. Since k is between 0 and n_q and the signed count error belongs to (p-1,p], coordinatewise aggregate hits are at most (n_q+1) times the mean (the biased rounding lemma of 20261230_PAIR_DEFICIT_SHARP_N.md; also follows from k<=(n_q+1)p and n_q-k<=(n_q+1)(1-p)). For one-point mixes simply repeat that point. The query-wise rounded aggregates therefore lie below the original fractional totals for t, hence strictly below both residuals. Both hypotheses survive, so the schedule fails. This proves the lower bound and homogeneity gives the rate limit.
+
+For piecewise linearity: omit witness assignments with an identically zero constraint row, which are infeasible on strictly positive r. Each remaining assignment has a bounded dual feasible polytope: every row has a positive coefficient in some query, and all coefficients are nonnegative. The optimal LP value is the maximum of finitely many homogeneous linear forms (dual vertices). Taking the minimum over a finite set of witness assignments is again piecewise linear and continuous on the fixed positive live support. Rational coefficients give rational vertices and values. This claim is not continuity across changes of live support.
+
+## Relation to adaptive rates
+
+For each open pair P let G_P(r_i,r_j) be the two-hypothesis adaptive rate in 20261230_PAIR_RATE.md. Since a general strategy must eliminate at least one member of every open pair,
+
+    max_P G_P <= rho_adaptive <= F <= sum_P G_P.
+
+The last bound follows by concatenating each pair's single-query optimum using its fractional count G_P/c_q. The dual pair certificate gives (1) for that pair (normalize the feasible dual price, and choose a maximizing breakpoint). Costs sum, and all coefficients are nonnegative, so every pair remains covered. In particular, as long as r is positive, the adaptive gap F/rho_adaptive is at most the number of initially open pairs. This is only a coarse universal upper bound.
+
+## Theorem 2: a linearly growing adaptivity gap
+
+For M>=2 hypotheses of distinct outputs, include one unit-cost query q_(i,j) for every unordered pair. Its two possible replies hit only i or only j, each by exactly one. No other hypotheses are hit. For every strictly positive integer vector r, writing T=sum_i r_i,
+
+    A(r)=T-1,
+    F_int(r)=sum_{i<j}(r_i+r_j-1)=(M-1)T-binomial(M,2).
+
+Proof of adaptive upper: choose any two live hypotheses. Every reply lowers the total live residual by exactly 1. At least one hypothesis remains when the game closes, so T-1 queries suffice. Lower: for a query whose one reply would close the game, the adversary can choose the other reply unless exactly two hypotheses are live, each residual one. If the query includes a dead index, the adversary may do nothing. For a query with both live, if there are more than two live, neither single hit can close; if two live and one has residual>1, choose that one to avoid closure. Thus the adversary keeps the game open until total live residual is 2 and must consume at least T-1 queries, regardless of useless queries.
+
+Fixed: for each pair (i,j), all other queries admit a reply hitting neither i nor j. Thus an adversary can protect that pair unless q_(i,j) occurs at least r_i+r_j-1 times. Conversely that many occurrences force at least one member dead regardless of all replies. Requirements on different queries are independent; summing proves equality.
+
+At r_i=h this gives rho_adaptive=Mh, F=M(M-1)h, exactly
+
+    F/rho_adaptive=M-1.
+
+Thus the fixed-schedule penalty relative to adaptive observation is unbounded with the hypothesis count, even with unit costs and unit single-coordinate hits. This is the general elimination model, not necessarily deterministic truthful partition observations. The example has N=binomial(M,2). It supplies a lower growth order Omega(M) for the general adaptivity gap; the coarse upper order O(M^2) above is not claimed sharp.
+
+The same proof also works with an arbitrary nonconstant output partition if queries are included for each cross-class pair only: A=T-1 and fixed cost is the sum of r_i+r_j-1 over cross-class pairs. In the adaptive lower proof, both replies can close only if exactly two live hypotheses of distinct outputs remain and both residuals are 1. If another member shares one live endpoint's output, killing that endpoint cannot close, so the adversary chooses it. If a query has a dead endpoint, it admits a no-progress response.
+
+## Replay
+
+    python3 scripts/cuberev-observation/bounded_rate_error/fixed_schedule_rate.py
+
+The verifier enumerates rational polyhedral vertices for F and separately enumerates integer schedules with exact attainable pair-hit sets. It checks the finite bounds, the single-query case, and the pair-query family with exact adaptive dynamic programming and independent fixed schedule enumeration at small sizes. No external paper is newly cited or used.
