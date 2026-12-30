@@ -1,0 +1,5 @@
+control seven-sixths: max G - D = 7/6 at (11, 4) (does not exceed 7/6)
+four-thirds: max G - D = 4/3 at (28, 28); G - D = 4/3 at (k, k) for every k = 28, 31, ..., 100
+nine-quarters (N = 6, U = 12): max G - D = 9/4 at (67, 89) on 1..140, D = 20, G = 89/4; so D >= G - 2C is false
+seven-thirds (N = 10, U = 12): max G - D = 7/3 at (73, 98) on 1..100, D = 22, G = 73/3
+exit 0, 2.0 s, python 3.13.18, base ee8b94c4
