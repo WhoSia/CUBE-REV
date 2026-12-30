@@ -1627,7 +1627,6 @@
     "scripts/cuberev-observation/verify_b6_complete_4845_p48.py",
     "scripts/cuberev-observation/verify_b6_cross_core_bridge.py",
     "scripts/cuberev-observation/verify_b6_geometric_bridge.py",
-    "scripts/cuberev-observation/verify_b6_geometric_burnside.py",
     "scripts/cuberev-observation/verify_b6_geometric_rule.py",
     "scripts/cuberev-observation/verify_b6_goal_union_count.py",
     "scripts/cuberev-observation/verify_b6_mirror_orbits.py",
