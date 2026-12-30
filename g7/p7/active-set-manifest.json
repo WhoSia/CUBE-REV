@@ -1481,7 +1481,6 @@
     "scripts/cuberev-observation/one_error_puzzle/receipt_go.txt",
     "scripts/cuberev-observation/one_error_puzzle/receipt_truth_game.txt",
     "scripts/cuberev-observation/optimize_color_p48_24_frame_route.py",
-    "scripts/cuberev-observation/optimize_mutation_milp.py",
     "scripts/cuberev-observation/orbit_column_generation.py",
     "scripts/cuberev-observation/parity_coupled/adaptive_receipt.txt",
     "scripts/cuberev-observation/parity_coupled/adaptive_small.go",
