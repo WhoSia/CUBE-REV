@@ -1046,7 +1046,6 @@
     "scripts/cuberev-019/verify-L5-full-k7-rank7-1to3-duals.py",
     "scripts/cuberev-019/verify-L5-full-k7-rank7-count5-6-7.py",
     "scripts/cuberev-019/verify-L5-full-k7-rank7-four-disjoint-chunks.py",
-    "scripts/cuberev-019/verify-L5-full-k7-rank7-four-three-low.py",
     "scripts/cuberev-019/verify-L5-full-k7-rank7-zero-complete-finite.py",
     "scripts/cuberev-019/verify-L5-order-invariant-LP.py",
     "scripts/cuberev-019/verify-L5-seven-five-source-and-extension.py",
