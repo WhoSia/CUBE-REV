@@ -1,0 +1,2 @@
+PASS games=240 exact_states=138240 primal_dual=4872 biased_prefixes=81536 grouped_steps=60000 max_sample_gap_over_C=4/5
+negative control: nearest rounding violates one-mean bound
