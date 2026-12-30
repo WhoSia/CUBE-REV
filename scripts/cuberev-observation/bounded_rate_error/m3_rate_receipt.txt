@@ -1,0 +1,20 @@
+games: 240
+rejected: 68
+states: 3750000
+t1_viol: 0
+t1_checked: 7935024
+f1_viol: 336806
+f1_lines: 81129600
+f2_viol: 0
+f2_rays: 6000
+f1_worst_defect_over_C: 97/3
+f2_worst_gap_over_C: 1/4
+deficit_min_over_C: -1
+deficit_max_over_C: 24
+pair_note_hill_climb: -7/6
+seed: 20261230
+top: 24
+runtime_s: 373.8
+verdict: FALSIFIED
+violating games: 116
+deficit_min_game: ([([(1, 2, 0), (2, 0, 2), (2, 2, 1)], 1)], 1, 2)
