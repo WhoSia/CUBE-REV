@@ -1749,7 +1749,6 @@
     "scripts/g7-p7/test-reco-five-rival-analysis.mjs",
     "scripts/g7-p7/test-reco-rival-kernel.mjs",
     "scripts/g7-p7/test-reco-statistical-calibration.mjs",
-    "scripts/g7-p7/validate-provenance-recovery.py",
     "scripts/g7-p8/analyze-method-dominance-sensitivity.py",
     "scripts/g7-p8/analyze-method-reconstructor-transport.py",
     "scripts/g7-p8/audit-era-support-depth.py",
