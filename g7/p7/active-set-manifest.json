@@ -1537,7 +1537,6 @@
     "scripts/cuberev-observation/r030_weighted_history_receipt.json",
     "scripts/cuberev-observation/r030_weighted_stationary_receipt.txt",
     "scripts/cuberev-observation/replay_027_p22_shallow_bridge.py",
-    "scripts/cuberev-observation/reproduce_erasure5_milp.py",
     "scripts/cuberev-observation/restricted_liar_rate/bounded_potential.py",
     "scripts/cuberev-observation/restricted_liar_rate/exhaustive_families.cpp",
     "scripts/cuberev-observation/restricted_liar_rate/graph_rate.mjs",
