@@ -7,16 +7,8 @@ name = "cuberev-core"
 version = "0.1.0"
 
 [[package]]
-name = "recovery-game-core"
+name = "m3-rate-court-rs"
 version = "0.1.0"
-
-[[package]]
-name = "recovery-synthesis-core"
-version = "0.1.0"
-dependencies = [
- "cuberev-core",
- "recovery-game-core",
-]
 
 [[package]]
 name = "search-geometry-core"
