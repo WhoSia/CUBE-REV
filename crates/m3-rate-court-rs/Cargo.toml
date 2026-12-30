@@ -1,0 +1,16 @@
+[package]
+name = "m3-rate-court-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Rust accelerator for the CUBE-REV three-hypothesis elimination-rate court (scripts/cuberev-observation/bounded_rate_error/m3_rate_court.py)"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "m3-rate-court-rs"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
