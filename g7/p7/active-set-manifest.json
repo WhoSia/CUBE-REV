@@ -1742,7 +1742,6 @@
     "scripts/g7-p19/select-fresh48-hybrid-confirmation.py",
     "scripts/g7-p20/audit-fresh-cohort-hybrid-heterogeneity.py",
     "scripts/g7-p7/analyze-reco-five-rival.mjs",
-    "scripts/g7-p7/analyze-recovered-provenance-geometry.py",
     "scripts/g7-p7/analyze-refined-population-transport.py",
     "scripts/g7-p7/analyze-refined-provenance-geometry-transport.py",
     "scripts/g7-p7/analyze-source-world-geometry.py",
