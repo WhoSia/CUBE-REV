@@ -64,6 +64,21 @@
       "retirement_reason": "Closed P7 workflows retriggered on 0.11 source/manifest changes",
       "preservation": "Exact original YAML retrievable from parent commit history; no archive branch created",
       "status": "RETIRED_FROM_ACTIVE_GITHUB_WORKFLOWS"
+    },
+    {
+      "original_path": "Retired unused Python scripts in scripts/cuberev-018 (8), scripts/cuberev-019 (4), scripts/g7-p7 (12) and scripts/cuberev-observation (18): 42 files, 182,666 bytes",
+      "sha256": "AB860BB86B75547714CF5FD8E26F9FD74263AC41C76DDDFF8909DC56E9F22B46",
+      "artifact_role": "ARCHIVE_ONLY",
+      "superseded_by": "No active reference outside g7/p7/active-set-manifest.json (0 workflow, import, code or doc references); retired per REPOSITORY_POLICY continuous cleanup rule",
+      "drive_file_id": "1BpMM48C8DbWo9LgbrX3V2WnBL6DloS8F",
+      "drive_url": "https://drive.google.com/file/d/1BpMM48C8DbWo9LgbrX3V2WnBL6DloS8F/view",
+      "drive_manifest_file_id": "1DKVB0SMaikoJjWr1yzE2HMgRa48gd0Qx",
+      "drive_folder_id": "1BJLxNML1WCcsB3nFwLm85OuhMvBGwWVK",
+      "verification_status": "DRIVE_SHA256_ROUNDTRIP_VERIFIED",
+      "removed_file_count": 42,
+      "removed_bytes": 182666,
+      "removal_commit": "2208c1e576a331fb0d1a50a633f39165814de4a5",
+      "pre_reconciliation_commit": "602b9e19951395bb9700e232287c71d2638a30a8"
     }
   ],
   "active_phase": "G7-P7",
