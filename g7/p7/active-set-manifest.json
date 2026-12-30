@@ -1050,7 +1050,6 @@
     "scripts/cuberev-019/verify-L5-order-invariant-LP.py",
     "scripts/cuberev-019/verify-L5-seven-five-source-and-extension.py",
     "scripts/cuberev-019/verify-L6-to-L9-dictionaries.py",
-    "scripts/cuberev-019/verify-P13-exact-eight-offline-package.py",
     "scripts/cuberev-019/verify-original-source-antichain-544.py",
     "scripts/cuberev-019/verify-physical-horizon.mjs",
     "scripts/cuberev-019/verify-universal-and-adaptive-horizon.mjs",
