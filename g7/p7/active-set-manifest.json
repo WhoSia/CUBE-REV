@@ -267,6 +267,7 @@
     "crates/cuberev-core/src/bin/g7_p24_fixed_center_census.rs",
     "crates/cuberev-core/src/lib.rs",
     "crates/m3-rate-court-rs/Cargo.toml",
+    "crates/m3-rate-court-rs/src/main.rs",
     "crates/search-geometry-core/Cargo.toml",
     "crates/search-geometry-core/src/bin/g7_p12_shell_flow.rs",
     "crates/search-geometry-core/src/bin/g7_p7_reco_rivals.rs",
