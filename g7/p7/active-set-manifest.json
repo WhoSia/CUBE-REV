@@ -1632,7 +1632,6 @@
     "scripts/cuberev-observation/verify_b6_mixed_support_filtration.py",
     "scripts/cuberev-observation/verify_b6_negative_19_pairs_p48.py",
     "scripts/cuberev-observation/verify_b6_negative_witnesses.py",
-    "scripts/cuberev-observation/verify_b6_new_orbit_partition.py",
     "scripts/cuberev-observation/verify_b6_nf_cover_duality.py",
     "scripts/cuberev-observation/verify_b6_nf_four_seeds.py",
     "scripts/cuberev-observation/verify_b6_nf_relative_words.py",
