@@ -1013,7 +1013,6 @@
     "scripts/cuberev-017/test-return-maximality.py",
     "scripts/cuberev-018/export-known34-hints.mjs",
     "scripts/cuberev-018/export-mstar-physical.mjs",
-    "scripts/cuberev-018/improve-mstar-hinted.py",
     "scripts/cuberev-018/prove-four-slot-minimum-seven-stdlib.py",
     "scripts/cuberev-018/prove-physical-component-minima.py",
     "scripts/cuberev-018/reduce-by-physical-double-quotient.py",
