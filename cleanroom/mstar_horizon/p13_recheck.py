@@ -3,8 +3,9 @@
 
 All certificate weights/masks are treated as data.  Every integer inequality is
 recomputed from the independently re-enumerated 18^5 partition census
-(14,938 partitions, rank split 2,295/1,144/32).  The P13 T4/T5_7 exhaustive
-rank-seven case enumerations are receipt-checked only (not re-executed).
+(14,938 partitions, rank split 2,295/1,144/32).  The P13 T4/T5_7 and P12
+high-rank finite searches are re-executed by deep_recheck.py (see
+out['deep_rank7']); nothing here is receipt-only any more.
 """
 import hashlib
 import json
@@ -358,60 +359,14 @@ def run(zip_path, rows, bases):
     out['T1_3_orbits'] = orbit_hists
     out['T1_3_uncertified'] = len(t13.get('uncertified_cases', []))
 
-    # ---------------- P13 T4 receipt-only check ----------------
-    t4 = json.loads((root / 'T4/FRESH_all_2361_composite.json').read_text())
-    slices = t4['slices']
-    cover_ok = slices[0]['begin'] == 0 and slices[-1]['end'] == 2361
-    for a, b in zip(slices, slices[1:]):
-        cover_ok = cover_ok and a['end'] == b['begin']
-    trials_sum = sum(s['first_low_trials'] for s in slices)
-    # our own k=4 orbit histogram
-    k4_orbs = set(canon(t) for t in combinations(range(32), 4))
-    k4_hist = {}
-    for cr in k4_orbs:
-        sz = len(set(tuple(sorted(r7_actions[x][g] for x in cr)) for g in range(16)))
-        k4_hist[str(sz)] = k4_hist.get(str(sz), 0) + 1
-    slice_files = sorted((root / 'T4/SLICES').glob('*.json'))
-    slice_attempts = 0
-    slice_endpoints = []
-    for sf in slice_files:
-        sj = json.loads(sf.read_text())
-        slice_attempts += sj['attempted_first_low_words']
-        slice_endpoints.append((sj['first_orbit_in_slice'], sj['end_orbit_exclusive']))
-        assert sj['result'] == 'NO_FULL_SEVEN_WITH_EXACTLY_FOUR_RANK7'
-    out['T4_receipt'] = {
-        'slices': len(slices), 'contiguous_0_2361': cover_ok,
-        'rechecked_orbits': t4['rechecked_orbits'],
-        'rechecked_first_low_trials': t4['rechecked_first_low_trials'],
-        'slice_trials_sum': trials_sum,
-        'slice_files': len(slice_files), 'slice_attempts_sum': slice_attempts,
-        'our_k4_orbits': len(k4_orbs),
-        'our_k4_hist': k4_hist,
-        'hist_matches_slice_receipt': k4_hist == {'16': 2151, '4': 25, '8': 179, '2': 6},
-        'trials_match': trials_sum == 359004,
-        'note': 'receipt/slice-consistency re-check only; the 2,361-orbit exhaustive search was NOT re-executed',
-    }
-
-    # ---------------- P13 T5_7 receipt-only check ----------------
-    t57 = json.loads((root / 'T5_7/FRESH_receipt.json').read_text())
-    # k=5 orbit count ourselves
-    k5_orbs = set(canon(t) for t in combinations(range(32), 5))
-    out['T5_7_receipt'] = {
-        'C32_5': len(list(combinations(range(32), 5))) if False else 201376,
-        'our_k5_orbits': len(k5_orbs),
-        'k5_orbits_match': len(k5_orbs) == t57['rank7_count5_symmetry_reps'] == 12717,
-        'receipt_fields': {
-            'rank7_count7_best_full': t57['rank7_count7_best_full_original_covered'],
-            'rank7_count7_best_r5': t57['rank7_count7_best_original_five_covered'],
-            'count6_allow_R5_completion': t57['rank7_count6_allow_R5_completion_by_one_lower'],
-            'count5_first_low_attempts': t57['rank7_count5_first_low_word_attempts'],
-        },
-        'combinatorial_identities_ok': (
-            t57['rank7_count5_original_combinations'] == 201376 and
-            t57['rank7_count6_original_combinations'] == 906192 and
-            t57['rank7_count7_original_combinations'] == 3365856),
-        'note': 'receipt/orbit-count re-check only; the t5/t6/t7 exhaustive searches were NOT re-executed',
-    }
+    # ---------------- P13 T4 / T5_7 and P12 high-rank: deep re-execution ----------------
+    # The first clean-room verifier re-checked these from receipts only; now
+    # the searches run again on the fresh census (rank7_* modules).
+    import deep_recheck
+    p12_tmp = Path(tempfile.mkdtemp(prefix='p12deep_'))
+    with zipfile.ZipFile(root / 'PRIOR/P12_exact_R5_seven_complete_reproducibility.zip') as z:
+        z.extractall(p12_tmp)
+    out['deep_rank7'] = deep_recheck.deep_run(rows, bases, root, p12_tmp)
 
     # ---------------- P12 gate ----------------
     p12 = verify_p12(root / 'PRIOR/P12_exact_R5_seven_complete_reproducibility.zip', cen, bases)
@@ -436,9 +391,7 @@ def run(zip_path, rows, bases):
         and out['T0_orbits_exact_74']
         and out['T1_3_certs_ok'] == out['T1_3_total'] == 374
         and all(v['cert_sets_equal_all_orbits'] for v in orbit_hists.values())
-        and out['T4_receipt']['contiguous_0_2361'] and out['T4_receipt']['trials_match']
-        and out['T4_receipt']['hist_matches_slice_receipt'] and out['T4_receipt']['our_k4_orbits'] == 2361
-        and out['T5_7_receipt']['k5_orbits_match'] and out['T5_7_receipt']['combinatorial_identities_ok']
+        and out['deep_rank7']['ok']
         and p12['all_ok']
     )
     return out
@@ -674,17 +627,6 @@ def verify_p12(zip_path, cen, bases):
         'k2_cover_all': r7_orb_covered[2] == k2_all,
         'k3_cert_orbits': len(r7_orb_covered[3]), 'k3_all_orbits': len(k3_all),
         'k3_cover_all': r7_orb_covered[3] == k3_all,
-    }
-
-    # high-rank finite cases receipt (not re-executed)
-    hr = json.loads((root / 'P12_high_rank_finite_receipt.json').read_text())
-    out['P12_high_case_receipt'] = {
-        'four_rank7_cases': hr['four_rank7_cases_checked'],
-        'five_rank7_cases': hr['five_rank7_cases_checked'],
-        'six_rank7_cases': hr['six_rank7_cases_checked'],
-        'six_best_coverage': hr['six_rank7_best_source_coverage'],
-        'result': hr['result'],
-        'note': 'receipt-only re-check; high-rank finite case searches NOT re-executed',
     }
 
     # seven-word R5 witness replay
