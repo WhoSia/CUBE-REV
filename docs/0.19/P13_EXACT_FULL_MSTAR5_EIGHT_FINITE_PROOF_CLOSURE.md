@@ -1,5 +1,7 @@
 # CUBE-REV 0.19 — P13 Final Closure: The Exact Five-Turn Physical Dictionary Minimum Is Eight
 
+> **2026-12-31 update.** The full chain was re-executed on GitHub Actions and passed: [run 52902552745](https://github.com/WhoSia/CUBE-REV/actions/runs/52902552745) at `e94d2be5`, after one output-path fix in `generate-L5-R5-integer-dual-candidates.py` (the first attempt, run 52901085753, failed on it). Statements below that no external CI receipt exists describe the state at archive closure. This re-runs the same scripts; it is not an independent implementation, a Lean or VeriPB proof, or an independent human review.
+
 **Result:** Under the single **frozen** physical problem described below,
 
 \[
