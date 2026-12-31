@@ -1,6 +1,7 @@
 import random
 import unittest
 from fractions import Fraction as F
+from itertools import product
 
 import m3_rate_court as m
 
@@ -55,6 +56,32 @@ class M3Court(unittest.TestCase):
     def test_seeded_sample_is_reproducible(self):
         a, b = random.Random(1), random.Random(1)
         self.assertEqual(m.random_game(a), m.random_game(b))
+
+    def test_f1_boundary_guard_and_corrected_kink_game(self):
+        # Regression: the F1 guard must also require min(r + m h) >= 1. With the negative steps
+        # (1,-1,0), (1,0,-1), (0,1,-1) the reflected state could leave the box and the flat
+        # table then read an unrelated state (for example (23,-3,1) read (22,22,1)), which is
+        # not the preregistered rule (all coordinates of r - m h, r, r + m h at least 1).
+        game = [([(1, 1, 1), (1, 3, 3), (3, 2, 2)], 3)]
+        top = 8
+        res = m.court_game(game, 1, 3, top, check_rays=False)
+        inside = sum(1 for h in m.STEPS for mm in m.MULTS
+                     for i, j, k in product(range(1, top + 1), repeat=3)
+                     if min(i - mm * h[0], j - mm * h[1], k - mm * h[2]) >= 1
+                     and min(i + mm * h[0], j + mm * h[1], k + mm * h[2]) >= 1
+                     and max(i + mm * h[0], j + mm * h[1], k + mm * h[2]) <= top)
+        loose = sum(1 for h in m.STEPS for mm in m.MULTS
+                    for i, j, k in product(range(1, top + 1), repeat=3)
+                    if min(i - mm * h[0], j - mm * h[1], k - mm * h[2]) >= 1
+                    and max(i + mm * h[0], j + mm * h[1], k + mm * h[2]) <= top)
+        self.assertEqual(res["f1_lines"], inside)
+        self.assertLess(inside, loose)  # the old guard counted 5368 instead of 5032 at top = 8
+        r24 = m.court_game(game, 1, 3, 24)
+        self.assertEqual(r24["f1_viol"], 594)
+        self.assertEqual(r24["f1_worst"], F(16))
+        D = m.cost_table(game, 24)
+        for s in ((9, 9, 17), (1, 17, 17), (17, 1, 17), (2, 3, 1), (24, 24, 24)):
+            self.assertEqual(D(*s), 3 * sorted(s)[1])  # D = 3 median on [1,24]^3 for this game
 
 
 if __name__ == "__main__":

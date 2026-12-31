@@ -62,7 +62,7 @@ class M3RateCourtRsParity(unittest.TestCase):
         diff = rs.compare(mine, ref)
         self.assertEqual(diff, [], f"fields differ: {diff}")
         self.assertEqual(mine["verdict"], ref["verdict"])
-        self.assertEqual(len(mine["violating_games"]), 116)
+        self.assertEqual(len(mine["violating_games"]), 40)
 
 
 if __name__ == "__main__":

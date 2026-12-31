@@ -331,7 +331,7 @@ fn court_game(game: &[Q], n_hyp: u64, u: i64, top: usize) -> Option<Res> {
                         let hi0 = i as i64 + m * h0;
                         let hi1 = j as i64 + m * h1;
                         let hi2 = k as i64 + m * h2;
-                        if lo0 < 1 || lo1 < 1 || lo2 < 1 || hi0 > top as i64 || hi1 > top as i64 || hi2 > top as i64 {
+                        if lo0 < 1 || lo1 < 1 || lo2 < 1 || hi0 < 1 || hi1 < 1 || hi2 < 1 || hi0 > top as i64 || hi1 > top as i64 || hi2 > top as i64 {
                             continue;
                         }
                         let a = d[idx3(lo0 as usize, lo1 as usize, lo2 as usize, top)];
