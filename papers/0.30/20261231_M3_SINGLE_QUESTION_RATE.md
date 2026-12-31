@@ -51,3 +51,13 @@ Receipt `m3_single_question_receipt.txt`, seed 20261231:
 - C (yes/no game), all 3,332 states of `{0..14}^3` with at least two alive: `D(r) = T - 1` with 0 violations; `Gmax(1,1,1) = 2`; `D(14,14,14) = 41`.
 
 No external literature used. Novelty and formal verification remain separate.
+
+---
+
+## Erratum (2026-12-31): Theorem 1 part 1 off-by-one
+
+Recomputed on the kink game over all 13,824 states of `[1,24]^3`: the printed formula `D(r) = c (1 + max_P n_P(r_P))` disagrees with the exact table at every state (at `(1,1,1)` it gives 6, the table gives 3). The correct statement, which the proof and `closed_D()` already use, is
+
+    D(r) = c (1 + max_{P open} n_P(r_P - (1,1))).
+
+`closed_D()` agrees with the table at all 13,824 states; its early `None` is equivalent to an infinite `n_P` in the maximum. Part 2 as written bounds `n_P(k s)`, not `n_P(k s - (1,1))`. The upper bound `D(k r) <= k rho + c` survives (monotone in the argument). The lower bound loses `y.(1,1)/c` extra, where `y` is the optimal dual vertex; for projections with entries `<= 3` this is at most 2 (exact enumeration), so the proved range is `-3c <= D(k r) - k rho <= c`. The observed worst gap is `c` (768 checks), so the `c` constant is COMPUTATIONALLY VERIFIED, not PROVED, until re-derived (general `U` unchecked).
