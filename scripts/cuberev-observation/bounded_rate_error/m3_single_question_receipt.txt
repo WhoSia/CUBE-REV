@@ -1,0 +1,16 @@
+seed: 20261231
+single_question_games: 60 (finite at (top,top,top): 32)
+grid_top: 8
+identity_checks: 42240
+identity_violations: 0
+rate_checks: 768
+rate_bound_c_violations: 0
+rate_worst_gap_over_c: 1
+kink_grid_checks_top24: 13824
+kink_D_equals_3_median_or_max_pair_violations: 0
+kink_D_equals_min_pair_violations: 12972
+yesno_grid_top: 14
+yesno_states_checked: 3332
+yesno_D_equals_sum_minus_1_violations: 0
+yesno_Gmax_at_111: 2
+yesno_D_at_14_14_14: 41
