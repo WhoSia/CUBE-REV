@@ -606,6 +606,22 @@ def main():
         cmd_check_word(' '.join(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == 'check-k7-cover':
         cmd_check_k7_cover(sys.argv[2], sys.argv[3:])
+    if len(sys.argv) > 1 and sys.argv[1] == 'check-rfamily':
+        import rfamily
+        fam = cm.basis_masks()
+        if len(sys.argv) > 2:
+            fam = [int(x, 16) for x in Path(sys.argv[2]).read_text().split()]
+        res = rfamily.run(frozen_family=fam)
+        print(json.dumps(res, indent=1))
+        print('CUBE_REV_MSTAR_RFAMILY_PASS' if res['all_ok'] else 'CUBE_REV_MSTAR_RFAMILY_FAIL')
+        sys.exit(0 if res['all_ok'] else 8)
+    if len(sys.argv) > 1 and sys.argv[1] == 'check-deep-structure':
+        import deep_recheck
+        import rank7_sets
+        census_rows = rank7_sets.load_census(sys.argv[2])
+        res = deep_recheck.structure_check(census_rows, cm.basis_masks(), sys.argv[3], sys.argv[4])
+        print(json.dumps(res, indent=1))
+        sys.exit(0 if res['ok'] else 7)
     ap = argparse.ArgumentParser()
     ap.add_argument('--core', required=True)
     ap.add_argument('--run-dir', required=True)
@@ -675,8 +691,12 @@ def main():
     assert report['p0_lower6_dual']['ok']
     assert report['p7_l6_dual']['ok']
 
+    # 3b. general R(T) family verifier (equivalence + boundary counts)
+    import rfamily
+    report['rfamily'] = rfamily.run()
+    all_ok = bool(report['rfamily']['all_ok'])
+
     # 4. P13 / P12 certificate re-checks
-    all_ok = True
     if args.p13_zip:
         import p13_recheck
         p13 = p13_recheck.run(Path(args.p13_zip), rows, bases)
