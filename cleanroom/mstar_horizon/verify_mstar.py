@@ -621,6 +621,7 @@ def main():
         census_rows = rank7_sets.load_census(sys.argv[2])
         res = deep_recheck.structure_check(census_rows, cm.basis_masks(), sys.argv[3], sys.argv[4])
         print(json.dumps(res, indent=1))
+        print('CUBE_REV_MSTAR_DEEP_STRUCTURE_PASS' if res['ok'] else 'CUBE_REV_MSTAR_DEEP_STRUCTURE_FAIL')
         sys.exit(0 if res['ok'] else 7)
     ap = argparse.ArgumentParser()
     ap.add_argument('--core', required=True)
