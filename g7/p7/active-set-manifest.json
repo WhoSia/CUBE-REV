@@ -632,6 +632,7 @@
     "docs/0.30/20261216_EXACT_THREE_ERROR_ADAPTIVE_RECOVERY.md",
     "docs/0.30/20261216_STATIONARY_ERROR_BUDGET_AND_POLICY_LIFT.md",
     "docs/0.30/20261216_TWO_FRAME_ERRORS_AND_ODD_DISTANCE_RECOVERY.md",
+    "docs/agents/knowledge-inbox.md",
     "docs/observation-generalization/ALGORITHM_REUSE_AND_BOUND_STATUS.md",
     "docs/observation-generalization/CUBEREV028_SHORT_SUPPORT_PHASE_DIAGRAM_20261031.md",
     "docs/observation-generalization/CUBEREV028_TWO_CORNER_ERASURE_THRESHOLD_20261031.md",
@@ -6558,5 +6559,13 @@
       "scripts/cuberev-observation/r030_sliding_transfer_receipt.json"
     ],
     "scope": "Direct action cost shortlist training and independent sliding puzzle orbit/certificate/error audit."
+  },
+  "active_set_reconciliation_20261231_agents_router_slimming": {
+    "date": "2026-12-31",
+    "source_head": "cfb1e189e029bd5b5140b80efb30da154d173b08",
+    "prior_allowed": 1781,
+    "new_allowed": 1782,
+    "added_paths": ["docs/agents/knowledge-inbox.md"],
+    "reason": "Q201 AGENTS.md slimming: the Knowledge inbox block moved verbatim from AGENTS.md to docs/agents/knowledge-inbox.md (AGENTS.md 1,536 -> 1,195 est tokens)."
   }
 }
