@@ -254,6 +254,12 @@
     "README.md",
     "REPOSITORY_POLICY.md",
     "archive_pointer.json",
+    "cleanroom/mstar_horizon/README.md",
+    "cleanroom/mstar_horizon/cube_model.py",
+    "cleanroom/mstar_horizon/mstar_core.rs",
+    "cleanroom/mstar_horizon/negative_controls.py",
+    "cleanroom/mstar_horizon/p13_recheck.py",
+    "cleanroom/mstar_horizon/verify_mstar.py",
     "core/instrument/contact-policy.json",
     "core/instrument/event-schema.json",
     "core/reco/method-ontology.json",
@@ -6567,5 +6573,20 @@
     "new_allowed": 1782,
     "added_paths": ["docs/agents/knowledge-inbox.md"],
     "reason": "Q201 AGENTS.md slimming: the Knowledge inbox block moved verbatim from AGENTS.md to docs/agents/knowledge-inbox.md (AGENTS.md 1,536 -> 1,195 est tokens)."
+  },
+  "active_set_reconciliation_20261231_q232_mstar_cleanroom": {
+    "date": "2026-12-31",
+    "source_head": "349368000065f64ac0cd562f2f062f1c36202717",
+    "prior_allowed": 1782,
+    "new_allowed": 1788,
+    "added_paths": [
+      "cleanroom/mstar_horizon/README.md",
+      "cleanroom/mstar_horizon/cube_model.py",
+      "cleanroom/mstar_horizon/mstar_core.rs",
+      "cleanroom/mstar_horizon/negative_controls.py",
+      "cleanroom/mstar_horizon/p13_recheck.py",
+      "cleanroom/mstar_horizon/verify_mstar.py"
+    ],
+    "reason": "Q232 clean-room independent verifier for the frozen M*(L=5..9) horizon: independent sticker-geometry transducer and 18x24 map derivation, std-only Rust re-enumeration, exact LP certificate and P12/P13 data re-check, and four negative controls."
   }
 }
