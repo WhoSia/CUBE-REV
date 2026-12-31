@@ -93,36 +93,43 @@ def court_game(game, N, U, top=TOP, check_rays=True):
     if not res["finite"]:
         return res
     half = F(N * U, 2)
+    # G values only depend on their pair arguments: tabulate them once per pair.
+    shifted = [max(t - half, 0) for t in range(top)]
+    g_shift = {P: [[G_pair(pp[P], (shifted[a], shifted[b])) for b in range(top)] for a in range(top)] for P in PAIRS}
+    g_rate = {P: [[G_pair(pp[P], (a, b)) for b in range(top + 1)] for a in range(top + 1)] for P in PAIRS}
     for i, j, k in product(range(1, top + 1), repeat=3):
         d = D(i, j, k)
         if d == INF:
             continue
         r = (i, j, k)
-        g = Gmax(pp, r)
+        g = max(g_rate[P][r[P[0]]][r[P[1]]] for P in PAIRS)
         if g != INF:
             x = (d - g) / C
             res["def_min"] = x if res["def_min"] is None else min(res["def_min"], x)
             res["def_max"] = x if res["def_max"] is None else max(res["def_max"], x)
         for P in PAIRS:
-            s = tuple(max(r[y] - 1 - half, 0) for y in P)
-            gp = G_pair(pp[P], s)
+            gp = g_shift[P][r[P[0]] - 1][r[P[1]] - 1]
             if gp != INF and gp > 0:
                 res["t1_checked"] += 1
                 res["t1_viol"] += not d > gp
         # state with D = inf for a finite G_P(s): the adversary can avoid the end, so D > G_P holds trivially
+    f1_worst = None
     for h, m in product(STEPS, MULTS):
         for i, j, k in product(range(1, top + 1), repeat=3):
             lo = (i - m * h[0], j - m * h[1], k - m * h[2])
             hi = (i + m * h[0], j + m * h[1], k + m * h[2])
-            if min(lo) < 1 or max(hi) > top:
+            if min(lo) < 1 or min(hi) < 1 or max(hi) > top:
                 continue
             a, b, c = D(*lo), D(*hi), D(i, j, k)
             if INF in (a, b, c):
                 continue
-            defect = F(a + b - 2 * c)
+            defect = a + b - 2 * c
             res["f1_lines"] += 1
-            res["f1_worst"] = max(res["f1_worst"], defect / C)
+            if f1_worst is None or defect > f1_worst:
+                f1_worst = defect
             res["f1_viol"] += defect > 2 * K
+    if f1_worst is not None:
+        res["f1_worst"] = F(f1_worst, C)
     if check_rays:
         for d in product((1, 2, 3), repeat=3):
             if math.gcd(math.gcd(d[0], d[1]), d[2]) != 1 or 8 * max(d) > top:
