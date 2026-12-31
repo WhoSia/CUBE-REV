@@ -133,7 +133,6 @@ print('P12_SEVENTY_ORIGINAL_PHYSICAL_RANK6_ONLY_INTEGER_DUALS_PASS',hashlib.sha2
 
 from itertools import combinations
 from scipy.sparse import hstack
-out=Path('/mnt/data/cuberev019_p11')
 rawr={5:set(),6:set()}
 for ln in Path(args.partitions).read_text().splitlines():
  _,txt=ln.split('|');blocks=tuple(map(int,txt.split()))
