@@ -1,4 +1,4 @@
-rust_binary: crates/m3-rate-court-rs (std-only, release, x86_64-unknown-linux-musl)
+rust_binary: crates/m3-rate-court-rs (std-only, release, x86_64-unknown-linux-gnu, rustc 1.100.1; regenerated 2026-12-31 from source at f8527542)
 entry: scripts/cuberev-observation/bounded_rate_error/m3_rate_court_rs.py
 python_reference: scripts/cuberev-observation/bounded_rate_error/m3_rate_court.py (m3_rate_receipt.json)
 games: 240
@@ -6,15 +6,18 @@ rejected: 68
 states: 3750000
 t1_viol: 0
 t1_checked: 7935024
-f1_viol: 336806
-f1_lines: 81129600
+f1_viol: 31560
+f1_lines: 77846400
 f2_viol: 0
 f2_rays: 6000
-f1_worst_defect_over_C: 97/3
+f1_worst_defect_over_C: 16
 f2_worst_gap_over_C: 1/4
 deficit_min_over_C: -1
 deficit_max_over_C: 24
+pair_note_hill_climb: -7/6
+seed: 20261230
+top: 24
 verdict: FALSIFIED
-violating games: 116
-runtime_s: 3.7 (Python reference receipt: 373.8 s; about 101x)
-parity: PARITY_PASS (all fields of m3_rate_receipt.json equal except runtime_s)
+violating games: 40
+runtime_s: 4.5 (Python reference receipt: 105.4 s; about 23x)
+parity: PARITY_PASS (all fields of m3_rate_receipt.json equal except runtime_s; compare run 2026-12-31)
