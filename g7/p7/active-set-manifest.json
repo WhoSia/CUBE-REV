@@ -269,6 +269,17 @@
     "cleanroom/mstar_horizon/rank7_support.py",
     "cleanroom/mstar_horizon/rfamily.py",
     "cleanroom/mstar_horizon/verify_mstar.py",
+    "cleanroom/veripb_dom/README.md",
+    "cleanroom/veripb_dom/col_dom.py",
+    "cleanroom/veripb_dom/deletion_order.py",
+    "cleanroom/veripb_dom/dom_check.py",
+    "cleanroom/veripb_dom/dom_goals.py",
+    "cleanroom/veripb_dom/dom_pbp.py",
+    "cleanroom/veripb_dom/hs_instance.py",
+    "cleanroom/veripb_dom/negative_controls.py",
+    "cleanroom/veripb_dom/pb.py",
+    "cleanroom/veripb_dom/pol_run.py",
+    "cleanroom/veripb_dom/verify_dom.py",
     "core/instrument/contact-policy.json",
     "core/instrument/event-schema.json",
     "core/reco/method-ontology.json",
@@ -6615,5 +6626,25 @@
       "cleanroom/mstar_horizon/rfamily.py"
     ],
     "reason": "Clean-room deep rank-7 re-execution (P13 T4/T5_7 and P12 high-rank finite searches promoted from receipt-only to real execution), general R_L0(T) family verifier (edge12 L0=4 = frozen 1,192; corner8), and five added negative controls."
+  },
+  "active_set_reconciliation_20261231_veripb_dom_witness": {
+    "date": "2026-12-31",
+    "source_head": "a38f5b0e5ccad184c8df11be60a439957cdcee3f",
+    "prior_allowed": 1797,
+    "new_allowed": 1808,
+    "added_paths": [
+      "cleanroom/veripb_dom/README.md",
+      "cleanroom/veripb_dom/col_dom.py",
+      "cleanroom/veripb_dom/deletion_order.py",
+      "cleanroom/veripb_dom/dom_check.py",
+      "cleanroom/veripb_dom/dom_goals.py",
+      "cleanroom/veripb_dom/dom_pbp.py",
+      "cleanroom/veripb_dom/hs_instance.py",
+      "cleanroom/veripb_dom/negative_controls.py",
+      "cleanroom/veripb_dom/pb.py",
+      "cleanroom/veripb_dom/pol_run.py",
+      "cleanroom/veripb_dom/verify_dom.py"
+    ],
+    "reason": "Clean-room VeriPB 3.0 dominance witness (sigma = {x_t -> 0, x_t' -> 1} for Sep(t) subset Sep(t')), independent dom-step checker with documented autoprove rules, acyclic deletion ledger (pins before pair-dominance deletions) and seven negative controls on the edge12 L=4 instance."
   }
 }
