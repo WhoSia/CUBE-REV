@@ -2,7 +2,7 @@
   "schema_version": "cube-rev.p7.active-set.v2",
   "phase": "G7-P7",
   "principle": "research/current is an exact executable/reproducibility allowlist, not a historical archive.",
-  "allowed_paths": [
+    "allowed_paths": [
     ".claude/settings.json",
     ".github/workflows/cuberev-016-lean.yml",
     ".github/workflows/cuberev-017-invariants.yml",
@@ -255,10 +255,19 @@
     "REPOSITORY_POLICY.md",
     "archive_pointer.json",
     "cleanroom/mstar_horizon/README.md",
+    "cleanroom/mstar_horizon/corner_model.py",
     "cleanroom/mstar_horizon/cube_model.py",
+    "cleanroom/mstar_horizon/deep_recheck.py",
     "cleanroom/mstar_horizon/mstar_core.rs",
     "cleanroom/mstar_horizon/negative_controls.py",
     "cleanroom/mstar_horizon/p13_recheck.py",
+    "cleanroom/mstar_horizon/rank7_claims.py",
+    "cleanroom/mstar_horizon/rank7_compare.py",
+    "cleanroom/mstar_horizon/rank7_scans.py",
+    "cleanroom/mstar_horizon/rank7_search.py",
+    "cleanroom/mstar_horizon/rank7_sets.py",
+    "cleanroom/mstar_horizon/rank7_support.py",
+    "cleanroom/mstar_horizon/rfamily.py",
     "cleanroom/mstar_horizon/verify_mstar.py",
     "core/instrument/contact-policy.json",
     "core/instrument/event-schema.json",
@@ -6588,5 +6597,23 @@
       "cleanroom/mstar_horizon/verify_mstar.py"
     ],
     "reason": "Q232 clean-room independent verifier for the frozen M*(L=5..9) horizon: independent sticker-geometry transducer and 18x24 map derivation, std-only Rust re-enumeration, exact LP certificate and P12/P13 data re-check, and four negative controls."
+  },
+  "active_set_reconciliation_20261231_mstar_cleanroom_deep_rank7": {
+    "date": "2026-12-31",
+    "source_head": "a5bd0708724eab7b0acc056189ed735bef248279",
+    "prior_allowed": 1788,
+    "new_allowed": 1797,
+    "added_paths": [
+      "cleanroom/mstar_horizon/corner_model.py",
+      "cleanroom/mstar_horizon/deep_recheck.py",
+      "cleanroom/mstar_horizon/rank7_claims.py",
+      "cleanroom/mstar_horizon/rank7_compare.py",
+      "cleanroom/mstar_horizon/rank7_scans.py",
+      "cleanroom/mstar_horizon/rank7_search.py",
+      "cleanroom/mstar_horizon/rank7_sets.py",
+      "cleanroom/mstar_horizon/rank7_support.py",
+      "cleanroom/mstar_horizon/rfamily.py"
+    ],
+    "reason": "Clean-room deep rank-7 re-execution (P13 T4/T5_7 and P12 high-rank finite searches promoted from receipt-only to real execution), general R_L0(T) family verifier (edge12 L0=4 = frozen 1,192; corner8), and five added negative controls."
   }
 }
