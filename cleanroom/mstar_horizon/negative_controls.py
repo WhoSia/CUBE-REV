@@ -25,6 +25,7 @@ def run_verifier(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run-dir', required=True)
+    ap.add_argument('--p13-zip', default=None)
     ap.add_argument('--json-out', default=None)
     args = ap.parse_args()
     run_dir = Path(args.run_dir)
@@ -109,6 +110,70 @@ def main():
         'rejected': bad_rc != 0,
         'tampered_output': bad_out,
     })
+
+    # ---- E-H. deep rank-7 structure check vs tampered receipts / census ----
+    if args.p13_zip:
+        import shutil
+        import zipfile
+        root = tamper_dir / 'p13_original'
+        with zipfile.ZipFile(args.p13_zip) as z:
+            z.extractall(root)
+        p12_root = tamper_dir / 'p12_original'
+        with zipfile.ZipFile(root / 'PRIOR/P12_exact_R5_seven_complete_reproducibility.zip') as z:
+            z.extractall(p12_root)
+        census = run_dir / 'l5_census.tsv'
+        base_rc, _ = run_verifier(['check-deep-structure', str(census), str(root), str(p12_root)])
+
+        def edit_json(path, key, fn):
+            d = json.loads(path.read_text())
+            d[key] = fn(d[key])
+            path.write_text(json.dumps(d))
+
+        def deep_control(name, tamper, root_fn=None, census_fn=None):
+            if census_fn is not None:
+                cpath = tamper_dir / f'{name}_census.tsv'
+                cpath.write_text(census_fn(census.read_text()))
+                rc, out = run_verifier(['check-deep-structure', str(cpath), str(root), str(p12_root)])
+            else:
+                troot = tamper_dir / f'{name}_p13'
+                if troot.exists():
+                    shutil.rmtree(troot)
+                shutil.copytree(root, troot)
+                root_fn(troot)
+                rc, out = run_verifier(['check-deep-structure', str(census), str(troot), str(p12_root)])
+            controls.append({'name': name, 'tamper': tamper, 'tampered_exit_code': rc,
+                             'baseline_exit_code': base_rc,
+                             'rejected': rc != 0 and base_rc == 0, 'tampered_output': out})
+
+        deep_control('E_tampered_t4_slice_trials', 'T4 slice 0..180 fresh_low trials 27,417 -> 27,418',
+                     root_fn=lambda r: edit_json(r / 'T4/SLICES/P13_T4_FRESH_0_180.json',
+                                                 'attempted_first_low_words', lambda v: v + 1))
+        deep_control('F_tampered_t57_k5_reps', 'T5_7 receipt k5 symmetry reps 12,717 -> 12,716',
+                     root_fn=lambda r: edit_json(r / 'T5_7/FRESH_receipt.json',
+                                                 'rank7_count5_symmetry_reps', lambda v: v - 1))
+        deep_control('G_tampered_t4_result_claim', 'T4 composite result changed to a SAT claim',
+                     root_fn=lambda r: edit_json(r / 'T4/FRESH_all_2361_composite.json',
+                                                 'result', lambda v: 'PHYSICAL_SEVEN_FULL_SAT'))
+
+        def drop_one_rank7(text):
+            lines = text.splitlines()
+            i = max(j for j, line in enumerate(lines) if line.startswith('7\t'))
+            return '\n'.join(lines[:i] + lines[i + 1:]) + '\n'
+
+        deep_control('H_tampered_census_missing_rank7', 'one rank-7 partition row removed from the census (31 masks)',
+                     census_fn=drop_one_rank7)
+
+        # ---- I. tampered frozen 1,192-source family for the R(T) verifier ----
+        sys.path.insert(0, str(HERE))
+        import cube_model as cm
+        bpath = tamper_dir / 'bases_missing_one.hex'
+        bpath.write_text('\n'.join(format(m, 'x') for m in cm.basis_masks()[:-1]) + '\n')
+        fam_rc, _ = run_verifier(['check-rfamily'])
+        bad_rc, bad_out = run_verifier(['check-rfamily', str(bpath)])
+        controls.append({'name': 'I_tampered_frozen_family',
+                         'tamper': 'frozen 1,192-source family with one mask removed (1,191) fed to R(T) check',
+                         'tampered_exit_code': bad_rc, 'baseline_exit_code': fam_rc,
+                         'rejected': bad_rc != 0 and fam_rc == 0, 'tampered_output': bad_out})
 
     result = {'controls': controls, 'all_rejected': all(c['rejected'] for c in controls)}
     if args.json_out:
