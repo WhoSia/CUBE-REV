@@ -246,6 +246,7 @@
     ".github/workflows/g7-p9-rival-overlap-audit.yml",
     ".github/workflows/p7-repo-active-set-audit.yml",
     ".gitignore",
+    ".harness.json",
     ".mailmap",
     "AGENTS.md",
     "CLAUDE.md",
