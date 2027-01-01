@@ -3,15 +3,7 @@
   "lab": "CUBE-REV",
   "ssot_repo": "WhoSia/dispatch-hub",
   "ssot_pin_sha": "41414a5ab8c87d97cf040bdbf126f54c98ce9c99",
-  "verify_cmd": [
-    "cargo test --workspace"
-  ],
+  "verify_cmd": ["cargo test --workspace"],
   "lang_policy": "Lean 4 formal proofs (formal/), Python 3 (scripts/, core/), std-only Rust crates (crates/: cuberev-core, m3-rate-court-rs, search-geometry-core); active branch research/current",
-  "forbidden": [
-    "force-push",
-    "tags or bot/GitHub Actions commits",
-    "AI trailers (Co-Authored-By)",
-    "PROVED without stating axioms, sorry and native_decide use",
-    "editing another researcher's unfinished work"
-  ]
+  "forbidden": ["force-push", "tags or bot/GitHub Actions commits", "AI trailers (Co-Authored-By)", "PROVED without stating axioms, sorry and native_decide use", "editing another researcher's unfinished work"]
 }
