@@ -1428,6 +1428,7 @@
     "scripts/cuberev-observation/bounded_rate_error/m3_rate_rs_receipt.txt",
     "scripts/cuberev-observation/bounded_rate_error/m3_single_question_rate.py",
     "scripts/cuberev-observation/bounded_rate_error/m3_single_question_receipt.txt",
+    "scripts/cuberev-observation/bounded_rate_error/metric_gap.py",
     "scripts/cuberev-observation/bounded_rate_error/pair_deficit.py",
     "scripts/cuberev-observation/bounded_rate_error/pair_deficit_receipt.txt",
     "scripts/cuberev-observation/bounded_rate_error/pair_rate.py",
