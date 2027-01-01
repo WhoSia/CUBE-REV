@@ -106,3 +106,7 @@ Counterexamples (each checked by `metric_gap.py`, each breaks the union schedule
 - Not used: the two-reply quasi-metric d(0,1)=2, d(1,0)=1 gives no failure for any residuals in 1..4.
 
 Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_gap.py` (2000 random metric games, exact adaptive values and exact survivor sets; without symmetry and the triangle inequality the union schedule fails on 59 of 2000 games; lower family for M=4,6,8 and h=1,2,3).
+
+## Independent replay of the pair-axis family (Claude, 2027-01-01)
+
+Status: COMPUTATIONALLY VERIFIED on a finite sample; no failure found. A separate standard-library script (not kept in the repository) used unit costs and cross-class pair queries, and computed exact minimal fixed schedules by exhaustive search. On 228 cases the minimum equaled the sum of `r_i + r_j - 1` over cross-class pairs: M=2 with residuals up to 6, M=3 up to 4 and M=4 up to 2, with distinct and merged outputs. With distinct outputs the exact adaptive value was `T - 1` in every case. The sandwich `max_P G_P <= rho_adaptive <= F <= sum_P G_P` was not tested here.
