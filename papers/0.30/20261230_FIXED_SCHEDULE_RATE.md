@@ -84,3 +84,17 @@ The verifier enumerates rational polyhedral vertices for F and separately enumer
 ## Independent replay of Theorems 1 and 2 (Claude, 2027-01-01)
 
 Status: COMPUTATIONALLY VERIFIED on a finite sample; no failure found. A separate script (scipy HiGHS LP over the same breakpoint choices, own integer reachability search, not kept in the repository) tested `F - C_sum <= F_int <= F + C_sum` on 400 random games with M<=4, 2 or 3 questions, 2 to 5 replies, hit entries up to 9 and residuals up to 11; `(F_int - F)/C_sum` ranged over [-0.75, 0.445]. The GPT verifier above was also rerun and passed. Reading the rounding proof found no gap. This is not a human review.
+
+## Addendum: truthful observations with a metric noise cost (2027-01-01)
+
+Status: CONJECTURE pending independent review (the argument below is short and complete as far as its author can tell, but this run does not promote general statements to PROVED); finite instances COMPUTATIONALLY VERIFIED. Novelty unchecked.
+
+Restriction of the model: hypothesis i has a true reply x_i(q) to question q, and reply a adds d_q(x_i(q),a) hits to i, where d_q is a nonnegative integer symmetric function with d_q(x,x)=0 and the triangle inequality. The discrete metric gives ordinary changing adversarial errors. Every open pair is assumed separable.
+
+**Claim.** `F_int(r) <= M * A(r)`, where M is the number of live hypotheses. With the discrete metric and unrestricted reply alphabets this order is best possible, so the worst adaptivity gap in this model is Theta(M). It does not bound the general elimination model, where the order between M and M^2 remains open.
+
+Argument. Fix an optimal adaptive strategy. For each i, answer every question by x_i(q) and let S_i be the multiset of questions asked. Hypothesis i receives no hit, so the game closes only after every j with another label has `sum_{S_i} d_q(x_j,x_i) >= r_j`. Play the union of all S_i (with multiplicity) as a fixed schedule; its cost is at most M A(r). For any replies a and any pair with different labels, symmetry and the triangle inequality give total hits on i plus total hits on j at least `sum_{S_i} d_q(x_i,x_j) + sum_{S_j} d_q(x_i,x_j) >= r_j + r_i`. Hence i and j cannot both survive.
+
+Lower family (discrete metric). Take hypotheses (k,b), k<m, b in {0,1}, M=2m, all residuals h. One m-ary question returns k. Question b_t returns b on address t and 0 elsewhere. Adaptively, ask the address question 2h-1 times, after which at most one address is alive, then its b_k at most 2h-1 times: A<=4h-2. A fixed schedule needs 2h-1 copies of every b_t, because against the pair (t,0),(t,1) every other question can be answered without hitting either. So F_int >= m(2h-1) and `F_int/A >= M/4`. With two-valued questions only, replacing the address question by ceil(log2 m) address bits gives the weaker Omega(M/log M).
+
+Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_gap.py` (2000 random metric games, exact adaptive values and exact survivor sets; without symmetry and the triangle inequality the union schedule fails on 59 of 2000 games; lower family for M=4,6,8 and h=1,2,3).
