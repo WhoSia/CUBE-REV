@@ -2,7 +2,7 @@
 
 Hypothesis i answers query q with x[q][i]; reply a adds d[q][x[q][i]][a] hits to i.
 S_i is the query multiset met by an optimal adaptive strategy when every reply is x_i.
-The claim is that the union of all S_i closes the game under every reply word.
+The claim is that the multiset sum of all S_i closes the game under every reply word.
 """
 from functools import lru_cache
 from itertools import combinations
@@ -76,6 +76,27 @@ def random_game(rng, metric):
     return (x, d, cost, r, labels) if ok else None
 
 
+def counterexamples():
+    """Negative controls: each removed assumption makes the schedule fail."""
+    def schedule(x, d, r, labels):
+        paths = solve(x, d, [1] * len(x), r, labels)[1]
+        return [q for p in paths for q in p], paths
+    # (i) maximum instead of multiset sum: two copies close, one copy does not.
+    d = [[[0, 1, 2], [1, 0, 1], [2, 1, 0]]]
+    s, paths = schedule([[0, 2]], d, (2, 2), (0, 1))
+    assert closes([[0, 2]], d, s, (2, 2), (0, 1)) and len(s) == 2
+    assert not closes([[0, 2]], d, [0], (2, 2), (0, 1))
+    # (ii) asymmetric d.
+    d = [[[0, 3, 1], [3, 0, 1], [2, 1, 0]]]
+    s, _ = schedule([[0, 1]], d, (3, 3), (0, 1))
+    assert not closes([[0, 1]], d, s, (3, 3), (0, 1))
+    # (iii) triangle inequality violated: d(0,1)=3 > d(0,2)+d(2,1)=2.
+    d = [[[0, 3, 1], [3, 0, 1], [1, 1, 0]]]
+    s, _ = schedule([[0, 1]], d, (3, 3), (0, 1))
+    assert not closes([[0, 1]], d, s, (3, 3), (0, 1))
+    print("COUNTEREXAMPLES maximum asymmetric triangle: PASS (each breaks the union schedule)")
+
+
 def main():
     rng = Random(20270101)
     done = 0
@@ -115,6 +136,7 @@ def main():
             short = [0] * 20 + [1] * (2 * h - 2) + [q for q in range(2, m + 1) for _ in range(20)]
             assert not closes(x, d, short, r, labels)
             print(f"family m={m} M={2 * m} h={h} A={A} private_lower={m * (2 * h - 1)}")
+    counterexamples()
     print(f"PASS metric_games={done} nonmetric_control_failures={failures}/{tried}")
 
 
