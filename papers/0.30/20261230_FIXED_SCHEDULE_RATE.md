@@ -138,7 +138,7 @@ Every open pair is separable (`B_k` separates `(k,0),(k,1)`; `A` has distance `h
 
 - The addendum's family is the case `D = 1`; its recorded analysis (`A <= 4h-2`, `F_int >= m(2h-1)`, giving `M/4`) is loose. In the checked cases (`m <= 4`, `h <= 3`) the same family takes `A = 3h-1` and `F_int = (m+1)(2h-1)`, ratio tending to `(M+2)/3`; those two formulas are computed, not proved here.
 - Scaling the address distance to `h` costs nothing adaptively (one address query already kills every wrong address) but is forced inside every fixed schedule, which is what raises the constant from about `M/3` (or the recorded `M/4`) to `M/2`.
-- Any universal constant `c` with `F_int(r) <= c M A(r)` must satisfy `c >= 1/2`. The recorded upper bound `M * A` therefore sits within a factor 2 of this family. **OPEN:** whether `F_int <= (M/2) A` holds for even `M`; an exploratory random search over small metric games (not kept) found no ratio above `M/2` for `M = 2, 4` (worst `1`, `2`), and `5/3` for `M = 3`.
+- Any universal constant `c` with `F_int(r) <= c M A(r)` must satisfy `c >= 1/2`. The recorded upper bound `M * A` therefore sits within a factor 2 of this family. **OPEN:** whether `F_int <= (M/2) A` holds for even `M`; an exploratory random search over small metric games (not kept) found no ratio above `M/2` for `M = 2, 4` (worst `1`, `2`; the `M = 2` value is wrong, see the correction at the end), and `5/3` for `M = 3`.
 - `M/2` is not a universal bound for odd `M`: the 3-hypothesis metric game in `metric_gap_sharp.py` (residuals `(1,1,3)`, two queries) has `A = 3` and `F_int = 5`, ratio `5/3 > 3/2`.
 - Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_gap_sharp.py`, receipt `metric_gap_sharp_receipt.txt` (`m = 2..4`, `h = 1..3` at `D = h`; `D = 1` controls; `m = 1` edge; the `M = 3` probe). A separate re-implementation (not kept in the repository) recomputed `A` by value iteration and `F_int` by exhaustive schedule and reply-word enumeration and reproduced every listed value. This is not a human review.
 
@@ -159,7 +159,7 @@ All games satisfy the addendum's assumptions (A1)-(A4) (truthful answers, intege
 
 - Exhaustive enumeration of two-query games for `M=3` (pseudometrics on 3 points with distances `<= hmax`, residuals `<= rmax`, unit or split cost tuples with parts `<= 4`, gcd 1): `hmax=2..3, rmax=3` best `5/3`; `hmax=2..3, rmax=5` best `9/5`. Hill climbing up to `rmax=9` reaches `17/9` (the family above).
 - Random and hill-climb search for `M=4` (residuals `<= 6`) reached `35/13`; for `M=5` (residuals `<= 5`) reached `3` at `(4,1,4,1,1)`. These are lower bounds found by search; no completeness is claimed beyond the stated ranges. The ratio is NOT shown bounded by `M-1`: the cited upper bound is still `F_int <= M*A` from the addendum (ratio `<= M`). Whether `sup F_int/A = M-1` is OPEN.
-- In the exhaustive `M=3` range no game above `2` appears; for `M=2` the ratio is `1`.
+- In the exhaustive `M=3` range no game above `2` appears; an earlier statement here that the `M=2` ratio is `1` is REFUTED (see below).
 
 ### Lean formalisation (`formal/030/MetricNoiseGap.lean`)
 
@@ -168,3 +168,13 @@ The file is self-contained (no imports). It defines hypotheses `(k,b) : Fin m x 
 Checking note: the file was compiled locally with Lean 4.19.0 (`lake env lean MetricNoiseGap.lean` with the `#print axioms` lines at the end); the repository toolchain is 4.34.1 and its binary could not start on the machine that ran this, so the file avoids 4.34-only lemmas. No CI workflow builds `formal/030`.
 
 Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_odd_search.py`, receipt `metric_odd_search_receipt.txt` (9 games). An independent re-implementation (not kept in the repository) reproduced every listed value.
+
+## Correction: two hypotheses already have a ratio above 1 (2027-01-02)
+
+Status: REFUTED for "the ratio is 1 when `M=2`", and therefore for `sup F_int/A = M-1` at `M=2`; exact finite computations (COMPUTATIONALLY VERIFIED). Novelty unchecked. Random search over small games had missed these instances.
+
+Take two hypotheses with true answers `0` and `1` to every query, so each reply to query `q` adds `d_q` hits to exactly one of them. This satisfies (A1)-(A4). With residuals `(3,4)` and three queries `(d, cost) = (1,1), (2,2), (3,3)`, the adaptive value is `A=5` and the cheapest fixed schedule costs `F=6`.
+
+The family with residuals `(k+1, 2k)` and `(d, cost)` equal to `(1,1), (k,k), (2k-1,2k-1)` has `A=2k+1` and `F=3k` for every `k=2..40` (computed, not proved). If the formulas hold for all `k`, the ratio tends to `3/2` (CONJECTURE). The proved upper bound `F_int <= M*A` gives `2` here, so `sup F_int/A` for `M=2` lies between the computed values (up to `40` in `k`: `120/81`) and `2`; its exact value is OPEN. No conclusion for `M>=3` follows.
+
+Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_two_point.py`, receipt `metric_two_point_receipt.txt`. The script checks `k=2..4` a second way, by enumerating every reply word.

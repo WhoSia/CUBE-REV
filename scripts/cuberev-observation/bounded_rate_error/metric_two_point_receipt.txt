@@ -1,0 +1,10 @@
+k=2 residuals=(3,4) A=5 F=6 ratio=1.200000
+k=3 residuals=(4,6) A=7 F=9 ratio=1.285714
+k=4 residuals=(5,8) A=9 F=12 ratio=1.333333
+k=10 residuals=(11,20) A=21 F=30 ratio=1.428571
+k=20 residuals=(21,40) A=41 F=60 ratio=1.463415
+k=40 residuals=(41,80) A=81 F=120 ratio=1.481481
+family A=2k+1 F=3k verified for k=2..40; brute force agrees for k=2..4
+control without d=2: A=F=6
+control without d=3: A=F=6
+k=12 instance A=25 F=36
