@@ -110,3 +110,34 @@ Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_gap.py` (
 ## Independent replay of the pair-axis family (Claude, 2027-01-01)
 
 Status: COMPUTATIONALLY VERIFIED on a finite sample; no failure found. A separate standard-library script (not kept in the repository) used unit costs and cross-class pair queries, and computed exact minimal fixed schedules by exhaustive search. On 228 cases the minimum equaled the sum of `r_i + r_j - 1` over cross-class pairs: M=2 with residuals up to 6, M=3 up to 4 and M=4 up to 2, with distinct and merged outputs. With distinct outputs the exact adaptive value was `T - 1` in every case. The sandwich `max_P G_P <= rho_adaptive <= F <= sum_P G_P` was not tested here.
+
+## Sharpened lower bound for the metric-noise gap (2027-01-02)
+
+Status: PROVED in this section (short written proofs, no independent review, not in Lean); finite instances COMPUTATIONALLY VERIFIED by `metric_gap_sharp.py`. Novelty unchecked. This refines the addendum's lower family from `M/4` to a limit `M/2`; the upper bound `M * A` is not improved.
+
+### Scaled-distance family S(m, h)
+
+For `m >= 2` and `h >= 1` there are `M = 2m` hypotheses `(k, b)`, `k = 0..m-1`, `b in {0,1}`, all with residual `r = h`, and unit-cost queries of two kinds:
+
+- `A` (address): replies `0..m-1`, true answer `x_(k,b)(A) = k`, and `d_A(a,z) = h` for `a != z`, `d_A(a,a) = 0`. This is the discrete metric scaled by `h`; it is an integer metric (symmetric, `d(x,x)=0`, and `h <= 2h`).
+- `B_t` for each `t = 0..m-1`: replies `{0,1}`, true answer `b` when `k = t` and `0` otherwise, unit discrete metric.
+
+Every open pair is separable (`B_k` separates `(k,0),(k,1)`; `A` has distance `h` between addresses), and the addendum's assumptions (A1) to (A4) hold. Compared with the earlier family only the address distance changes from `1` to `h`.
+
+**Theorem.** For `m >= 2` and `h >= 1`: `A(r) = 2h` and `F_int(r) = 1 + m(2h-1)`. Hence `F_int(r)/A(r) = m - (m-1)/(2h)`, which tends to `m = M/2` as `h` tends to infinity.
+
+*Adaptive upper.* Ask `A` once; reply `a` gives `h` hits to every hypothesis with `k != a`, killing them, so only `(a,0),(a,1)` remain at residual `h`. Ask `B_a` `2h-1` times; each reply `1` hits `(a,0)` and each reply `0` hits `(a,1)`, so one takes at least `h` hits and dies. Cost `1 + (2h-1) = 2h`.
+
+*Adaptive lower.* Against any strategy of cost `<= 2h-1` answer `A` by `0`, every `B_t` (`t != 0`) by `0`, and `B_0` by `0,1,0,1,...` (after `n` copies of `B_0` the replies `1` and `0` number `floor(n/2)` and `ceil(n/2)`). Hypothesis `(0,0)` takes `floor(n/2) <= h-1` hits from `B_0` and no hit elsewhere, so it stays alive. If some query other than `B_0` occurred then `n <= 2h-2` and `(0,1)` takes `ceil(n/2) <= h-1` hits and stays alive; if all queries were `B_0` then `n <= 2h-1` and both `(0,0)` and `(1,0)` (`floor(n/2) <= h-1` hits each) stay alive. So no strategy of cost `<= 2h-1` closes.
+
+*Fixed lower.* For each `t`, every query other than `B_t` gives `(t,0)` and `(t,1)` identical hits (`A`: same true answer `t`; `B_s`, `s != t`: same true answer `0`). If a fixed schedule has `n_t <= 2h-2` copies of `B_t`, answer `A` by `t`, each `B_s` (`s != t`) by `0`, and the `B_t` copies `0,1,0,1,...`; then `(t,0),(t,1)` take at most `h-1` hits each and stay alive. So `n_t >= 2h-1` for every `t`. Also `n_A >= 1`: without `A`, answering every `B_t` by `0` leaves all `m` hypotheses `(k,0)` alive (`m >= 2`). Thus `F_int >= 1 + m(2h-1)`.
+
+*Fixed upper.* Take one copy of `A` and `2h-1` copies of every `B_t`. After `A` replies `a`, only `(a,0),(a,1)` survive. Let `W` be the number of `1` replies among all `B` copies and `c` the number of `1` replies among the `2h-1` copies of `B_a`. Then `(a,0)` has `W` hits and `(a,1)` has `W + 2h - 1 - 2c` hits. If `W >= h` the first is dead; if `W <= h-1` then `c <= h-1` and the second has at least `2h-1-c >= h` hits. So at most one survives under every reply word, at cost `1 + m(2h-1)`.
+
+### What changes and what stays open
+
+- The addendum's family is the case `D = 1`; its recorded analysis (`A <= 4h-2`, `F_int >= m(2h-1)`, giving `M/4`) is loose. In the checked cases (`m <= 4`, `h <= 3`) the same family takes `A = 3h-1` and `F_int = (m+1)(2h-1)`, ratio tending to `(M+2)/3`; those two formulas are computed, not proved here.
+- Scaling the address distance to `h` costs nothing adaptively (one address query already kills every wrong address) but is forced inside every fixed schedule, which is what raises the constant from about `M/3` (or the recorded `M/4`) to `M/2`.
+- Any universal constant `c` with `F_int(r) <= c M A(r)` must satisfy `c >= 1/2`. The recorded upper bound `M * A` therefore sits within a factor 2 of this family. **OPEN:** whether `F_int <= (M/2) A` holds for even `M`; an exploratory random search over small metric games (not kept) found no ratio above `M/2` for `M = 2, 4` (worst `1`, `2`), and `5/3` for `M = 3`.
+- `M/2` is not a universal bound for odd `M`: the 3-hypothesis metric game in `metric_gap_sharp.py` (residuals `(1,1,3)`, two queries) has `A = 3` and `F_int = 5`, ratio `5/3 > 3/2`.
+- Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_gap_sharp.py`, receipt `metric_gap_sharp_receipt.txt` (`m = 2..4`, `h = 1..3` at `D = h`; `D = 1` controls; `m = 1` edge; the `M = 3` probe). A separate re-implementation (not kept in the repository) recomputed `A` by value iteration and `F_int` by exhaustive schedule and reply-word enumeration and reproduced every listed value. This is not a human review.
