@@ -7,4 +7,5 @@ family m=3 M=6 h=3 A=8 private_lower=15
 family m=4 M=8 h=1 A=2 private_lower=4
 family m=4 M=8 h=2 A=5 private_lower=12
 family m=4 M=8 h=3 A=8 private_lower=20
+COUNTEREXAMPLES maximum asymmetric triangle: PASS (each breaks the union schedule)
 PASS metric_games=2000 nonmetric_control_failures=59/2000
