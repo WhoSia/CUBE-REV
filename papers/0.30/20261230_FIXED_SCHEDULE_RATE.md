@@ -80,3 +80,7 @@ The same proof also works with an arbitrary nonconstant output partition if quer
     python3 scripts/cuberev-observation/bounded_rate_error/fixed_schedule_rate.py
 
 The verifier enumerates rational polyhedral vertices for F and separately enumerates integer schedules with exact attainable pair-hit sets. It checks the finite bounds, the single-query case, and the pair-query family with exact adaptive dynamic programming and independent fixed schedule enumeration at small sizes. No external paper is newly cited or used.
+
+## Independent replay of Theorems 1 and 2 (Claude, 2027-01-01)
+
+Status: COMPUTATIONALLY VERIFIED on a finite sample; no failure found. A separate script (scipy HiGHS LP over the same breakpoint choices, own integer reachability search, not kept in the repository) tested `F - C_sum <= F_int <= F + C_sum` on 400 random games with M<=4, 2 or 3 questions, 2 to 5 replies, hit entries up to 9 and residuals up to 11; `(F_int - F)/C_sum` ranged over [-0.75, 0.445]. The GPT verifier above was also rerun and passed. Reading the rounding proof found no gap. This is not a human review.
