@@ -141,3 +141,30 @@ Every open pair is separable (`B_k` separates `(k,0),(k,1)`; `A` has distance `h
 - Any universal constant `c` with `F_int(r) <= c M A(r)` must satisfy `c >= 1/2`. The recorded upper bound `M * A` therefore sits within a factor 2 of this family. **OPEN:** whether `F_int <= (M/2) A` holds for even `M`; an exploratory random search over small metric games (not kept) found no ratio above `M/2` for `M = 2, 4` (worst `1`, `2`), and `5/3` for `M = 3`.
 - `M/2` is not a universal bound for odd `M`: the 3-hypothesis metric game in `metric_gap_sharp.py` (residuals `(1,1,3)`, two queries) has `A = 3` and `F_int = 5`, ratio `5/3 > 3/2`.
 - Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_gap_sharp.py`, receipt `metric_gap_sharp_receipt.txt` (`m = 2..4`, `h = 1..3` at `D = h`; `D = 1` controls; `m = 1` edge; the `M = 3` probe). A separate re-implementation (not kept in the repository) recomputed `A` by value iteration and `F_int` by exhaustive schedule and reply-word enumeration and reproduced every listed value. This is not a human review.
+
+## Odd-M worst ratios for the metric-noise gap and a Lean proof of S(m,h) (2027-01-02)
+
+Status: the `S(m,h)` theorem of the previous section is formalised in Lean (`formal/030/MetricNoiseGap.lean`, no Mathlib, axioms `propext`, `Classical.choice`, `Quot.sound`, no `sorry` or `native_decide`). The ratio counterexamples below are exact finite computations (COMPUTATIONALLY VERIFIED); the search summaries are computational evidence, not upper-bound proofs. Novelty unchecked.
+
+### Finite counterexamples to every proposed upper bound on F_int / A
+
+All games satisfy the addendum's assumptions (A1)-(A4) (truthful answers, integer pseudometric `d_q`, residuals `r`, dead at hits `>= r`). Each line lists `M`, residuals `r`, queries as `(cost: reply hit vectors)`, then the exact adaptive value `A` and exact minimum fixed cost `F` from `metric_odd_search.py`.
+
+- `M=3` probe `r=(1,1,3)` (previous section): `A=3`, `F=5`, ratio `5/3`. It is not the maximum for `M=3`: `r=(5,4,1)`, `q1=(2: 001, 110)`, `q2=(1: 010, 101)` gives `A=10`, `F=18`, ratio `9/5`. With `r=(a,a-1,1)` the same two queries give `A=2a`, `F=4a-2`, ratio `2-1/a -> 2 = M-1` (`a=9`: `34/18 = 17/9`).
+- `M=4` (so `M/2 = 2` fails, answering the previous section's question on even `M`): `r=(6,1,1,6)`, `q1=(1: 0101, 1010)`, `q2=(4: 0200, 1111, 2022)`, `q3=(2: 0010, 1101)`, `q4=(2: 0100, 1011)` gives `A=13`, `F=35`, ratio `35/13 ≈ 2.692 > 2`. Also `r=(3,1,4,2)` gives `A=11`, `F=25`, ratio `25/11`.
+- `M=5` (so `(M+2)/3 = 7/3` fails): `r=(3,1,1,3,1)`, `q1=(1: 01210, 10101, 21012)`, `q2=(2: 01000, 10111)`, `q3=(2: 00001, 11110)` gives `A=7`, `F=17`, ratio `17/7 ≈ 2.429 > 7/3`. Also `r=(4,1,4,1,1)` gives `A=13`, `F=39`, ratio `3 = ceil(M/2)`.
+- Isolate family `I(M,a)`: hypotheses `0..M-1`, unit-cost queries `q_j` (`j=1..M-1`) with replies `e_j` and `1-e_j` (unit discrete metric), residuals `r=(a,1,...,1)`. Then `A=a+M-2`, `F=(M-1)a` (computed: `I(3,5): A=6, F=10`; `I(4,5): A=7, F=15`; `I(4,9): A=11, F=27`; `I(5,10): A=13, F=40`). The ratio `(M-1)a/(a+M-2)` tends to `M-1` as `a` grows, so `I(4,5)` gives `15/7 > 2 = M/2` and `I(5,10)` gives `40/13 ≈ 3.077 > 3 = ceil(M/2)`. No bound below `M-1` can hold asymptotically.
+
+### What the search does and does not show
+
+- Exhaustive enumeration of two-query games for `M=3` (pseudometrics on 3 points with distances `<= hmax`, residuals `<= rmax`, unit or split cost tuples with parts `<= 4`, gcd 1): `hmax=2..3, rmax=3` best `5/3`; `hmax=2..3, rmax=5` best `9/5`. Hill climbing up to `rmax=9` reaches `17/9` (the family above).
+- Random and hill-climb search for `M=4` (residuals `<= 6`) reached `35/13`; for `M=5` (residuals `<= 5`) reached `3` at `(4,1,4,1,1)`. These are lower bounds found by search; no completeness is claimed beyond the stated ranges. The ratio is NOT shown bounded by `M-1`: the cited upper bound is still `F_int <= M*A` from the addendum (ratio `<= M`). Whether `sup F_int/A = M-1` is OPEN.
+- In the exhaustive `M=3` range no game above `2` appears; for `M=2` the ratio is `1`.
+
+### Lean formalisation (`formal/030/MetricNoiseGap.lean`)
+
+The file is self-contained (no imports). It defines hypotheses `(k,b) : Fin m x Bool`, queries `A` and `B_t` as score functions, the winning predicate `Win`, invariant sets `S1`, `S2` and the potential `V` (`r(z0,false)+r(z0,true)-1` on type I, minus `deficit` on type II), and proves the adversary step `step_exists`, the potential bound `win_le_V` and `not_win_allH : not Win m h (allH m h) (2h-1)`; with `win_allH : Win m h (allH m h) (2h)` this gives `A = 2h`. For fixed schedules it defines `Hits` and `FixedCloses`, proves `fixed_upper` (one `A` plus `2h-1` copies of every `B_t` close the game) and `fixed_lower : FixedCloses h nA nB -> 1 + m(2h-1) <= nA + sumF nB`; `metric_noise_gap` collects all four statements. Axioms of `metric_noise_gap`: `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no `native_decide`.
+
+Checking note: the file was compiled locally with Lean 4.19.0 (`lake env lean MetricNoiseGap.lean` with the `#print axioms` lines at the end); the repository toolchain is 4.34.1 and its binary could not start on the machine that ran this, so the file avoids 4.34-only lemmas. No CI workflow builds `formal/030`.
+
+Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_odd_search.py`, receipt `metric_odd_search_receipt.txt` (9 games). An independent re-implementation (not kept in the repository) reproduced every listed value.
