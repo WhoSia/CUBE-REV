@@ -398,3 +398,6 @@ pub fn run() -> String {
     out.push_str(&format!(
         "raw_conditional_controls={controls} raw_candidate_occurrences={raw_states}\n"
     ));
+    out.push_str("PASS: exact two-block incidence aggregation\n");
+    out
+}
