@@ -138,3 +138,66 @@ def fixed_raw_words(Q, a, b, cap):
     return best
 
 
+# ---------------------------------------------------------- multi-symbol check
+
+def check_metric_replies(replies):
+    """Validate that the reply hit vectors come from an integer pseudometric.
+
+    Replies are hit pairs (u, v) on hypotheses 0 and 1.  The sup pseudometric
+    d(p, q) = max(|u_p-u_q|, |v_p-v_q|) is a metric; hypothesis i answers by the
+    unique zero-hit reply x_i, and d(x_i, a) must equal the hit of a on i.
+    """
+    k = len(replies)
+    D = [[max(abs(replies[p][0] - replies[q][0]), abs(replies[p][1] - replies[q][1]))
+          for q in range(k)] for p in range(k)]
+    for p in range(k):
+        for q in range(k):
+            assert D[p][q] == D[q][p]
+            assert all(D[p][q] <= D[p][m] + D[m][q] for m in range(k))
+        assert D[p][p] == 0
+    x = [next(a for a in range(k) if replies[a][i] == 0) for i in (0, 1)]
+    assert x[0] != x[1]
+    for i in (0, 1):
+        assert all(D[x[i]][a] == replies[a][i] for a in range(k))
+    return D, x
+
+
+def adaptive_general(queries, a, b):
+    V = [[0] * (b + 1) for _ in range(a + 1)]
+    for i in range(1, a + 1):
+        for j in range(1, b + 1):
+            best = 10 ** 9
+            for c, vecs in queries:
+                w = max(V[max(0, i - u)][max(0, j - v)] for u, v in vecs)
+                best = min(best, c + w)
+            V[i][j] = best
+    return V[a][b]
+
+
+def fixed_general_words(queries, a, b, cap):
+    """Exact minimum cost closing multiset with cost <= cap, raw reply enumeration."""
+    best = [None]
+
+    def ok(mult):
+        for choices in product(*[queries[q][1] for q in mult]):
+            h0 = sum(v[0] for v in choices)
+            h1 = sum(v[1] for v in choices)
+            if h0 < a and h1 < b:
+                return False
+        return True
+
+    def rec(i, spent, mult):
+        if i == len(queries):
+            if spent and (best[0] is None or spent < best[0]) and ok(mult):
+                best[0] = spent
+            return
+        c = queries[i][0]
+        k = 0
+        while spent + k * c <= cap:
+            rec(i + 1, spent + k * c, mult + [i] * k)
+            k += 1
+
+    rec(0, 0, [])
+    return best[0]
+
+
