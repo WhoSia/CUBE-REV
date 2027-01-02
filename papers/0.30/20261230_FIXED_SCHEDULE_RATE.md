@@ -205,3 +205,29 @@ Consequences, with the same statuses as above:
 - OPEN: whether `sup F_int/A = M` for `M>=3`.
 
 Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_line_point.py`, receipt `metric_line_point_receipt.txt`. The script also enumerates every reply word for `n=2..7`.
+
+## Written proof of the two-hypothesis family: A = 2k+1 and F_int = 3k for every k >= 2 (2027-01-02)
+
+Status: PROVED in this section (written proof, no independent review and no Lean); finite instances COMPUTATIONALLY VERIFIED by `metric_two_point_proof.py`. This upgrades the previous section's computation for `k = 2..40` to a theorem for every integer `k >= 2`, so `sup_{M=2} F_int/A >= 3/2` rigorously. The supremum itself is `2`, reached by the three-point line-metric family of the section above (ratio `2 - 2/n`, computed for `n = 2..40`, its all-`n` argument pending review) against the addendum's upper bound `F_int <= M * A`, i.e. `2 A` at `M = 2`. Whether two-reply `M = 2` games stay at or below `3/2` is not proved; the family here attains `3/2` in the limit with two replies and cost equal to distance. Novelty unchecked.
+
+### Setting and statement
+
+Two hypotheses whose true answer to every query is `0` (hypothesis 1) respectively `1` (hypothesis 2). Each query `q` is the two-point integer metric `d_q(0,1) = D_q >= 1` with cost `c_q > 0`, so reply `0` adds `D_q` hits to hypothesis 2 and reply `1` adds `D_q` hits to hypothesis 1. Assumptions (A1)-(A4) hold and every query separates the pair because `D_q >= 1`.
+
+**Theorem.** For every integer `k >= 2` take residuals `(a,b) = (k+1, 2k)` and the three queries `(D,c) = (1,1), (k,k), (2k-1, 2k-1)`. Then `A = 2k+1` and `F_int = 3k`. Hence `F_int/A = 3k/(2k+1) = 3/2 - 3/(2(2k+1))`, which increases to `3/2`, and `sup_{M=2} F_int/A >= 3/2`.
+
+### Adaptive upper bound: A <= 2k+1
+
+Ask `(1,1)`. If its reply hits hypothesis 2 the residual is `(k+1, 2k-1)`; ask `(2k-1, 2k-1)` once: a reply hitting hypothesis 2 brings its hits to `2k` (dead), and a reply hitting hypothesis 1 brings its hits to `2k-1 >= k+1` (dead because `k >= 2`). Total cost `1 + (2k-1) = 2k`. If instead the first reply hits hypothesis 1 the residual is `(k, 2k)`; ask `(k,k)`: a hit on hypothesis 1 kills it at total cost `1+k`; a hit on hypothesis 2 leaves residual `(k,k)`, and a second `(k,k)` query adds `k` hits to one of the two hypotheses, killing it. Total cost at most `1 + k + k = 2k+1`.
+
+### Adaptive lower bound: A >= 2k+1
+
+Every reply adds exactly its cost in hits (`c_q = D_q`) to exactly one hypothesis, so cumulative hits `h_1, h_2` satisfy `h_1 + h_2 = (total cost spent)` at all times. The game is closed iff `h_1 >= k+1` or `h_2 >= 2k`.
+
+Adversary rule: on a query of distance `D`, put its `D` hits on hypothesis 1 if `h_1 + D <= k`, and on hypothesis 2 otherwise.
+
+Lemma: under this rule `h_1 <= k` and `h_2 <= 2k-1` hold after every prefix whose total cost is at most `2k`.
+
+Proof: `h_1 <= k` holds by construction. Suppose the rule puts `D` on hypothesis 2, so `h_1 + D >= k+1`, and assume for contradiction `h_2 + D >= 2k`. The total cost after this query is `h_1 + h_2 + D <= 2k`, so `h_1 = 0` and `h_2 + D = 2k`. Because `h_1 = 0`, every earlier query was placed on hypothesis 2, hence by the rule every earlier query had distance `D' >= k+1` (a query with `D' <= k` would have been placed on hypothesis 1 while `h_1 = 0`). If an earlier query exists then `h_2 >= k+1`, so `D = 2k - h_2 <= k-1`, contradicting `h_1 + D >= k+1`. If none exists then `h_2 = 0` and `D = 2k`, impossible because `D <= 2k-1`. End of proof.
+
+Both hypotheses therefore stay alive through every play of total cost at most `2k`, so `A >= 2k+1`; with the strategy above, `A = 2k+1`.
