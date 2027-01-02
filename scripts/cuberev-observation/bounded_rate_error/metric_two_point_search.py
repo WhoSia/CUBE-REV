@@ -271,3 +271,69 @@ def sweep_exhaustive():
          f"{len(list(combinations(mtypes, 3)))} games): max ratio {best4} ({float(best4):.4f})")
 
 
+def sweep_random(rng):
+    # (5) seeded random two-reply games
+    best5 = Fraction(1)
+    rec5 = 0
+    for _ in range(4000):
+        nq = rng.randint(2, 5)
+        pool = []
+        while len(pool) < nq:
+            q = (rng.randint(1, 16), rng.randint(1, 16))
+            if q not in pool:
+                pool.append(q)
+        Q = tuple(sorted(pool))
+        a = rng.randint(2, 14)
+        b = rng.randint(a, 14)
+        V = adap_table(Q, a, b)
+        A = V[a][b]
+        if A >= INF or A <= 0:
+            continue
+        u = ub_two_reply(Q, a, b)
+        if Fraction(u, A) <= best5:
+            continue
+        F = fixed_two_reply(Q, a, b, u)
+        r = Fraction(F, A)
+        if r > best5:
+            best5 = r
+            rec5 += 1
+            emit(f"  record [rand2] Q={Q} r=({a},{b}) A={A} F={F} ratio={r}")
+    assert best5 <= Fraction(3, 2)
+    emit(f"(5) random two-reply 4000 games (d,c<=16, residuals<=14): "
+         f"max ratio {best5} ({float(best5):.4f})")
+
+
+    # (6) seeded random multi-symbol games, D<=3, one extra vector at most
+    mtypes2 = multi_types([1, 2, 3], [1, 2, 3, 4], 1)
+    best6 = Fraction(1)
+    rec6 = 0
+    for _ in range(800):
+        nq = rng.randint(2, 3)
+        qs = []
+        while len(qs) < nq:
+            t = rng.choice(mtypes2)
+            if t not in qs:
+                qs.append(t)
+        qs = tuple(qs)
+        a = rng.randint(2, 8)
+        b = rng.randint(a, 8)
+        V = adaptive_general(qs, a, b)
+        A = V[a][b]
+        if A >= INF or A <= 0:
+            continue
+        u = ub_general(qs, a, b)
+        if Fraction(u, A) <= best6:
+            continue
+        F = fixed_general(qs, a, b)
+        if F >= INF:
+            continue
+        r = Fraction(F, A)
+        if r > best6:
+            best6 = r
+            rec6 += 1
+            emit(f"  record [randM] qs={qs} r=({a},{b}) A={A} F={F} ratio={r}")
+    assert best6 <= Fraction(3, 2)
+    emit(f"(6) random multi-symbol 800 games (D<=3, c<=4, residuals<=8): "
+         f"max ratio {best6} ({float(best6):.4f})")
+
+
