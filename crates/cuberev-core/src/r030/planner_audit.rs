@@ -98,3 +98,103 @@ pub fn audit() -> String {
     let mut p = [0u8; 11];
     let mut h = [0u64; 6];
     gen(0, 11, &mut h, &mut p, &mut a);
+    let mut total = 0u64;
+    let mut cost = 0u64;
+    let mut out = String::new();
+    for t in 0..=24usize {
+        total += a.hist[t];
+        cost += t as u64 * a.hist[t];
+        if a.hist[t] != 0 {
+            writeln!(out, "depth={} mass={}", t, a.hist[t]).unwrap();
+        }
+    }
+    assert_eq!(total, 980_995_276_800);
+    assert_eq!(a.prefixes, 1362);
+    writeln!(
+        out,
+        "total={} cost={} prefixes={} raw_candidates={} max_prefix_candidates={} policy_nodes={}",
+        total, cost, a.prefixes, a.candidates, a.max_candidates, a.nodes
+    )
+    .unwrap();
+    out
+}
+
+fn skip_ws<R: BufRead>(scan: &mut Scanner<R>) -> Option<u8> {
+    loop {
+        let c = scan.next_byte()?;
+        if !c.is_ascii_whitespace() {
+            return Some(c);
+        }
+    }
+}
+
+fn next_int<R: BufRead>(scan: &mut Scanner<R>) -> Option<i32> {
+    let mut c = skip_ws(scan)?;
+    let mut sign = 1i64;
+    if c == b'-' || c == b'+' {
+        if c == b'-' {
+            sign = -1;
+        }
+        c = scan.next_byte()?;
+    }
+    if !c.is_ascii_digit() {
+        scan.peeked = Some(c);
+        return None;
+    }
+    let mut v: i64 = 0;
+    loop {
+        v = v * 10 + (c - b'0') as i64;
+        match scan.next_byte() {
+            Some(d) if d.is_ascii_digit() => c = d,
+            other => {
+                scan.peeked = other;
+                break;
+            }
+        }
+    }
+    Some((sign * v) as i32)
+}
+
+fn next_char<R: BufRead>(scan: &mut Scanner<R>) -> Option<u8> {
+    skip_ws(scan)
+}
+
+struct Scanner<R: BufRead> {
+    reader: R,
+    peeked: Option<u8>,
+}
+
+impl<R: BufRead> Scanner<R> {
+    fn next_byte(&mut self) -> Option<u8> {
+        if let Some(c) = self.peeked.take() {
+            return Some(c);
+        }
+        let buf = match self.reader.fill_buf() {
+            Ok(b) => b,
+            Err(_) => return None,
+        };
+        if buf.is_empty() {
+            return None;
+        }
+        let c = buf[0];
+        self.reader.consume(1);
+        Some(c)
+    }
+}
+
+pub fn run_cli<R: BufRead>(
+    args: &[String],
+    input: &mut R,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
+    let mut scan = Scanner { reader: input, peeked: None };
+    if args.len() == 1 && args[0] == "--audit" {
+        let _ = out.write_all(audit().as_bytes());
+        return 0;
+    }
+    if args.len() != 1 {
+        let _ = err.write_all(
+            b"Usage: planner --audit OR planner PREFIX (11 colors in URFDLB).\nThen enter a reply color per recommended address, and 0/1 sign after read 14. Addresses are 0..23 in initial coordinates.\n",
+        );
+        return 2;
