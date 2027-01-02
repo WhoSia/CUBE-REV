@@ -194,3 +194,101 @@ impl Search {
         } else if m[1].0 + m[2].0 > r {
             if self.latched {
                 phase = qy as i32;
+            }
+            let mut z = BTreeSet::new();
+            for &j in &al {
+                if dist(&self.code[j], &s.w) != 2
+                    || self.code[j][qy] == s.w[qy]
+                    || !z.insert(self.code[j][qy])
+                {
+                    self.bad = true;
+                }
+            }
+        } else if m[0].0 == self.k && m[self.n - 1].0 == self.k {
+            self.sw += 1;
+            if near || b_sum > self.e % 2 {
+                self.bad = true;
+            }
+            if self.e % 2 == 1 && b_sum == 0 {
+                for &a in &al {
+                    for &b in &al {
+                        if a < b
+                            && dist(&self.code[a], &self.code[b])
+                                <= (self.e - self.err(s, &self.code[a]))
+                                    + (self.e - self.err(s, &self.code[b]))
+                        {
+                            self.bad = true;
+                        }
+                    }
+                }
+                self.memo.insert(key, self.n as i32);
+                return self.n as i32;
+            }
+            for &a in &al {
+                if self.err(s, &self.code[a]) != self.e {
+                    self.bad = true;
+                }
+            }
+            let t = self.zero_tail(s, &al);
+            self.memo.insert(key, t);
+            return t;
+        }
+
+        let mut best = -1_000_000;
+        let keep = s.w[qy];
+        for a in 0..self.q {
+            s.c[qy][a] += 1;
+            if s.c[qy][a] > s.c[qy][s.w[qy] as usize] {
+                s.w[qy] = a as i32;
+            }
+            let v = self.go(s, phase);
+            s.c[qy][a] -= 1;
+            s.w[qy] = keep;
+            if v > -900_000 {
+                best = best.max(v + 1);
+            }
+        }
+        self.memo.insert(key, best);
+        best
+    }
+}
+
+/// Stdout of the reference program and its exit code.
+pub fn run(arg: Option<&str>) -> (String, i32) {
+    let mode = arg.unwrap_or("");
+    let dmin = if mode == "distance2" { 2 } else { 3 };
+    let short_tail = mode == "shorttail";
+    let latched = mode != "reevaluate";
+    let mut g = Mt19937::new(20_261_224);
+    let mut out = String::new();
+    let mut tests = 0i32;
+    let mut tsw = 0i64;
+    let configs: [[usize; 3]; 11] = [
+        [6, 2, 2],
+        [8, 2, 2],
+        [6, 3, 2],
+        [7, 3, 2],
+        [6, 2, 4],
+        [7, 2, 4],
+        [8, 2, 4],
+        [6, 3, 4],
+        [6, 2, 5],
+        [7, 2, 5],
+        [6, 2, 6],
+    ];
+    for cfg in configs {
+        for t in 0..6 {
+            let (n, q, e) = (cfg[0], cfg[1], cfg[2] as i32);
+            let k = e / 2;
+            let big_n = q.pow(n as u32);
+            let mut order: Vec<usize> = (0..big_n).collect();
+            g.shuffle_libstdcxx(&mut order);
+            let cap = if t < 2 {
+                1000
+            } else {
+                3 + (g.next_u32() % 6) as usize
+            };
+            let mut code: Vec<Vec<i32>> = Vec::new();
+            for v in order {
+                let x = word(v, n, q);
+                let ok = code.iter().all(|y| dist(&x, y) >= dmin);
