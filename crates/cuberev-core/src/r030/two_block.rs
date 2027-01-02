@@ -198,3 +198,103 @@ fn incidence_visit(
     m: u32,
     blank: usize,
     t: i32,
+    incidence: &mut BTreeMap<H, BTreeMap<Action, I>>,
+    pairs: &mut [i64; 4],
+) {
+    if j == 12 {
+        let mut b = ((m >> (2 * blank)) & 3) as i32;
+        if b == 1 || b == 2 {
+            if parity != 0 {
+                b = 3 - b;
+            }
+        }
+        *incidence
+            .entry(*h)
+            .or_default()
+            .entry(Action { completed: *k, blank: b })
+            .or_insert(0) += 1;
+        pairs[t as usize] += 1;
+        return;
+    }
+    if j == blank {
+        incidence_visit(j + 1, parity, h, k, m, blank, t, incidence, pairs);
+        return;
+    }
+    let z = (m >> (2 * j)) & 3;
+    for s in 0..2 {
+        if (z >> s) & 1 != 0 {
+            let c = color(j, s);
+            h[c] += 1;
+            if z == 3 {
+                k[c] += 1;
+            }
+            incidence_visit(j + 1, parity ^ s, h, k, m, blank, t, incidence, pairs);
+            h[c] -= 1;
+            if z == 3 {
+                k[c] -= 1;
+            }
+        }
+    }
+}
+
+pub fn run() -> String {
+    let mut prefix: BTreeMap<H, I> = BTreeMap::new();
+    let mut incidence: BTreeMap<H, BTreeMap<Action, I>> = BTreeMap::new();
+    let mut cert = [0i64; 4];
+    let mut pairs = [0i64; 4];
+    let mut prefix_count: I = 0;
+    // All 11-address first-touch prefixes of one solved state; orbit of the fixed prefix.
+    for blank in 0..12 {
+        for s in 0u32..(1 << 12) {
+            if (s >> blank) & 1 == 0 {
+                let mut h: H = [0; 6];
+                for j in 0..12 {
+                    if j != blank {
+                        h[color(j, ((s >> j) & 1) as i32)] += 1;
+                    }
+                }
+                *prefix.entry(h).or_insert(0) += 1;
+                prefix_count += 1;
+            }
+        }
+    }
+    // Every pair (certificate S, first-touch P subset S). Transform P's sides to zero by
+    // even flips, correcting the parity on the unobserved row; its second-block side is
+    // gauge dependent.
+    for m in 0u32..(1u32 << 24) {
+        if m.count_ones() == 17 {
+            let t = classify_mask(m);
+            if t == 0 {
+                continue;
+            }
+            cert[t as usize] += 1;
+            for blank in 0..12 {
+                let mut ok = true;
+                for j in 0..12 {
+                    if j != blank && ((m >> (2 * j)) & 3) == 0 {
+                        ok = false;
+                    }
+                }
+                if !ok {
+                    continue;
+                }
+                let mut h: H = [0; 6];
+                let mut k: H = [0; 6];
+                incidence_visit(
+                    0, 0, &mut h, &mut k, m, blank, t, &mut incidence, &mut pairs,
+                );
+            }
+        }
+    }
+    assert!(prefix_count == 24576);
+    assert!(cert == [0, 4464, 9000, 1200]);
+    let mut best_total = Rat::default();
+    let mut blind_total = Rat::default();
+    let mut one_side_total = Rat::default();
+    let mut classes: I = 0;
+    let mut positive_hist = 0i64;
+    let mut wins = [0i64; 4];
+    let mut ties = 0i64;
+    let mut side_asym = 0i64;
+    let mut checked = [0i32; 4];
+    let mut side_checks = 0i32;
