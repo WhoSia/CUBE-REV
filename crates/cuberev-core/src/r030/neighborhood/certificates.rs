@@ -98,3 +98,51 @@ pub fn certificate(c: &Cube48, mask: u32) -> i32 {
 
 pub fn certs(c: &Cube48) -> Vec<u32> {
     let mut v = Vec::new();
+    let mut a = [0i32; 4];
+    for m in 0..(1u32 << 24) {
+        if m.count_ones() == 17 {
+            let t = certificate(c, m);
+            if t != 0 {
+                v.push(m);
+                a[t as usize] += 1;
+            }
+        }
+    }
+    assert_eq!(a, [0, 4464, 9000, 1200]);
+    v
+}
+
+pub fn verify_corner_pairs(c: &Cube48) {
+    let mut sets: Vec<Vec<HashSet<(u8, u8)>>> =
+        vec![vec![HashSet::new(); 3]; 8];
+    for row in 12..20usize {
+        let ids = [c.rows[row][0], c.rows[row][1], c.rows[row][2]];
+        let p = Pattern::new(c, ids);
+        for k in 0..p.dist.len() {
+            if p.dist[k] == 255 {
+                continue;
+            }
+            let pos = [k / (48 * 48), k / 48 % 48, k % 48];
+            let where_row = (12..20usize)
+                .find(|&r| c.rows[r].contains(&pos[0]))
+                .expect("corner row");
+            let j = where_row - 12;
+            let mut col = [0u8; 3];
+            for i in 0..3usize {
+                let it = c.rows[where_row]
+                    .iter()
+                    .position(|&x| x == pos[i])
+                    .expect("position in row");
+                col[it] = c.colors[ids[i]];
+            }
+            for i in 0..3usize {
+                assert!(sets[j][i].insert((col[(i + 1) % 3], col[(i + 2) % 3])));
+            }
+        }
+    }
+    for r in &sets {
+        for s in r {
+            assert_eq!(s.len(), 24);
+        }
+    }
+}
