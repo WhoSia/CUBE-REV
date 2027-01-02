@@ -176,3 +176,92 @@ fn play(
             if fin > -2 {
                 let al: Vec<W> = ctx
                     .n2(&w0)
+                    .into_iter()
+                    .filter(|c| err_cnt(&cnt, c) <= e)
+                    .collect();
+                if al.is_empty() {
+                    panic!("abort: no live word during latched finish");
+                }
+                if al.len() == 1 {
+                    return finish(&live, &le, &al[0], t, e);
+                }
+                if fin >= 0 {
+                    qy = fin as usize;
+                } else {
+                    for i in 0..24 {
+                        if al[0][i] != al[1][i] {
+                            qy = i;
+                            break;
+                        }
+                    }
+                }
+            } else if full {
+                let v = ctx.n2(&w);
+                let mut al: Vec<W> = Vec::new();
+                let mut nr = false;
+                for c in &v {
+                    if h(c, &w) <= 1 {
+                        nr = true;
+                    }
+                    if err_cnt(&cnt, c) <= e {
+                        al.push(*c);
+                    }
+                }
+                let s1 = nr && m[0].0 + m[1].0 + m[2].0 > r;
+                let s2 = !nr && m[1].0 + m[2].0 > r;
+                if s1 || s2 {
+                    if al.is_empty() {
+                        panic!("abort: no live word at finish");
+                    }
+                    if al.len() == 1 {
+                        return finish(&live, &le, &al[0], t, e);
+                    }
+                    w0 = w;
+                    fin = if s1 { -1 } else { qy as i32 };
+                    if s1 {
+                        for i in 0..24 {
+                            if al[0][i] != al[1][i] {
+                                qy = i;
+                                break;
+                            }
+                        }
+                    }
+                } else if m[0].0 == k && m[23].0 == k {
+                    *sw += 1;
+                    if nr || b > e % 2 {
+                        panic!("abort: switch outside the proved regime");
+                    }
+                    phase = 1;
+                    pos = 0;
+                    w0 = w;
+                    if e % 2 == 1 && b == 0 {
+                        order = (0..24).collect();
+                    } else {
+                        if !tails.contains_key(&w) {
+                            let mut o = Vec::new();
+                            closing(&w, &mut o);
+                            tails.insert(w, o);
+                        }
+                        order = tails.get(&w).unwrap().clone();
+                        *max_tau = (*max_tau).max(order.len() as i64);
+                    }
+                    continue;
+                }
+            }
+        }
+        let mut a = z[qy];
+        let mut okz = false;
+        for i in 0..live.len() {
+            okz |= le[i] + i32::from(live[i][qy] != a) <= e;
+        }
+        if mode == 2 {
+            a = if ctx.rng.next_u32() % 3 != 0 {
+                x[qy]
+            } else {
+                (ctx.rng.next_u32() % 36) as i32
+            };
+            okz = le[0] + i32::from(a != x[qy]) <= e;
+        }
+        if mode == 3 && t > 24 * k - 30 && ctx.rng.next_u32() % 3 != 0 {
+            a = (z[qy] + 6) % 36;
+            okz = le[0] + i32::from(a != x[qy]) <= e;
