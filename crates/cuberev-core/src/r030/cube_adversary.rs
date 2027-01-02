@@ -366,3 +366,94 @@ impl Ctx {
                 } else {
                     lie = alt != a && self.rng.next_u32() % 2 != 0;
                 }
+                if mode == 3 {
+                    alt = (self.rng.next_u32() % 36) as i32;
+                    lie = self.rng.next_u32() % 4 == 0;
+                }
+                if mode == 4 && init[qy] && m[0].0 >= e / 2 - 1 {
+                    alt = (a + 6) % 36;
+                    lie = true;
+                }
+                if mode == 1 && init[qy] && self.rng.next_u32() % 5 == 0 {
+                    alt = (a + 6) % 36;
+                    lie = true;
+                }
+                if lie && alt != a {
+                    a = alt;
+                    spent += 1;
+                }
+            }
+            *cnt[qy].entry(a).or_insert(0) += 1;
+            t += 1;
+            if !init[qy] || *cnt[qy].get(&a).unwrap_or(&0) > *cnt[qy].get(&w[qy]).unwrap_or(&0) {
+                w[qy] = a;
+                init[qy] = true;
+            }
+        }
+    }
+
+    /// The `main` body of `cube_adversary.cpp` (called `margin_main` when the
+    /// file is included by the other two kernels).
+    pub fn protocol(&mut self) -> (String, i32) {
+        let mut out = String::new();
+        let x = self.legal();
+        let v = near(&x, 3);
+        let mut hd: BTreeMap<i32, i32> = BTreeMap::new();
+        let mut mult: BTreeMap<(usize, i32), i32> = BTreeMap::new();
+        for y in &v {
+            let d = h(&x, y);
+            *hd.entry(d).or_insert(0) += 1;
+            if d == 3 {
+                for i in 0..24 {
+                    if x[i] != y[i] {
+                        *mult.entry((i, y[i])).or_insert(0) += 1;
+                    }
+                }
+            }
+        }
+        let mut l = 0;
+        for c in mult.values() {
+            l = l.max(*c);
+        }
+        out.push_str("ball3:");
+        for (k, c) in hd.iter() {
+            out.push_str(&format!(" d{}={}", k, c));
+        }
+        out.push_str(&format!(
+            "  max distance-3 neighbours per (address,symbol)={}\n",
+            l
+        ));
+        if l > 2 || *hd.get(&1).unwrap_or(&0) != 0 || *hd.get(&2).unwrap_or(&0) != 0 {
+            return (out, 1);
+        }
+        for e in [4, 5, 6, 7, 8, 9, 10, 11, 16, 17] {
+            let u = if e % 2 == 1 { 12 * e + 14 } else { 12 * e + 23 };
+            let lb = 12 * (e + 1) + 5 * ((e + 1) % 2);
+            out.push_str(&format!("e={} lower {} upper {} observed", e, lb, u));
+            for mode in 0..5 {
+                let mut mx = 0;
+                for _ in 0..60 {
+                    let x = self.legal();
+                    mx = mx.max(self.run(&x, e, mode));
+                }
+                out.push_str(&format!(" m{}:{}", mode, mx));
+                if mx > u {
+                    out.push_str(" FAIL\n");
+                    return (out, 1);
+                }
+            }
+            out.push('\n');
+        }
+        out.push_str(&format!(
+            "PASS runs=3000 finishS1={} finishS2={} maxRivals={}\n",
+            self.s1, self.s2, self.maxriv
+        ));
+        let code = i32::from(self.maxriv > 2);
+        (out, code)
+    }
+}
+
+/// Stdout of the reference program and its exit code.
+pub fn run() -> (String, i32) {
+    Ctx::new().protocol()
+}
