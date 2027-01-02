@@ -98,3 +98,103 @@ fn path_b(
 }
 
 fn cycle_enum(
+    start: usize,
+    a: usize,
+    seen: u32,
+    mask: u64,
+    parent: &[usize; N],
+    d: usize,
+    v: usize,
+    cycles: &mut Vec<u64>,
+) {
+    let next0 = parent[a];
+    let next1: i32 = if a == d { v as i32 } else { -1 };
+    for b in [next0 as i32, next1] {
+        if b >= 0 {
+            let b = b as usize;
+            let m = mask | (1u64 << (6 * a + b));
+            if b == start {
+                cycles.push(m);
+                continue;
+            }
+            if b > start && (seen >> b) & 1 == 0 {
+                cycle_enum(start, b, seen | (1 << b), m, parent, d, v, cycles);
+            }
+        }
+    }
+}
+
+/// Independent direct enumeration of all forest parent maps and actual extra-edge cycle sets.
+#[allow(clippy::too_many_arguments)]
+fn forest_enum(
+    i: usize,
+    u: &[usize],
+    parent: &mut [usize; N],
+    ci: &[i32; N],
+    s: &mut Count,
+    raw_f: &mut i32,
+) {
+    if i < u.len() {
+        let ui = u[i];
+        for v in 0..N {
+            if edge(ui, v) {
+                parent[ui] = v;
+                forest_enum(i + 1, u, parent, ci, s, raw_f);
+            }
+        }
+        return;
+    }
+    for &v in u {
+        let mut a = v;
+        let mut seen = 0u32;
+        while ci[a] < 0 {
+            if (seen >> a) & 1 == 1 {
+                return;
+            }
+            seen |= 1u32 << a;
+            a = parent[a];
+        }
+    }
+    *raw_f += 1;
+    for d in 0..N {
+        for v in 0..N {
+            if edge(d, v) && v != parent[d] && parent[v] != d {
+                let mut cycles: Vec<u64> = Vec::new();
+                for start in 0..N {
+                    cycle_enum(start, start, 1u32 << start, 0, parent, d, v, &mut cycles);
+                }
+                let mut good = true;
+                for &x in &cycles {
+                    if x.count_ones() % 2 == 0 {
+                        good = false;
+                    }
+                }
+                for j in 0..cycles.len() {
+                    for l in j + 1..cycles.len() {
+                        if cycles[j] & cycles[l] == 0 {
+                            good = false;
+                        }
+                    }
+                }
+                if good {
+                    if ci[d] < 0 {
+                        s.raw_a += 1;
+                    } else {
+                        s.raw_b += 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn cyc(used: u32, i: usize, c: &mut Vec<usize>, totals: &mut [Count; 6], len: usize) {
+    if i < len {
+        for v in 0..N {
+            if (used >> v) & 1 == 0 && (i == 0 || (v > c[0] && edge(c[i - 1], v))) {
+                c[i] = v;
+                cyc(used | (1 << v), i + 1, c, totals, len);
+            }
+        }
+        return;
+    }
