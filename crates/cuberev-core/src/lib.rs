@@ -1,6 +1,8 @@
 //! Reusable exact corner-state primitives for CUBE-REV.
 //! Historical generation-specific claims live in archived receipts rather than the active API surface.
 
+pub mod r030;
+
 pub const PERMUTATIONS: u32 = 5_040; // 7!
 pub const ORIENTATIONS: u32 = 729; // 3^6
 pub const STATE_DOMAIN: u32 = PERMUTATIONS * ORIENTATIONS;
