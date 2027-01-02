@@ -257,3 +257,34 @@ So no multiset of cost at most `3k-1` closes and `F_int >= 3k`. With the upper b
 - The family has two replies per query. The line-metric family above needs its third reply `(2, n-1)` on `E` (dropping it gives `A = F_int`), so the two-reply restriction is what caps this family at `3/2`.
 - Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_two_point_proof.py`, receipt `metric_two_point_proof_receipt.txt`. It checks `k = 2..40` by residual dynamic programming and subset-sum search; recomputes `k = 2..8` with the independent `metric_gap.solve` for `A` and a multiset search using `metric_gap.closes` for `F_int`; enumerates raw reply words for `k = 2..4` and confirms that no closing multiset of cost at most `3k-1` exists for `k = 2..5`; runs the negative controls and the box check; and certifies a three-reply metric game of ratio exactly `3/2`. No independent human review and no Lean formalisation.
 
+## Search for M = 2 games above 3/2 and the two-reply frontier (2027-01-02)
+
+Status: exact finite sweeps (COMPUTATIONALLY VERIFIED) of the ranges listed below. The general `M = 2` question is settled by the three-point line-metric family of the section above together with the addendum's `F_int <= M * A`: `sup_{M=2} F_int/A = 2`. In particular the earlier guess `sup_{M=2} F_int/A = 3/2` is REFUTED. Among two-reply games no ratio above `3/2` was found in the ranges below; the line family uses three replies (the point `2` on `E`) with distances `n, n+1` and costs `n-1` growing with `n`, outside the bounded ranges swept here. Novelty unchecked.
+
+### What was swept (`metric_two_point_search.py`, exact values)
+
+Every game satisfies (A1)-(A4): query cost `c > 0`; integer pseudometric reply space with truthful replies `(0, D)` and `(D, 0)`, `D >= 1`, and any other reply vector `(u, v)` obeying `|u-v| <= D <= u+v`. The sup pseudometric `d(p,q) = max(|du|, |dv|)` on reply hit vectors is a metric realising exactly such sets, and both scripts validate the listed witnesses that way. `A` comes from a dynamic programme; `F_int` from an exhaustive multiset search (count vectors with a subset-sum avoidance test for two-reply games, Dijkstra over sets of surviving aggregate hit pairs for multi-reply games).
+
+- (1) two replies, `c_q = d_q`: every coin set `S` contained in `{1..9}` with `1 in S`, slacks `1 <= p <= q <= 12` (residuals `p+1, q+1`), 19968 pairs: max `15/11`, the proven family at `k = 5`; the records `6/5, 9/7, 4/3, 15/11` are the family at `k = 2,3,4,5`.
+- (2) two replies, arbitrary `(d,c)` in `{1..6}^2`, every 3-query game, residuals `<= 10`: 7140 games, max `9/7` (family `k = 3`).
+- (3) two replies, arbitrary `(d,c)` in `{1..5}^2`, every 4-query game, residuals `<= 9`: 12650 games, max `9/7`.
+- (4) multi-symbol replies, `D <= 2` with every extra reply vector, `c <= 3`, every 1-, 2- and 3-query game, residuals `<= 7`: 26289 games, max `1`.
+- (5) seeded random two-reply games, 2..5 queries, `d, c <= 16`, residuals `<= 14`: 4000 games, max `8/7`.
+- (6) seeded random multi-symbol games, 2..3 queries, `D <= 3` with at most one extra reply vector, `c <= 4`, residuals `<= 8`: 800 games, max `1`.
+- (7) the three-point line-metric family of the section above, recomputed independently here with the general dynamic programme, the Dijkstra fixed-cost solver and the metric guard: `n = 2..10` gives `A = n`, `F_int = 2n-2`, ratio `2 - 2/n` (so `n >= 3` already exceeds `3/2`).
+
+Exploratory runs not kept in the repository (same exact methods) found nothing above `3/2` among two-reply games either: every 4-query game with `(d,c)` in `{1..7}^2` and residuals `<= 12` (211876 games, max `4/3`, family `k = 4`); every 5-query game with `(d,c)` in `{1..5}^2` and residuals `<= 10` (53130 games, max `9/7`); hill climbing over two-reply games with `d, c <= 36`, residuals `<= 80` (no value above `1.45`). A multi-symbol sweep with `D <= 3` (all extras for `D <= 2`, at most one extra for `D = 3`), `c <= 3`, residuals `<= 8` reached `3/2` but not beyond, because the line family's `D = n+1` and cost `n-1` exceed those bounds.
+
+### Games reaching 3/2 exactly
+
+Three-reply metric games reach `3/2` with tiny numbers. With residuals `(3,5)` and two unit-cost queries `q1 = (1: (0,3), (1,2), (3,0))` and `q2 = (1: (0,3), (2,1), (3,0))` (three points on a geodesic of length 3), the exact values are `A = 2` and `F_int = 3`. Adaptive: ask `q1`; reply `(3,0)` closes immediately, after `(0,3)` the state is `(3,2)` and `q1` closes it (`(0,3)` gives `(3,-1)`, `(1,2)` gives `(2,0)`, `(3,0)` gives `(0,2)`), after `(1,2)` the state is `(2,3)` and `q2` closes it (`(0,3)`, `(2,1)`, `(3,0)` give `(2,0)`, `(0,2)`, `(-1,3)`). Fixed: every 2-copy multiset fails (`q1 q1` and `q2 q2` admit the reply `(1,2)+(1,2)` or `(2,1)+(0,3)` giving hits `(2,4)`; `q1 q2` admits `(0,3)+(2,1)` giving `(2,4)`), and three copies of `q1` close at cost 3. Dropping either query gives `A = F_int = 3`, ratio 1.
+
+A second witness with residuals `(3,7)` and three queries `(2: (0,4), (1,3), (4,0))`, `(2: (0,4), (2,2), (4,0))`, `(3: (0,3), (3,0), (3,3))` has `A = 4` and `F_int = 6`, again ratio `3/2`. The line family gives `3/2` at `n = 4` (`A = 4`, `F_int = 6`).
+
+### Structural notes and the two-reply frontier
+
+- Two-reply cost-equals-distance games are online two-bin placement: capacities `(p, q) = (a-1, b-1)`, items of size `D` from a fixed coin set `S`, costs equal to sizes. `F_int` is the least total `C` of a multiset of coins from `S` whose subset sums avoid `[C-q, p]`, and `C >= p+q+1` always closes. The proven family has the maximal fixed cost `F_int = p+q+1` with `p = k`, `q = 2k-1` and `A = 2k+1`, giving ratio `3k/(2k+1) -> 3/2`.
+- `A` alone is not bounded below by `(2/3)(p+q+1)`: coins `{1, k}` with `p = q = k-1` give `A = F_int = k`. So `F_int <= (3/2) A` cannot follow from `F_int <= p+q+1` and a lower bound on `A` alone.
+- The addendum's union-of-truthful-paths bound `F_int <= c_1 + c_2 <= 2 A` is attained in the limit by the line family, so no universal bound below `2` holds for `M = 2`; and the two paths alone do not explain the `3/2` family (for `{(1,1),(2,2)}` with residuals `(2,2)`, `A = F_int = 2` while `c_1 + c_2 = 4`).
+- CONJECTURE (not proved): two-reply `M = 2` games satisfy `F_int <= (3/2) A`. Every two-reply instance in ranges (1)-(3), (5) and the exploratory sweeps stays at or below `3/2`, the family above attains the limit, and the only `M = 2` families known to exceed `3/2` use a third reply point.
+- Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_two_point_search.py`, receipt `metric_two_point_search_receipt.txt`.
