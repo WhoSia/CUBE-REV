@@ -46,3 +46,86 @@ def emit(line):
     LOG.append(line)
 
 
+# ------------------------------------------------------------- two-reply court
+
+def adap_table(Q, amax, bmax):
+    """Q: list of (d, c).  A[a][b] by dynamic programme."""
+    V = [[0] * (bmax + 1) for _ in range(amax + 1)]
+    for a in range(1, amax + 1):
+        for b in range(1, bmax + 1):
+            best = INF
+            for d, c in Q:
+                w = V[max(0, a - d)][b]
+                if V[a][max(0, b - d)] > w:
+                    w = V[a][max(0, b - d)]
+                if c + w < best:
+                    best = c + w
+            V[a][b] = best
+    return V
+
+
+def closes_interval(T, mask, a, b):
+    lo, hi = max(0, T - b + 1), min(a - 1, T)
+    if lo > hi:
+        return True
+    return ((mask >> lo) & ((1 << (hi - lo + 1)) - 1)) == 0
+
+
+def fixed_two_reply(Q, a, b, ub):
+    """Exact minimum closing cost (capped at ub) by count-vector search."""
+    Q = sorted(Q, key=lambda q: Fraction(q[1], q[0]))
+    n, best = len(Q), ub
+
+    def rec(i, T, cost, mask):
+        nonlocal best
+        if cost >= best:
+            return
+        if closes_interval(T, mask, a, b):
+            best = cost
+            return
+        if i == n:
+            return
+        d, c = Q[i]
+        rec(i + 1, T, cost, mask)
+        k, m, t = 1, mask, T
+        while cost + k * c < best:
+            m |= m << d
+            t += d
+            if closes_interval(t, m, a, b):
+                best = min(best, cost + k * c)
+                break
+            rec(i + 1, t, cost + k * c, m)
+            k += 1
+
+    rec(0, 0, 0, 1)
+    return best
+
+
+def ub_two_reply(Q, a, b):
+    return min(c * ((a + b - 1 + d - 1) // d) for d, c in Q)
+
+
+def sweep_two_reply(games, amax, bmax, label):
+    """Exhaustive sweep; returns (best Fraction, number of records beaten)."""
+    best, records = Fraction(1), 0
+    for Q in games:
+        Q = tuple(sorted(Q))
+        V = adap_table(Q, amax, bmax)
+        for a in range(2, amax + 1):
+            for b in range(a, bmax + 1):
+                A = V[a][b]
+                if A >= INF or A <= 0:
+                    continue
+                u = ub_two_reply(Q, a, b)
+                if Fraction(u, A) <= best:
+                    continue
+                F = fixed_two_reply(Q, a, b, u)
+                r = Fraction(F, A)
+                if r > best:
+                    best = r
+                    records += 1
+                    emit(f"  record [{label}] Q={Q} r=({a},{b}) A={A} F={F} "
+                         f"ratio={r} ({float(r):.4f})")
+    return best, records
+
+
