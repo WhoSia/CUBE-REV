@@ -416,3 +416,86 @@ pub fn run() -> (String, i32) {
             vec![0, 0, 0, 0, 0, 0, 0, 0],
             vec![0, 0, 0, 0, 1, 1, 1, 0],
             vec![0, 0, 0, 0, 1, 2, 0, 1],
+            vec![0, 0, 0, 0, 1, 0, 2, 2],
+        ];
+        let mut game = Game {
+            n: 8,
+            reply: Reply::None,
+        };
+        let l: Vec<L> = c
+            .iter()
+            .map(|y| L {
+                x: y.clone(),
+                r: 3 - hd(y, &c[0]),
+            })
+            .collect();
+        let v = game.second(&mut g2, &l, &c[0]);
+        out.push_str(&format!(
+            "ternary regression code: second-stage worst {} bound 8 {}\n",
+            v,
+            if v <= 8 { "ok" } else { "FAIL" }
+        ));
+        if v > 8 {
+            return (out, 1);
+        }
+    }
+    let mut mx = 0;
+    let mut kinds: [i64; 4] = [0; 4];
+    let mut cctx = Ctx::new();
+    for t in 0..900 {
+        let x = cctx.legal();
+        let mut w = x;
+        let d = t % 4;
+        let mut p: Vec<usize> = (0..24).collect();
+        g2.shuffle_libstdcxx(&mut p);
+        if d == 2 && t % 8 < 4 {
+            for i in 0..24 {
+                for k in 0..i {
+                    if i / 2 != k / 2 && x[i ^ 1] / 6 == x[k ^ 1] / 6 && g2.next_u32() % 20 == 0 {
+                        w = x;
+                        w.swap(i, k);
+                        w[i] = w[i] / 6 * 6 + x[i] % 6;
+                        w[k] = w[k] / 6 * 6 + x[k] % 6;
+                    }
+                }
+            }
+        } else {
+            for i in 0..d {
+                let idx = p[i];
+                w[idx] = (x[idx] + 1 + (g2.next_u32() % 35) as i32) % 36;
+            }
+        }
+        let l: Vec<L> = near(&w, 3)
+            .into_iter()
+            .map(|y| {
+                let d = hd_w(&y, &w);
+                L {
+                    x: y.to_vec(),
+                    r: 3 - d,
+                }
+            })
+            .collect();
+        let wv: Vec<i32> = w.to_vec();
+        let mut nr = false;
+        for y in &l {
+            nr |= y.r >= 2;
+        }
+        kinds[usize::from(!nr)] += 1;
+        for m in 0..12 {
+            let mut game = Game {
+                n: 24,
+                reply: Reply::Cube { wv: wv.clone(), m },
+            };
+            mx = mx.max(game.second(&mut g2, &l, &wv));
+        }
+    }
+    let pass = mx <= 24;
+    out.push_str(&format!(
+        "cube: 900 first scans ({} with a codeword within distance 1), 12 adversaries each, worst total {} bound 48 {}\n",
+        kinds[0],
+        24 + mx,
+        if pass { "PASS" } else { "FAIL" }
+    ));
+    let code = i32::from(mx > 24);
+    (out, code)
+}
