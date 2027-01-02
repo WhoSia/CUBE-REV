@@ -98,3 +98,14 @@ pub fn choose(states: &[State], ids: &[usize], used: u32, t: usize, ord: &[usize
         for w in f {
             score += w * w;
             if w > mx {
+                mx = w;
+            }
+        }
+        if score < best || (score == best && mx < worst) {
+            best = score;
+            worst = mx;
+            result = q as i32;
+        }
+    }
+    result
+}
