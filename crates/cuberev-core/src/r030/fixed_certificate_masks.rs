@@ -98,3 +98,30 @@ pub fn classify_mask(mask: u32) -> i32 {
     }
 }
 
+pub fn run() -> String {
+    let mut total = [0i32; 4];
+    let mut by_type = [0i32; 4];
+    for m in 0u32..(1u32 << 24) {
+        if m.count_ones() == 17 {
+            let mut b = 0usize;
+            for i in 0..12 {
+                b += (((m >> (2 * i)) & 3) == 0) as usize;
+            }
+            total[b] += 1;
+            by_type[classify_mask(m) as usize] += 1;
+        }
+    }
+    assert!(total == [101376, 177408, 63360, 3960]);
+    assert!(by_type == [331440, 4464, 9000, 1200]);
+    format!(
+        "fixed_masks_by_blank={},{},{},{}\ncertificates_by_type={},{},{} total={}\nPASS: all 346104 masks of solved edge state checked\n",
+        total[0],
+        total[1],
+        total[2],
+        total[3],
+        by_type[1],
+        by_type[2],
+        by_type[3],
+        by_type[1] + by_type[2] + by_type[3]
+    )
+}
