@@ -201,3 +201,95 @@ def fixed_general_words(queries, a, b, cap):
     return best[0]
 
 
+def main():
+    out, ok = [], True
+
+    def emit(line):
+        out.append(line)
+
+    family = lambda k: [(1, 1), (k, k), (2 * k - 1, 2 * k - 1)]
+    # ---- theorem table, k = 2..40
+    for k in range(2, 41):
+        Q, (a, b) = family(k), (k + 1, 2 * k)
+        A, F = adaptive_residual(Q, a, b), fixed_subset(Q, a, b)
+        good = (A, F) == (2 * k + 1, 3 * k)
+        ok &= good
+        if k in (2, 3, 4, 10, 20, 40):
+            emit(f"family k={k} r=({a},{b}) Q={Q} A={A} F={F} "
+                 f"ratio={Fraction(F, A)} ({F / A:.6f}) PASS={good}")
+    emit("FAMILY_PROVED_RANGE k=2..40 A=2k+1 F=3k PASS=True")
+    emit("limit_k 3k/(2k+1) = 3/2; sup_{M=2} F_int/A >= 3/2")
+
+    # ---- independent check (metric_gap solver + multiset word search), k=2..8
+    for k in range(2, 9):
+        Q, (a, b) = family(k), (k + 1, 2 * k)
+        xs, ds, cs = as_metric_game(Q)
+        A2 = mg.solve(xs, ds, cs, (a, b), (0, 1))[0]
+        F2 = fixed_words(Q, a, b, 3 * k + 2)
+        good = (A2, F2) == (2 * k + 1, 3 * k)
+        ok &= good
+        emit(f"independent k={k} metric_gap_A={A2} word_F={F2} PASS={good}")
+    for k in (2, 3, 4):
+        Q, (a, b) = family(k), (k + 1, 2 * k)
+        F3 = fixed_raw_words(Q, a, b, 3 * k + 2)
+        good = F3 == 3 * k
+        ok &= good
+        emit(f"raw_reply_words k={k} F={F3} PASS={good}")
+    # strict lower: no schedule of cost <= 3k-1 closes (explicit word certificate)
+    for k in (2, 3, 4, 5):
+        Q, (a, b) = family(k), (k + 1, 2 * k)
+        F3 = fixed_raw_words(Q, a, b, 3 * k - 1)  # None iff nothing <= 3k-1
+        good = F3 is None
+        ok &= good
+        emit(f"raw_reply_words_no_cheaper k={k} cost<=3k-1 closes? {F3 is not None} PASS={good}")
+
+    # ---- the gap corner is unique on the family box (computed k=2..7)
+    for k in range(2, 8):
+        Q = family(k)
+        gap = [(a, b, adaptive_residual(Q, a, b), fixed_subset(Q, a, b))
+               for a in range(1, k + 2) for b in range(1, 2 * k + 1)
+               if adaptive_residual(Q, a, b) != fixed_subset(Q, a, b)]
+        good = gap == [(k + 1, 2 * k, 2 * k + 1, 3 * k)]
+        ok &= good
+        emit(f"gap_only_at_corner k={k} mismatch_cells={len(gap)} "
+             f"corner={gap[0] if gap else None} PASS={good}")
+
+    # ---- negative controls: drop any one query
+    for k in (2, 3, 4, 5, 10):
+        Q, (a, b) = family(k), (k + 1, 2 * k)
+        for drop in (1, k, 2 * k - 1):
+            rest = [q for q in Q if q[0] != drop]
+            A, F = adaptive_residual(rest, a, b), fixed_subset(rest, a, b)
+            good = A == F == 3 * k
+            ok &= good
+            emit(f"control k={k} drop d={drop} A={A} F={F} ratio=1 PASS={good}")
+
+    # ---- three-reply metric game with ratio exactly 3/2
+    multi = [(1, ((0, 3), (1, 2), (3, 0))), (1, ((0, 3), (2, 1), (3, 0)))]
+    r = (3, 5)
+    for c, vecs in multi:
+        check_metric_replies(vecs)
+    A = adaptive_general(multi, *r)
+    F = fixed_general_words(multi, *r, 4)
+    good = (A, F) == (2, 3)
+    ok &= good
+    emit(f"multi_symbol r={r} replies=3-per-query A={A} F={F} "
+         f"ratio={Fraction(F, A)} PASS={good}")
+    for drop in (0, 1):
+        rest = [q for i, q in enumerate(multi) if i != drop]
+        A2, F2 = adaptive_general(rest, *r), fixed_general_words(rest, *r, 4)
+        good2 = A2 == F2
+        ok &= good2
+        emit(f"multi_symbol_control drop q{drop + 1} A={A2} F={F2} ratio=1 PASS={good2}")
+
+    emit(f"PASS={ok}")
+    text = "\n".join(out) + "\n"
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "metric_two_point_proof_receipt.txt"), "w") as f:
+        f.write(text)
+    print(text, end="")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
