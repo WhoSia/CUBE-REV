@@ -398,3 +398,103 @@ fn hist_visit(
         }
         let want: Counts = match raw.get(&*h) {
             Some(w) => {
+                *keys += 1;
+                *w
+            }
+            None => {
+                *zero_keys += 1;
+                [0; 4]
+            }
+        };
+        assert!(general_count(g, h, b) == want);
+        return;
+    }
+    let lim = left.min(deg[i]);
+    for k in 0..=lim {
+        h[i] = k;
+        hist_visit(i + 1, left - k, deg, h, v, g, b, raw, keys, zero_keys);
+    }
+}
+
+pub fn run() -> String {
+    let mut states: I = 0;
+    let mut graphs: I = 0;
+    let mut keys: I = 0;
+    let mut zero_keys: I = 0;
+    let mut counts_graphs: I = 0;
+    let mut ranks = [0u64; 8];
+    for v in 2..=6usize {
+        let mut all: Vec<Edge> = Vec::new();
+        for i in 0..v {
+            for j in i + 1..v {
+                all.push((i, j));
+            }
+        }
+        for m in 1u32..(1u32 << all.len()) {
+            let n = m.count_ones() as usize;
+            if n > 7 {
+                continue;
+            }
+            let mut g = Graph { v, e: Vec::new() };
+            let mut deg = vec![0i32; v];
+            for j in 0..all.len() {
+                if (m >> j) & 1 == 1 {
+                    g.e.push(all[j]);
+                    deg[all[j].0] += 1;
+                    deg[all[j].1] += 1;
+                }
+            }
+            if deg.contains(&0) {
+                continue;
+            }
+            let f = forest_of(&g);
+            if f.c > 1 && !f.chord.is_empty() {
+                states += raw_certificates(&g);
+                graphs += 1;
+                ranks[f.chord.len()] += 1;
+            }
+            // Independent mass control: all graphs through four vertices and all
+            // disconnected cyclic graphs on five vertices, plus two triangles.
+            if v <= 4
+                || (v == 5 && f.c > 1 && !f.chord.is_empty())
+                || (v == 6
+                    && f.c == 2
+                    && n == 6
+                    && f.chord.len() == 2
+                    && deg.iter().all(|&d| d == 2))
+            {
+                counts_graphs += 1;
+                for b in 0..=n as i32 {
+                    let raw = raw_counts(&g, b);
+                    let mut h: Hist = vec![0; v];
+                    hist_visit(
+                        0,
+                        n as i32 - b,
+                        &deg,
+                        &mut h,
+                        v,
+                        &g,
+                        b,
+                        &raw,
+                        &mut keys,
+                        &mut zero_keys,
+                    );
+                }
+            }
+        }
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "disconnected_cyclic_graphs={graphs} raw_states={states} rank_hist="
+    ));
+    for i in 1..8 {
+        out.push_str(if i == 1 { "" } else { "," });
+        out.push_str(&ranks[i].to_string());
+    }
+    out.push('\n');
+    out.push_str(&format!(
+        "mass_control_graphs={counts_graphs} positive_histograms={keys} zero_histograms={zero_keys}\n"
+    ));
+    out.push_str("PASS: disconnected certificate formula and chord enumeration mass agree with raw controls\n");
+    out
+}
