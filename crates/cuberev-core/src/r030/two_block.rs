@@ -298,3 +298,103 @@ pub fn run() -> String {
     let mut side_asym = 0i64;
     let mut checked = [0i32; 4];
     let mut side_checks = 0i32;
+    let mut raw_states: I = 0;
+    let empty_map: BTreeMap<Action, I> = BTreeMap::new();
+    for (h, d) in &prefix {
+        let a_map = incidence.get(h).unwrap_or(&empty_map);
+        let mut best = Rat::default();
+        let mut chosen: i32 = -1;
+        let mut nties = 0;
+        let mut by_blank = [Rat::default(); 4];
+        for (a, n) in a_map {
+            let mut m: I = 1;
+            let mut sum = a.blank.count_ones() as i32;
+            for c in 0..6 {
+                m *= choose(h[c], a.completed[c]) as I;
+                sum += a.completed[c];
+            }
+            assert!(m > 0 && sum == 6);
+            assert!(*n <= *d * m);
+            let v = Rat::new(*n, m);
+            classes += 1;
+            if by_blank[a.blank as usize].lt(v) {
+                by_blank[a.blank as usize] = v;
+            }
+            if best.lt(v) {
+                best = v;
+                chosen = a.blank;
+                nties = 1;
+            } else if !v.lt(best) && !best.lt(v) {
+                nties += 1;
+            }
+            if checked[a.blank as usize] < 3 {
+                let (good, total) = raw_conditional(h, a);
+                assert_eq!(good * *d * m, total * *n);
+                checked[a.blank as usize] += 1;
+                raw_states += total;
+            }
+            if a.blank == 1 {
+                let b = Action { completed: a.completed, blank: 2 };
+                let other = a_map.get(&b).copied().unwrap_or(0);
+                if other != *n {
+                    side_asym += 1;
+                    if side_checks < 8 {
+                        let (good, total) = raw_conditional(h, &b);
+                        assert_eq!(good * *d * m, total * other);
+                        side_checks += 1;
+                        raw_states += total;
+                    }
+                }
+            }
+        }
+        if chosen >= 0 {
+            positive_hist += 1;
+            wins[chosen as usize] += 1;
+            if nties > 1 {
+                ties += 1;
+            }
+        }
+        best_total = best_total.add(best);
+        // Bound on policy constrained to never touch the final blank (type II/III), and
+        // best using exactly one side of that blank, as two natural action restrictions.
+        blind_total = blind_total.add(by_blank[0]);
+        let one = if by_blank[1].lt(by_blank[2]) { by_blank[2] } else { by_blank[1] };
+        one_side_total = one_side_total.add(one);
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "prefix_masks={prefix_count} histograms={} positive_histograms={positive_hist} positive_action_classes={classes} tied_histograms={ties} asymmetric_blank_side_classes={side_asym}\n",
+        prefix.len()
+    ));
+    out.push_str(&format!(
+        "certificate_prefix_pairs={},{},{} total={}\n",
+        pairs[1],
+        pairs[2],
+        pairs[3],
+        pairs[1] + pairs[2] + pairs[3]
+    ));
+    out.push_str(&format!(
+        "best_blank_choice_histograms={},{},{},{}\n",
+        wins[0], wins[1], wins[2], wins[3]
+    ));
+    let report = |name: &str, r: Rat| -> String {
+        let r = Rat::new(r.p, r.q * prefix_count);
+        format!(
+            "{name}={}/{} decimal={}\n",
+            r.p,
+            r.q,
+            fmt_g6(r.p as f64 / r.q as f64)
+        )
+    };
+    out.push_str(&report("two_block_optimum", best_total));
+    out.push_str(&report("blank_untouched_optimum", blind_total));
+    out.push_str(&report("exactly_one_blank_side_optimum", one_side_total));
+    // Independent global pair incidence sum by action blank type; compare the number
+    // of compatible P for each certificate type (7*32+5*16, or 64).
+    assert!(pairs[1] == 4464 * (7 * 32 + 5 * 16));
+    assert!(pairs[2] == 9000 * 64);
+    assert!(pairs[3] == 1200 * 64);
+    let controls: i32 = checked.iter().sum::<i32>() + side_checks;
+    out.push_str(&format!(
+        "raw_conditional_controls={controls} raw_candidate_occurrences={raw_states}\n"
+    ));
