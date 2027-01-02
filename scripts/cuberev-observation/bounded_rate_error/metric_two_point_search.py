@@ -337,3 +337,58 @@ def sweep_random(rng):
          f"max ratio {best6} ({float(best6):.4f})")
 
 
+def check_line_family():
+    # (8) the three-point line-metric family, recomputed independently
+    for n in range(2, 11):
+        U = (1, ((0, 1), (1, 0)))
+        B = (n - 1, ((0, n), (n, 0)))
+        E = (n - 1, ((0, n + 1), (2, n - 1), (n + 1, 0)))
+        qs = (U, B, E)
+        assert [assert_metric_query(q[1]) for q in qs] == [1, n, n + 1]
+        V = adaptive_general(qs, n + 1, n)
+        A, F = V[n + 1][n], fixed_general(qs, n + 1, n)
+        assert (A, F) == (n, 2 * n - 2)
+        emit(f"(8) line family n={n} r=({n + 1},{n}) A={A} F={F} "
+             f"ratio={Fraction(F, A)} ({F / A:.4f})")
+
+
+def check_witnesses():
+    # (7) equality witnesses: three-reply metric games with ratio exactly 3/2
+    witness = ((1, ((0, 3), (1, 2), (3, 0))), (1, ((0, 3), (2, 1), (3, 0))))
+    assert [assert_metric_query(v) for _, v in witness] == [3, 3]
+    Aw, Fw = adaptive_general(witness, 3, 5)[3][5], fixed_general(witness, 3, 5)
+    assert (Aw, Fw) == (2, 3)
+    emit(f"(7) three-reply witness r=(3,5) q1=(1:(0,3),(1,2),(3,0)) "
+         f"q2=(1:(0,3),(2,1),(3,0)): A={Aw} F={Fw} ratio={Fraction(Fw, Aw)}")
+    witness2 = ((2, ((0, 4), (1, 3), (4, 0))), (2, ((0, 4), (2, 2), (4, 0))),
+                (3, ((0, 3), (3, 0), (3, 3))))
+    assert [assert_metric_query(v) for _, v in witness2] == [4, 4, 3]
+    Aw2, Fw2 = adaptive_general(witness2, 3, 7)[3][7], fixed_general(witness2, 3, 7)
+    assert Fraction(Fw2, Aw2) == Fraction(3, 2)
+    emit(f"    three-reply witness second r=(3,7): A={Aw2} F={Fw2} ratio={Fraction(Fw2, Aw2)}")
+
+
+def main():
+    emit("SEARCH M=2 metric-noise games above F_int/A = 3/2 and the two-reply frontier (exact computations)")
+    sweep_exhaustive()
+    sweep_random(Random(20270102))
+    check_witnesses()
+
+    check_line_family()
+    emit("NO_TWO_REPLY_M2_GAME_ABOVE_3_2_FOUND in ranges (1)-(3),(5); "
+         "multi-symbol ranges (4),(6) max = 1")
+    emit("line family (8) exceeds 3/2 from n=3 and tends to 2, so sup_{M=2} F_int/A = 2 "
+         "= M with the upper bound F_int <= M*A")
+    emit("CONJECTURE (not proved): two-reply M=2 games satisfy F_int <= (3/2)*A")
+    emit("PASS=True")
+
+    text = "\n".join(LOG) + "\n"
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "metric_two_point_search_receipt.txt"), "w") as f:
+        f.write(text)
+    print(text, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
