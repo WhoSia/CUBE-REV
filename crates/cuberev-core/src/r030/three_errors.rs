@@ -166,3 +166,87 @@ impl Game {
                         for a3 in self.opts(g2, &o2, i) {
                             let o3 = upd(&o2, i, a3);
                             if o3.is_empty() {
+                                continue;
+                            }
+                            let v3 = if a3 != a {
+                                if o3.len() > 1 {
+                                    std::process::exit(3);
+                                }
+                                0
+                            } else {
+                                let mut r = c.clone();
+                                r.push(third);
+                                self.scan(g2, &o3, r)
+                            };
+                            b3 = b3.max(1 + v3);
+                        }
+                        b3
+                    };
+                    b2 = b2.max(1 + v2);
+                }
+                b2
+            };
+            b = b.max(1 + v);
+        }
+        b
+    }
+
+    /// After the first scan `w`.
+    fn second(&mut self, g2: &mut Mt19937, l: &[L], w: &[i32]) -> i32 {
+        if l.len() <= 1 {
+            return 0;
+        }
+        let mut xi: Option<usize> = None;
+        for (idx, y) in l.iter().enumerate() {
+            if hd(&y.x, w) <= 1 {
+                xi = Some(idx);
+            }
+        }
+        let all: Vec<i32> = (0..self.n as i32).collect();
+        let xi = match xi {
+            None => return self.scan(g2, l, all),
+            Some(i) => i,
+        };
+        if l[xi].x[..] == *w {
+            for a in 0..self.n {
+                for b in a + 1..self.n {
+                    let mut sup = false;
+                    for y in l {
+                        if hd(&y.x, w) == 3 && y.x[a] != w[a] && y.x[b] != w[b] {
+                            sup = true;
+                        }
+                    }
+                    if !sup {
+                        let mut r = Vec::new();
+                        let mut third = -1;
+                        for i in 0..self.n {
+                            if i != a && i != b {
+                                if third < 0 {
+                                    third = i as i32;
+                                } else {
+                                    r.push(i as i32);
+                                }
+                            }
+                        }
+                        return self.legal(g2, l, w, r, a as i32, b as i32, third);
+                    }
+                }
+            }
+            return 1000;
+        }
+        let mut j = 0usize;
+        while l[xi].x[j] == w[j] {
+            j += 1;
+        }
+        let mut bj = 0;
+        for a in self.opts(g2, l, j) {
+            let o = upd(l, j, a);
+            if o.is_empty() {
+                continue;
+            }
+            let v = if a != w[j] {
+                self.duel(g2, &o)
+            } else {
+                let mut bo = 0;
+                for bb in self.opts(g2, &o, j) {
+                    let p = upd(&o, j, bb);
