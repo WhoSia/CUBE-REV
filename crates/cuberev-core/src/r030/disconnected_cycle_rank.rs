@@ -298,3 +298,103 @@ fn raw_counts(g: &Graph, b: i32) -> BTreeMap<Hist, Counts> {
                 if (c as i32) < prev {
                     sorted = false;
                     break;
+                }
+                prev = c as i32;
+                h[c] += 1;
+            }
+            if !sorted {
+                continue;
+            }
+            let a = out.entry(h).or_insert([0; 4]);
+            if b != 0 {
+                let z: I = 1u64 << (b - 1);
+                a[parity as usize] += z;
+                a[2 + parity as usize] += z;
+            } else {
+                a[2 * (m.count_ones() % 2) as usize + parity as usize] += 1;
+            }
+        }
+        if !next_permutation(&mut p) {
+            break;
+        }
+    }
+    out
+}
+
+fn raw_certificates(g: &Graph) -> I {
+    let n = g.e.len();
+    let f = forest_of(g);
+    let rank = f.chord.len();
+    let full = (1u32 << (2 * n)) - 1;
+    let mut any = vec![0u8; (full + 1) as usize];
+    let mut same = vec![0u8; (full + 1) as usize];
+    let mut p: Vec<usize> = (0..n).collect();
+    let mut states: I = 0;
+    loop {
+        let parity = inversion_parity(&p);
+        for m in 0u32..(1u32 << n) {
+            if m.count_ones() % 2 == 0 {
+                let mut diff = 0u32;
+                for j in 0..n {
+                    let (mut u, mut v) = g.e[p[j]];
+                    if (m >> j) & 1 != 0 {
+                        std::mem::swap(&mut u, &mut v);
+                    }
+                    diff |= ((u != g.e[j].0) as u32) << (2 * j);
+                    diff |= ((v != g.e[j].1) as u32) << (2 * j + 1);
+                }
+                states += 1;
+                if diff != 0 {
+                    any[(full ^ diff) as usize] = 1;
+                    if parity == 0 {
+                        same[(full ^ diff) as usize] = 1;
+                    }
+                }
+            }
+        }
+        if !next_permutation(&mut p) {
+            break;
+        }
+    }
+    for j in 0..2 * n {
+        for m in 0u32..=full {
+            if (m >> j) & 1 == 0 {
+                any[m as usize] |= any[(m | (1u32 << j)) as usize];
+                same[m as usize] |= same[(m | (1u32 << j)) as usize];
+            }
+        }
+    }
+    let mut cu = (2 * n) as i32;
+    let mut ck = (2 * n) as i32;
+    for m in 0u32..=full {
+        if any[m as usize] == 0 {
+            cu = cu.min(m.count_ones() as i32);
+        }
+        if same[m as usize] == 0 {
+            ck = ck.min(m.count_ones() as i32);
+        }
+    }
+    assert!(cu == n as i32 + rank as i32 - 1);
+    assert!(ck == n as i32 + rank as i32 - 1 - (rank > 0) as i32);
+    states
+}
+
+#[allow(clippy::too_many_arguments)]
+fn hist_visit(
+    i: usize,
+    left: i32,
+    deg: &[i32],
+    h: &mut Hist,
+    v: usize,
+    g: &Graph,
+    b: i32,
+    raw: &BTreeMap<Hist, Counts>,
+    keys: &mut I,
+    zero_keys: &mut I,
+) {
+    if i == v {
+        if left != 0 {
+            return;
+        }
+        let want: Counts = match raw.get(&*h) {
+            Some(w) => {
