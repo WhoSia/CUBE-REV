@@ -198,3 +198,94 @@ fn cyc(used: u32, i: usize, c: &mut Vec<usize>, totals: &mut [Count; 6], len: us
         }
         return;
     }
+    if !edge(c[len - 1], c[0]) {
+        return;
+    }
+    let s = &mut totals[len];
+    s.cycles += 1;
+    let mut u: Vec<usize> = Vec::new();
+    let mut ix = [-1i32; N];
+    let mut ci = [-1i32; N];
+    for j in 0..len {
+        ci[c[j]] = j as i32;
+    }
+    for v in 0..N {
+        if (used >> v) & 1 == 0 {
+            ix[v] = u.len() as i32;
+            u.push(v);
+        }
+    }
+    let k = u.len();
+    let mut l = vec![vec![0i32; k]; k];
+    for j in 0..k {
+        for lx in 0..k {
+            l[j][lx] = if j == lx {
+                4
+            } else if edge(u[j], u[lx]) {
+                -1
+            } else {
+                0
+            };
+        }
+    }
+    let f = det(&l);
+    s.forests += f as i64;
+    s.base_a += f as i64 * 3 * k as i64;
+    for vi in 0..u.len() {
+        let v = u[vi];
+        let mut p: Vec<usize> = vec![v];
+        path_a(v, 1u32 << v, &mut p, &u, &l, &ix, k, s);
+    }
+    for di in 0..len {
+        let d = c[di];
+        for v in 0..N {
+            if edge(d, v) && v != c[((ci[d] + 1) as usize) % len] {
+                if ci[v] >= 0 {
+                    if accept_b(d, v, 0, &ci, len) {
+                        s.good_b += f as i64;
+                    }
+                    continue;
+                }
+                let mut p: Vec<usize> = vec![v];
+                path_b(1u32 << v, &mut p, c, &u, &l, &ix, k, d, &ci, len, s);
+            }
+        }
+    }
+    let mut parent = [0usize; N];
+    for j in 0..len {
+        parent[c[j]] = c[(j + 1) % len];
+    }
+    let mut raw_f = 0i32;
+    forest_enum(0, &u, &mut parent, &ci, s, &mut raw_f);
+    assert_eq!(raw_f, f);
+}
+
+pub fn run() -> String {
+    let mut out = String::new();
+    let mut totals = [Count::default(); 6];
+    for len in [3usize, 5usize] {
+        let mut c: Vec<usize> = (0..len).collect();
+        cyc(0, 0, &mut c, &mut totals, len);
+        let s = totals[len];
+        assert!(s.base_a - s.exclude_a == s.raw_a && s.good_b == s.raw_b);
+        out.push_str(&format!(
+            "cycle_length={len} directed_cycles={} rooted_forests={} A_base={} A_excluded={} A_good={} B_good={}\n",
+            s.cycles, s.forests, s.base_a, s.exclude_a, s.raw_a, s.good_b
+        ));
+    }
+    let mut a = 0i64;
+    let mut b = 0i64;
+    for l in [3usize, 5] {
+        a += totals[l].raw_a;
+        b += totals[l].raw_b;
+    }
+    assert!((a + b) % 2 == 0);
+    assert!(a + b == 8928);
+    out.push_str(&format!(
+        "deletion_pairs_A={a} deletion_pairs_B={b} orientations={} signed_sectors={}\n",
+        (a + b) / 2,
+        a + b
+    ));
+    out.push_str("PASS: determinant/path counts agree with raw cycle tests\n");
+    out
+}
