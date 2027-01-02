@@ -129,3 +129,51 @@ def sweep_two_reply(games, amax, bmax, label):
     return best, records
 
 
+# --------------------------------------------------------- multi-reply court
+
+def adaptive_general(queries, amax, bmax):
+    """queries: tuple of (c, vectors) with vectors a tuple of (u, v) hit pairs."""
+    V = [[0] * (bmax + 1) for _ in range(amax + 1)]
+    for a in range(1, amax + 1):
+        for b in range(1, bmax + 1):
+            best = INF
+            for c, vecs in queries:
+                w = max(V[max(0, a - u)][max(0, b - v)] for u, v in vecs)
+                if c + w < best:
+                    best = c + w
+            V[a][b] = best
+    return V
+
+
+def fixed_general(queries, a, b, state_cap=200000):
+    """Exact F_int by Dijkstra over sets of surviving aggregate hit pairs."""
+    start = frozenset({(0, 0)})
+    dist = {start: 0}
+    pq = [(0, start)]
+    while pq:
+        cost, st = heapq.heappop(pq)
+        if cost > dist.get(st, INF):
+            continue
+        if not st:
+            return cost
+        if len(dist) > state_cap:
+            return INF
+        for c, vecs in queries:
+            ns = set()
+            for U, V in st:
+                for u, v in vecs:
+                    if U + u < a and V + v < b:
+                        ns.add((U + u, V + v))
+            ns = frozenset(ns)
+            nd = cost + c
+            if nd < dist.get(ns, INF):
+                dist[ns] = nd
+                heapq.heappush(pq, (nd, ns))
+    return INF
+
+
+def ub_general(queries, a, b):
+    return min(c * ((a + b - 1 + ms - 1) // ms)
+               for c, vecs in queries for ms in [min(u + v for u, v in vecs)])
+
+
