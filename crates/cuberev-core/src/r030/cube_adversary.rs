@@ -90,3 +90,95 @@ fn rec(
                     }
                 }
                 if m.count_ones() <= rad {
+                    rec(
+                        edge,
+                        y,
+                        rad,
+                        row + 1,
+                        used | (1 << l),
+                        par ^ inv,
+                        (ori + o) % k,
+                        m,
+                        cur,
+                        out,
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// Words of one sector within radius `rad` of report `y`; branch-and-bound
+/// over rows (the `rec` recursion above).
+pub fn near(w: &W, rad: u32) -> Vec<W> {
+    let mut ye = [0i32; 24];
+    let mut yc = [0i32; 24];
+    for i in 0..24 {
+        ye[i] = w[i] / 6;
+        yc[i] = w[i] % 6;
+    }
+    let mut e: Vec<Half> = Vec::new();
+    let mut c: Vec<Half> = Vec::new();
+    let mut t = [0i32; 24];
+    rec(true, &ye, rad, 0, 0, 0, 0, 0, &mut t, &mut e);
+    rec(false, &yc, rad, 0, 0, 0, 0, 0, &mut t, &mut c);
+    let mut r: Vec<W> = Vec::new();
+    for a in &e {
+        for b in &c {
+            if a.sign == b.sign && (a.mask | b.mask).count_ones() <= rad {
+                let mut x = [0i32; 24];
+                for i in 0..24 {
+                    x[i] = a.s[i] * 6 + b.s[i];
+                }
+                r.push(x);
+            }
+        }
+    }
+    r
+}
+
+/// Hamming distance between two 24-frame words.
+pub fn h(a: &W, b: &W) -> i32 {
+    (0..24).filter(|&i| a[i] != b[i]).count() as i32
+}
+
+fn inv(a: &[i32]) -> i32 {
+    let mut s = 0;
+    for i in 0..a.len() {
+        for j in 0..i {
+            s ^= (a[j] > a[i]) as i32;
+        }
+    }
+    s
+}
+
+fn err_cnt(cnt: &[BTreeMap<i32, i32>; 24], c: &W) -> i32 {
+    let mut r = 0;
+    for i in 0..24 {
+        for (k, v) in &cnt[i] {
+            if *k != c[i] {
+                r += *v;
+            }
+        }
+    }
+    r
+}
+
+/// Shared generator, `near(.,2)` cache, strategy counters and the counters of
+/// the two latched finishes.
+pub struct Ctx {
+    pub rng: Mt19937,
+    pub cache: HashMap<W, Vec<W>>,
+    pub s1: i64,
+    pub s2: i64,
+    pub maxriv: i32,
+}
+
+impl Default for Ctx {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Ctx {
+    pub fn new() -> Self {
