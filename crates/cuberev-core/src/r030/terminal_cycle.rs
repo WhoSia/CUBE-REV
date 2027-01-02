@@ -98,3 +98,103 @@ fn record(
 }
 
 fn cycle_dfs(
+    adj: &[Vec<(usize, usize)>; 6],
+    start: usize,
+    u: usize,
+    vertices: u32,
+    edges: u32,
+    masks: &mut BTreeSet<u32>,
+) {
+    for &(v, j) in &adj[u] {
+        let e = edges | (1u32 << j);
+        if v == start {
+            masks.insert(e);
+            continue;
+        }
+        if (vertices >> v) & 1 == 0 {
+            cycle_dfs(adj, start, v, vertices | (1 << v), e, masks);
+        }
+    }
+}
+
+fn cycles(labels: &[usize], flip: i32, blank: i32) -> Vec<u32> {
+    let mut adj: [Vec<(usize, usize)>; 6] = Default::default();
+    for (j, &lab) in labels.iter().enumerate() {
+        if j as i32 != blank {
+            let (mut u, mut v) = EDGES[lab];
+            if (flip >> j) & 1 == 1 {
+                std::mem::swap(&mut u, &mut v);
+            }
+            adj[u].push((v, j));
+        }
+    }
+    let mut masks: BTreeSet<u32> = BTreeSet::new();
+    for start in 0..6 {
+        cycle_dfs(&adj, start, start, 1u32 << start, 0, &mut masks);
+    }
+    masks.into_iter().collect()
+}
+
+fn predict(labels: &[usize], h: &Hist, flip: i32, blank: i32) -> i32 {
+    let mut dup = 0;
+    for &c in h {
+        if c >= 3 {
+            return 0;
+        }
+        dup += (c == 2) as i32;
+    }
+    if dup >= 2 {
+        return 0;
+    }
+    let cs = cycles(labels, flip, blank);
+    if blank < 0 {
+        assert_eq!(dup, 1);
+        for &c in &cs {
+            if c.count_ones() % 2 == 0 {
+                return 0;
+            }
+        }
+        for i in 0..cs.len() {
+            for j in i + 1..cs.len() {
+                if cs[i] & cs[j] == 0 {
+                    return 0;
+                }
+            }
+        }
+        return 1;
+    }
+    if !cs.is_empty() {
+        return 0;
+    }
+    let (u, v) = EDGES[labels[blank as usize]];
+    if dup != 0 {
+        return if h[u] == 0 && h[v] == 0 { 2 } else { 0 };
+    }
+    if h[u] == 0 || h[v] == 0 {
+        return 0;
+    }
+    let missing = h.iter().position(|&x| x == 0).unwrap_or(6);
+    assert!(missing < 6);
+    let mut a = false;
+    let mut b = false;
+    for (j, &lab) in labels.iter().enumerate() {
+        if j as i32 != blank {
+            let (mut x, mut y) = EDGES[lab];
+            if (flip >> j) & 1 == 1 {
+                std::mem::swap(&mut x, &mut y);
+            }
+            a |= x == u && y == missing;
+            b |= x == v && y == missing;
+        }
+    }
+    if a && b {
+        3
+    } else {
+        0
+    }
+}
+
+pub fn run() -> String {
+    let mut out = String::new();
+    for t in [16, 17] {
+        for b in [0, 1] {
