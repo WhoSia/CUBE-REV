@@ -198,3 +198,16 @@ pub fn joint_count(e: &SectorCounts, c: &SectorCounts, budget: usize) -> u128 {
     }
     total
 }
+
+pub fn dec128(mut x: u128) -> String {
+    if x == 0 {
+        return "0".to_string();
+    }
+    let mut s = Vec::new();
+    while x > 0 {
+        s.push(b'0' + (x % 10) as u8);
+        x /= 10;
+    }
+    s.reverse();
+    String::from_utf8(s).unwrap()
+}
