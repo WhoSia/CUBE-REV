@@ -274,3 +274,95 @@ impl Ctx {
             let i = (self.rng.next_u32() % 24) as usize;
             z[i] = (self.rng.next_u32() % 6) as i32 * 6 + z[i] % 6;
         } else if mode == 2 {
+            for _ in 0..3 {
+                let i = (self.rng.next_u32() % 24) as usize;
+                z[i] = (self.rng.next_u32() % 36) as i32;
+            }
+        }
+        loop {
+            let mut b = 0i32;
+            let mut m: Vec<(i32, usize)> = Vec::with_capacity(24);
+            let mut full = true;
+            for i in 0..24 {
+                let mut tot = 0;
+                let a = if init[i] {
+                    *cnt[i].get(&w[i]).unwrap_or(&0)
+                } else {
+                    0
+                };
+                let mut o = 0;
+                if !init[i] {
+                    full = false;
+                }
+                for (k, v) in &cnt[i] {
+                    tot += *v;
+                    if *k != w[i] {
+                        o = o.max(*v);
+                    }
+                }
+                b += tot - a;
+                m.push((a - o, i));
+            }
+            m.sort_unstable();
+            let r = e - b;
+            let mut qy = m[0].1;
+            if full {
+                let v = self.n2(&w);
+                let mut al: Vec<W> = Vec::new();
+                let mut nr = false;
+                for c in &v {
+                    if h(c, &w) <= 1 {
+                        nr = true;
+                    }
+                    if err_cnt(&cnt, c) <= e {
+                        al.push(*c);
+                    }
+                }
+                if nr && m[0].0 + m[1].0 + m[2].0 > r {
+                    self.s1 += 1;
+                    let mut far = 0;
+                    for c in &v {
+                        if h(c, &w) == 2 {
+                            far += 1;
+                        }
+                    }
+                    self.maxriv = self.maxriv.max(far);
+                    if al.len() == 1 {
+                        assert_eq!(al[0], *x);
+                        return t;
+                    }
+                    if al.is_empty() {
+                        panic!("abort: empty live set");
+                    }
+                    for i in 0..24 {
+                        if al[0][i] != al[1][i] {
+                            qy = i;
+                            break;
+                        }
+                    }
+                } else if m[1].0 + m[2].0 > r {
+                    self.s2 += 1;
+                    for c in &al {
+                        if c[qy] == w[qy] {
+                            panic!("abort: live word agrees at qy");
+                        }
+                    }
+                    if al.len() == 1 {
+                        assert_eq!(al[0], *x);
+                        return t;
+                    }
+                    if al.is_empty() {
+                        panic!("abort: empty live set");
+                    }
+                }
+            }
+            let mut a = x[qy];
+            let left = e - spent;
+            if left > 0 {
+                let mut lie;
+                let mut alt = z[qy];
+                if mode <= 1 {
+                    lie = alt != a;
+                } else {
+                    lie = alt != a && self.rng.next_u32() % 2 != 0;
+                }
