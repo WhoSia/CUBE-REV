@@ -98,3 +98,92 @@ impl Audit {
                 continue;
             }
             if self.feasible(no, t + 1) && self.feasible(yes, t + 1) {
+                self.feasible_memo[t as usize].insert(b, true);
+                return true;
+            }
+        }
+        self.feasible_memo[t as usize].insert(b, false);
+        false
+    }
+
+    fn basis_witness(&self, y: i32) {
+        let k = self.k;
+        let n = self.n;
+        let mut basis: Vec<i32> = Vec::new();
+        let mut piv = vec![0i32; k as usize];
+        for a in 1..n {
+            if (a & y).count_ones() % 2 == 1 {
+                let mut v = a;
+                for j in (0..k).rev() {
+                    if v & (1 << j) != 0 {
+                        if piv[j as usize] != 0 {
+                            v ^= piv[j as usize];
+                        } else {
+                            piv[j as usize] = v;
+                            basis.push(a);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(basis.len() as i32, k);
+        let mut buckets = vec![0u64; n as usize];
+        for x in 0..=n {
+            let mut r = 0;
+            for j in 0..k {
+                if x == n || (basis[j as usize] & x).count_ones() % 2 == 1 {
+                    r |= 1 << j;
+                }
+            }
+            buckets[r as usize] |= 1u64 << x;
+        }
+        for r in 0..n - 1 {
+            assert_eq!(buckets[r as usize].count_ones(), 1);
+        }
+        assert_eq!(buckets[(n - 1) as usize], self.dummy | (1u64 << y));
+        let mut split = false;
+        for q in &self.ones {
+            if (*q & buckets[(n - 1) as usize]).count_ones() == 1 {
+                split = true;
+            }
+        }
+        assert!(split);
+    }
+}
+
+pub fn run() -> String {
+    let mut out = String::new();
+    let mut witnesses = 0;
+    let mut deadlines = 0;
+    for k in 2..=5 {
+        let n = 1i32 << k;
+        let mut a = Audit::new(k);
+        let base = k * (n + 1);
+        assert_eq!(a.cost(a.full, k, -1), INF);
+        assert_eq!(a.cost(a.full, k + 1, -1), base + 2);
+        assert!(!a.feasible(a.full, 0));
+        for y in 1..n {
+            a.basis_witness(y);
+            witnesses += 1;
+        }
+        out.push_str(&format!(
+            "k={k} states={} forbidden={} optimum={} forced_dummy_costs=",
+            n + 1,
+            n - 1,
+            base + 2
+        ));
+        assert!(a.cost(a.full, k + 1, 1) == INF && a.cost(a.full, k + 1, 2) == INF);
+        for d in 3..=k + 1 {
+            let expected = base + d - k + (1 << (k - d + 1));
+            assert_eq!(a.cost(a.full, k + 1, d), expected);
+            deadlines += 1;
+            out.push_str(&format!("{d}:{expected} "));
+        }
+        out.push('\n');
+    }
+    out.push_str(&format!(
+        "PASS: {witnesses} omitted-target witnesses; {deadlines} exact dummy-depth costs\n"
+    ));
+    out
+}
