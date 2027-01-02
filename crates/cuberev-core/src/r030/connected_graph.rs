@@ -98,3 +98,103 @@ fn witness(g: &Graph, t: &Tree, use_cycle: bool) -> u32 {
     if use_cycle {
         assert!(t.comps == 1);
         let mut prev = vec![-1i32; g.v];
+        let mut pe = vec![0usize; g.v];
+        let mut p: VecDeque<usize> = VecDeque::new();
+        p.push_back(u);
+        prev[u] = u as i32;
+        while let Some(x) = p.pop_front() {
+            for &(y, i) in &a[x] {
+                if prev[y] < 0 {
+                    prev[y] = x as i32;
+                    pe[y] = i;
+                    p.push_back(y);
+                }
+            }
+        }
+        let mut path: Vec<usize> = Vec::new();
+        let mut x = v;
+        loop {
+            path.push(x);
+            if x == u {
+                break;
+            }
+            x = prev[x] as usize;
+        }
+        path.reverse();
+        assert!(path.len() >= 3);
+        for i in 1..path.len() {
+            let from = if i == 1 { path[i] } else { path[i - 1] };
+            orient(g, pe[path[i]], from, &mut m);
+        }
+        for &x in &path {
+            root(x, &mut seen, &mut q);
+        }
+    } else {
+        root(u, &mut seen, &mut q);
+        root(v, &mut seen, &mut q);
+        for x in 0..g.v {
+            if t.parent[x] < 0 && t.component[x] != t.component[u] {
+                root(x, &mut seen, &mut q);
+            }
+        }
+    }
+    while let Some(x) = q.pop_front() {
+        for &(y, i) in &a[x] {
+            if i != blank && !seen[y] {
+                orient(g, i, y, &mut m);
+                root(y, &mut seen, &mut q);
+            }
+        }
+    }
+    assert!(seen.iter().all(|&z| z));
+    m
+}
+
+struct AuditResult {
+    states: u64,
+    k_known: i32,
+    k_unknown: i32,
+}
+
+fn audit(g: &Graph, t: &Tree) -> AuditResult {
+    let n = g.e.len();
+    let full = (1u32 << (2 * n)) - 1;
+    let mut any = vec![0u8; (full + 1) as usize];
+    let mut same = vec![0u8; (full + 1) as usize];
+    let mut p: Vec<usize> = (0..n).collect();
+    let mut a = AuditResult { states: 0, k_known: 0, k_unknown: 0 };
+    loop {
+        let mut sign = 0i32;
+        for i in 0..n {
+            for j in i + 1..n {
+                sign ^= (p[i] > p[j]) as i32;
+            }
+        }
+        for f in 0u32..(1u32 << n) {
+            if f.count_ones() % 2 == 0 {
+                let mut diff = 0u32;
+                for i in 0..n {
+                    let (mut x, mut y) = g.e[p[i]];
+                    if (f >> i) & 1 == 1 {
+                        std::mem::swap(&mut x, &mut y);
+                    }
+                    diff |= ((x != g.e[i].0) as u32) << (2 * i);
+                    diff |= ((y != g.e[i].1) as u32) << (2 * i + 1);
+                }
+                a.states += 1;
+                if diff != 0 {
+                    any[(full ^ diff) as usize] = 1;
+                    if sign == 0 {
+                        same[(full ^ diff) as usize] = 1;
+                    }
+                }
+            }
+        }
+        if !next_permutation(&mut p) {
+            break;
+        }
+    }
+    for bit in 0..2 * n {
+        for m in 0u32..=full {
+            if (m >> bit) & 1 == 0 {
+                any[m as usize] |= any[(m | (1u32 << bit)) as usize];
