@@ -98,3 +98,103 @@ fn count_peel(g: &Graph, h: &Hist, b: i32) -> Counts {
                     ok = false;
                 }
             }
+            if !ok {
+                continue;
+            }
+            let mut q: VecDeque<usize> = VecDeque::new();
+            for i in 0..g.v {
+                deg[i] = adj[i].len() as i32;
+                if deg[i] == 1 {
+                    q.push_back(i);
+                }
+            }
+            while !q.is_empty() && ok {
+                let u = q.pop_front().unwrap();
+                if deg[u] != 1 {
+                    continue;
+                }
+                for k in 0..adj[u].len() {
+                    let (v, j) = adj[u][k];
+                    if side[j] < 0 {
+                        if rem[u] < 0 || rem[u] > 1 {
+                            ok = false;
+                            break;
+                        }
+                        let src = if rem[u] != 0 { u } else { v };
+                        side[j] = (src == hgraph.e[j].1) as i32;
+                        rem[src] -= 1;
+                        deg[u] -= 1;
+                        deg[v] -= 1;
+                        if deg[v] == 1 {
+                            q.push_back(v);
+                        }
+                        break;
+                    }
+                }
+            }
+            if !ok || rem.iter().any(|&k| k != 0) {
+                continue;
+            }
+            assert!(side.iter().all(|&s| s >= 0));
+            let mut flip = 0i32;
+            let mut rows: Vec<Vec<usize>> = vec![Vec::new(); g.v];
+            for j in 0..id.len() {
+                let (u, v) = hgraph.e[j];
+                let row = if side[j] != 0 { v } else { u };
+                rows[row].push(id[j]);
+                flip ^= side[j];
+            }
+            let mut order: Vec<usize> = Vec::new();
+            for row in &rows {
+                order.extend_from_slice(row);
+            }
+            if b != 0 {
+                order.push(blank as usize);
+            }
+            let p = inversion_parity(&order);
+            for r in 0..2i32 {
+                if b == 0 && r != flip {
+                    continue;
+                }
+                if mult > 1 {
+                    result[(2 * r) as usize] += mult / 2;
+                    result[(2 * r + 1) as usize] += mult / 2;
+                } else {
+                    result[(2 * r + p) as usize] += 1;
+                }
+            }
+        }
+    }
+    result
+}
+
+fn mul(a: Pair, b: Pair) -> Pair {
+    [a[0] * b[0] + a[1] * b[1], a[0] * b[1] + a[1] * b[0]]
+}
+
+fn add(a: Pair, b: Pair) -> Pair {
+    [a[0] + b[0], a[1] + b[1]]
+}
+
+fn shift(mut a: Pair, bit: i32) -> Pair {
+    if bit != 0 {
+        a.swap(0, 1);
+    }
+    a
+}
+
+fn tree_dp(
+    g: &Graph,
+    adj: &[Vec<(usize, usize)>],
+    u: usize,
+    p: i32,
+    seen: &mut [bool],
+    rem: &Hist,
+) -> [Pair; 2] {
+    seen[u] = true;
+    let ru = rem[u] as usize;
+    let mut poly: Vec<Pair> = vec![[0, 0]; ru + 1];
+    poly[0] = [1, 0];
+    for &(v, j) in &adj[u] {
+        if v as i32 != p {
+            let child = tree_dp(g, adj, v, u as i32, seen, rem);
