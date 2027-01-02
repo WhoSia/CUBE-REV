@@ -234,3 +234,40 @@ def sweep_general(games, amax, bmax, label, best):
     return best, records
 
 
+# ---------------------------------------------------------------------- main
+
+def sweep_exhaustive():
+    # (1) cost = distance, every coin set S subset of {1..9} with 1 in S
+    coin_sets = [tuple((d, d) for d in range(1, 10) if mask >> (d - 1) & 1)
+                 for mask in range(1, 1 << 9) if mask & 1]
+    best1, rec1 = sweep_two_reply(coin_sets, 12, 12, "cost=d")
+    assert best1 <= Fraction(3, 2)
+    emit(f"(1) cost=d two-reply: {len(coin_sets)} coin sets x slack pairs 1<=p<=q<=12: "
+         f"max ratio {best1} ({float(best1):.4f})")
+
+    # (2) arbitrary costs, every 3-query game over (d,c) in {1..6}^2
+    types = [(d, c) for d in range(1, 7) for c in range(1, 7)]
+    best2, rec2 = sweep_two_reply(combinations(types, 3), 10, 10, "3q-cost")
+    assert best2 <= Fraction(3, 2)
+    emit(f"(2) 3-query (d,c)<=6, residuals<=10: "
+         f"{len(list(combinations(types, 3)))} games: max ratio {best2} ({float(best2):.4f})")
+
+    # (3) arbitrary costs, every 4-query game over (d,c) in {1..5}^2
+    types4 = [(d, c) for d in range(1, 6) for c in range(1, 6)]
+    best3, rec3 = sweep_two_reply(combinations(types4, 4), 9, 9, "4q-cost")
+    assert best3 <= Fraction(3, 2)
+    emit(f"(3) 4-query (d,c)<=5, residuals<=9: "
+         f"{len(list(combinations(types4, 4)))} games: max ratio {best3} ({float(best3):.4f})")
+
+    # (4) multi-symbol replies, all 1-, 2- and 3-query games, D<=2 full extras
+    mtypes = multi_types([1, 2], [1, 2, 3], None)
+    best4 = Fraction(1)
+    best4, n1 = sweep_general(((t,) for t in mtypes), 7, 7, "multi-1q", best4)
+    best4, n2 = sweep_general(combinations(mtypes, 2), 7, 7, "multi-2q", best4)
+    best4, n3 = sweep_general(combinations(mtypes, 3), 7, 7, "multi-3q", best4)
+    assert best4 <= Fraction(3, 2)
+    emit(f"(4) multi-symbol D<=2, c<=3, 1..3 queries, residuals<=7: {len(mtypes)} types "
+         f"({len(mtypes)} + {len(list(combinations(mtypes, 2)))} + "
+         f"{len(list(combinations(mtypes, 3)))} games): max ratio {best4} ({float(best4):.4f})")
+
+
