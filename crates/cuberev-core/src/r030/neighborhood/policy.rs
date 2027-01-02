@@ -98,3 +98,64 @@ pub fn adaptive(
     out.nodes += 1;
     let gs = vec![g];
     let (e, c) = choose(b, &gs, em, cm, out);
+    for x in split(b, &gs[0], e, c) {
+        adaptive(b, x, em | (1u32 << e), cm | (1u32 << c), t + 1, cert, out);
+    }
+}
+
+pub fn fixed(b: &Ball, cert: &[u32], out: &mut Outcome) {
+    let mut gs: Vec<Vec<usize>> = vec![(0..b.nodes.len()).collect()];
+    let mut em = 0u32;
+    let mut cm = 0u32;
+    let mut t = 0usize;
+    while !gs.is_empty() {
+        let mut next: Vec<Vec<usize>> = Vec::new();
+        for g in gs.iter() {
+            if g.len() == 1 {
+                leaf(b, g[0], t, em, cm, cert, out);
+            } else {
+                next.push(g.clone());
+            }
+        }
+        gs = next;
+        if gs.is_empty() {
+            break;
+        }
+        assert!(t < 24);
+        out.nodes += 1;
+        let (e, c) = choose(b, &gs, em, cm, out);
+        em |= 1u32 << e;
+        cm |= 1u32 << c;
+        let mut next2: Vec<Vec<usize>> = Vec::new();
+        for g in gs.iter() {
+            next2.extend(split(b, g, e, c));
+        }
+        gs = next2;
+        t += 1;
+    }
+}
+
+pub fn report(name: &str, o: &Outcome, n: u64) -> String {
+    let stat = |h: &[u64; 25]| -> String {
+        let mut mass = 0u64;
+        let mut sum = 0u64;
+        let mut maxd = 0usize;
+        for t in 0..25 {
+            mass += h[t];
+            sum += t as u64 * h[t];
+            if h[t] != 0 {
+                maxd = t;
+            }
+        }
+        assert_eq!(mass, n);
+        format!("{}/{} max={}", sum, mass, maxd)
+    };
+    let mut s = String::new();
+    write!(
+        s,
+        "{} local={} certified={} nodes={} action_scores={}\n",
+        name, stat(&o.local), stat(&o.certified), o.nodes, o.pairs
+    )
+    .unwrap();
+    s
+}
