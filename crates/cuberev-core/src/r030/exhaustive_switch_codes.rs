@@ -96,3 +96,101 @@ impl Search {
         if self.short_tail && t > 0 {
             for j in 0..self.n {
                 if (u >> j) & 1 == 0 {
+                    u |= 1 << j;
+                    t -= 1;
+                    break;
+                }
+            }
+        }
+        for a in 0..al.len() {
+            let mut l: Vec<usize> = al.to_vec();
+            let mut j = 0;
+            while j < self.n && l.len() > 1 {
+                if (u >> j) & 1 == 0 {
+                    l = l
+                        .into_iter()
+                        .filter(|&i| self.code[i][j] == self.code[al[a]][j])
+                        .collect();
+                }
+                j += 1;
+            }
+            if l.len() != 1 {
+                self.bad = true;
+            }
+        }
+        self.tau_max = self.tau_max.max(t);
+        t
+    }
+
+    /// `phase`: -2 margin rule, -1 latched S1 finish, >= 0 latched S2 finish
+    /// at coordinate `phase`.
+    fn go(&mut self, s: &mut State, phase: i32) -> i32 {
+        let mut phase = phase;
+        let mut key = Vec::with_capacity(1 + self.n * (self.q + 1));
+        key.push(phase);
+        for i in 0..self.n {
+            key.extend_from_slice(&s.c[i]);
+            key.push(s.w[i]);
+        }
+        if let Some(&cached) = self.memo.get(&key) {
+            return cached;
+        }
+        self.nodes += 1;
+
+        let mut al = Vec::new();
+        for j in 0..self.code.len() {
+            if self.err(s, &self.code[j]) <= self.e {
+                al.push(j);
+            }
+        }
+        if al.is_empty() {
+            self.memo.insert(key, -1_000_000);
+            return -1_000_000;
+        }
+        if al.len() == 1 {
+            self.memo.insert(key, 0);
+            return 0;
+        }
+
+        let mut m = Vec::with_capacity(self.n);
+        let mut b_sum = 0i32;
+        for i in 0..self.n {
+            let mut t = 0;
+            let a = s.c[i][s.w[i] as usize];
+            let mut o = 0;
+            for b in 0..self.q {
+                t += s.c[i][b];
+                if b as i32 != s.w[i] {
+                    o = o.max(s.c[i][b]);
+                }
+            }
+            b_sum += t - a;
+            m.push((a - o, i as i32));
+        }
+        m.sort_unstable();
+        let r = self.e - b_sum;
+        let near = self.code.iter().any(|x| dist(x, &s.w) <= 1);
+        let mut qy = m[0].1 as usize;
+
+        if phase >= 0 {
+            qy = phase as usize;
+        } else if phase == -1 {
+            for i in 0..self.n {
+                if self.code[al[0]][i] != self.code[al[1]][i] {
+                    qy = i;
+                    break;
+                }
+            }
+        } else if near && m[0].0 + m[1].0 + m[2].0 > r {
+            if self.latched {
+                phase = -1;
+            }
+            for i in 0..self.n {
+                if self.code[al[0]][i] != self.code[al[1]][i] {
+                    qy = i;
+                    break;
+                }
+            }
+        } else if m[1].0 + m[2].0 > r {
+            if self.latched {
+                phase = qy as i32;
