@@ -98,3 +98,103 @@ pub fn sector_dp(
         masks.push(1u64 << i);
     }
     if budget >= 2 {
+        for i in 0..frame_count {
+            for j in i + 1..frame_count {
+                masks.push((1u64 << i) | (1u64 << j));
+            }
+        }
+    }
+    let mut mid = std::collections::HashMap::new();
+    for (i, &m) in masks.iter().enumerate() {
+        mid.insert(m, i);
+    }
+    let mcount = masks.len();
+    let mut join = vec![-1i32; n * mcount * n * modulus];
+    for row in 0..n {
+        for mi in 0..mcount {
+            for label in 0..n {
+                for ori in 0..modulus {
+                    let m = masks[mi] | local[(row * n + label) * modulus + ori];
+                    if m.count_ones() as usize <= budget {
+                        if let Some(&idx) = mid.get(&m) {
+                            join[((row * mcount + mi) * n + label) * modulus + ori] = idx as i32;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let mut subsets: Vec<Vec<usize>> = vec![Vec::new(); n + 1];
+    let mut sub_index = vec![vec![-1i32; 1 << n]; n + 1];
+    for m in 0..(1usize << n) {
+        let k = m.count_ones() as usize;
+        sub_index[k][m] = subsets[k].len() as i32;
+        subsets[k].push(m);
+    }
+    let mut prev = vec![0u64; 2 * modulus * mcount];
+    prev[0] = 1;
+    for row in 0..n {
+        let cur_n = subsets[row].len();
+        let next_n = subsets[row + 1].len();
+        let mut next = vec![0u64; next_n * 2 * modulus * mcount];
+        for si in 0..cur_n {
+            let used = subsets[row][si];
+            for p in 0..2usize {
+                for r in 0..modulus {
+                    let base = ((si * 2 + p) * modulus + r) * mcount;
+                    for mi in 0..mcount {
+                        let val = prev[base + mi];
+                        if val == 0 {
+                            continue;
+                        }
+                        for label in 0..n {
+                            if used >> label & 1 != 0 {
+                                continue;
+                            }
+                            let inv = ((used >> (label + 1)).count_ones() & 1) as usize;
+                            let np = p ^ inv;
+                            let nu = used | (1 << label);
+                            let nsi = sub_index[row + 1][nu] as usize;
+                            for ori in 0..modulus {
+                                let nmi = join[((row * mcount + mi) * n + label) * modulus + ori];
+                                if nmi < 0 {
+                                    continue;
+                                }
+                                let ix = ((nsi * 2 + np) * modulus + (r + ori) % modulus)
+                                    * mcount
+                                    + nmi as usize;
+                                next[ix] += val;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        prev = next;
+    }
+    let mut counts = vec![[0u64; 2]; mcount];
+    let full = (1usize << n) - 1;
+    let si = sub_index[n][full] as usize;
+    for p in 0..2usize {
+        for mi in 0..mcount {
+            let ix = ((si * 2 + p) * modulus) * mcount + mi;
+            counts[mi][p] = prev[ix];
+        }
+    }
+    SectorCounts { masks, counts }
+}
+
+pub fn joint_count(e: &SectorCounts, c: &SectorCounts, budget: usize) -> u128 {
+    let mut total = 0u128;
+    for i in 0..e.masks.len() {
+        for j in 0..c.masks.len() {
+            if (e.masks[i] | c.masks[j]).count_ones() as usize > budget {
+                continue;
+            }
+            for p in 0..2 {
+                total += e.counts[i][p] as u128 * c.counts[j][p] as u128;
+            }
+        }
+    }
+    total
+}
