@@ -182,3 +182,95 @@ impl Default for Ctx {
 
 impl Ctx {
     pub fn new() -> Self {
+        Self {
+            rng: Mt19937::new(1223),
+            cache: HashMap::new(),
+            s1: 0,
+            s2: 0,
+            maxriv: 0,
+        }
+    }
+
+    /// A uniformly sampled legal paired frame: edge and corner permutations of
+    /// equal sign with zero orientation sum in each sector.
+    pub fn legal(&mut self) -> W {
+        let mut p: Vec<i32> = (0..12).collect();
+        let mut c: Vec<i32> = (0..8).collect();
+        self.rng.shuffle_libstdcxx(&mut p);
+        self.rng.shuffle_libstdcxx(&mut c);
+        if inv(&p) != inv(&c) {
+            c.swap(0, 1);
+        }
+        let mut w = [0i32; 24];
+        let mut e = [0i32; 24];
+        let mut k = [0i32; 24];
+        let mut s = 0i32;
+        for i in 0..12 {
+            let u = if i < 11 {
+                (self.rng.next_u32() % 2) as i32
+            } else {
+                s % 2
+            };
+            s += u;
+            for j in 0..2 {
+                e[2 * i + j] = EL[p[i] as usize][((j as i32 + u) % 2) as usize];
+            }
+        }
+        s = 0;
+        for i in 0..8 {
+            let u = if i < 7 {
+                (self.rng.next_u32() % 3) as i32
+            } else {
+                (3 - s % 3) % 3
+            };
+            s += u;
+            for j in 0..3 {
+                k[3 * i + j] = CL[c[i] as usize][((j as i32 + u) % 3) as usize];
+            }
+        }
+        for i in 0..24 {
+            w[i] = e[i] * 6 + k[i];
+        }
+        w
+    }
+
+    /// `N2(w)`: `near(w, 2)` behind the bounded cache.
+    pub fn n2(&mut self, w: &W) -> Vec<W> {
+        if let Some(v) = self.cache.get(w) {
+            return v.clone();
+        }
+        if self.cache.len() > 20000 {
+            self.cache.clear();
+        }
+        let v = near(w, 2);
+        self.cache.insert(*w, v.clone());
+        v
+    }
+
+    /// Strategy: target report `z`; the adversary answers `z` where some
+    /// surviving candidate still permits it, else truth. Returns the reads `T`.
+    pub fn run(&mut self, x: &W, e: i32, mode: i32) -> i32 {
+        let mut cnt: [BTreeMap<i32, i32>; 24] = std::array::from_fn(|_| BTreeMap::new());
+        let mut w: W = [0; 24];
+        let mut init = [false; 24];
+        let mut spent = 0;
+        let mut t = 0;
+        let mut z = *x;
+        if mode == 0 {
+            let mut p: Vec<(usize, usize)> = Vec::new();
+            for i in 0..24 {
+                for j in i + 1..24 {
+                    if i / 2 != j / 2 && x[i ^ 1] / 6 == x[j ^ 1] / 6 {
+                        p.push((i, j));
+                    }
+                }
+            }
+            let (i, j) = p[(self.rng.next_u32() as usize) % p.len()];
+            let a = z[i] / 6;
+            let b = z[j] / 6;
+            z[i] = b * 6 + z[i] % 6;
+            z[j] = a * 6 + z[j] % 6;
+        } else if mode == 1 {
+            let i = (self.rng.next_u32() % 24) as usize;
+            z[i] = (self.rng.next_u32() % 6) as i32 * 6 + z[i] % 6;
+        } else if mode == 2 {
