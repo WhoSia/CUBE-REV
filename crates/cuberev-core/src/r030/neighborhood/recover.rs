@@ -98,3 +98,62 @@ pub fn parse(s: &str) -> i32 {
 
 pub fn name(q: usize) -> String {
     let mut x = String::new();
+    x.push("LRDUBF".as_bytes()[q / 3] as char);
+    let k = q % 3;
+    if k == 1 {
+        x.push('2');
+    } else if k != if q / 3 % 2 == 1 { 2 } else { 0 } {
+        x.push('\'');
+    }
+    x
+}
+
+pub fn neighbors(c: &Cube48, args: &[String]) -> (String, i32) {
+    if args.len() < 3 {
+        return (String::new(), 2);
+    }
+    let radius: i32 = match args[1].parse() {
+        Ok(v) => v,
+        Err(_) => return (String::new(), 2),
+    };
+    let limit: i32 = match args[2].parse() {
+        Ok(v) => v,
+        Err(_) => return (String::new(), 2),
+    };
+    if radius < 0 || radius > 4 || limit < 0 {
+        return (String::new(), 2);
+    }
+    let mut start = c.id;
+    for a in &args[3..] {
+        let q = parse(a);
+        if q < 0 {
+            return (String::new(), 2);
+        }
+        start = compose(&c.moves[q as usize], &start);
+    }
+    let b = ball(c, radius as u8, &start);
+    let mut out = String::new();
+    writeln!(out, "total={} (includes anchor)", b.nodes.len()).unwrap();
+    let mut i = 1usize;
+    while i < b.nodes.len() && i <= limit as usize {
+        let x = &b.nodes[i];
+        let mut path = Vec::new();
+        let mut j = i;
+        while b.nodes[j].parent >= 0 {
+            path.push(b.nodes[j].mv as usize);
+            j = b.nodes[j].parent as usize;
+        }
+        path.reverse();
+        write!(out, "distance={} moves=", x.d).unwrap();
+        for q in path {
+            write!(out, "{} ", name(q)).unwrap();
+        }
+        write!(out, " colors=").unwrap();
+        for v in x.colors {
+            out.push("LRDUBF".as_bytes()[v as usize] as char);
+        }
+        out.push('\n');
+        i += 1;
+    }
+    (out, 0)
+}
