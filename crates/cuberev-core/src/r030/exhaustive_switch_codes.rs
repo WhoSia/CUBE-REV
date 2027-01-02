@@ -292,3 +292,101 @@ pub fn run(arg: Option<&str>) -> (String, i32) {
             for v in order {
                 let x = word(v, n, q);
                 let ok = code.iter().all(|y| dist(&x, y) >= dmin);
+                if ok {
+                    code.push(x);
+                }
+                if code.len() >= cap {
+                    break;
+                }
+            }
+            let (mut lam, mut tw) = (0i32, 0i32);
+            for v in 0..big_n {
+                let x = word(v, n, q);
+                let (mut a, mut b) = (0, 0);
+                let mut sup: Vec<u32> = Vec::new();
+                for y in &code {
+                    let d = dist(&x, y);
+                    if d <= 1 {
+                        a += 1;
+                    }
+                    if d == 2 {
+                        b += 1;
+                    }
+                    if d == 2 {
+                        let mut m = 0u32;
+                        for i in 0..n {
+                            if x[i] != y[i] {
+                                m |= 1 << i;
+                            }
+                        }
+                        sup.push(m);
+                    }
+                }
+                if a > 0 {
+                    lam = lam.max(b);
+                } else if sup.len() > 1 {
+                    let mut u = 0u32;
+                    let tt = tau(n, &sup, &mut u);
+                    tw = tw.max(tt);
+                }
+            }
+            let mut search = Search {
+                n,
+                q,
+                e,
+                k,
+                short_tail,
+                latched,
+                code,
+                memo: HashMap::new(),
+                nodes: 0,
+                sw: 0,
+                bad: false,
+                tau_max: 0,
+            };
+            let mut s = State {
+                c: vec![vec![0; q]; n],
+                w: vec![0; n],
+            };
+            let v = search.go(&mut s, -2);
+            let main_ = if e % 2 == 1 {
+                (n as i32 * (k + 1)).max(n as i32 * k + 8)
+            } else {
+                n as i32 * k + tw.max(5)
+            };
+            let mut near = 0;
+            for kk in 1..=(e / 3 + 1) {
+                near = near.max(
+                    (n as i32 - 3 - 2 * lam) * kk
+                        + 2 * e
+                        + 2
+                        + lam * (e - 2 * kk + 3)
+                        + 2 * lam * kk,
+                );
+            }
+            let bound = main_.max(near);
+            tsw += search.sw;
+            let fail = search.bad || v > bound;
+            out.push_str(&format!(
+                "n{} q{} e{} |C|{} Lam{} tau{} worst {} main {} bound {} switches {} {}\n",
+                n,
+                q,
+                e,
+                search.code.len(),
+                lam,
+                tw,
+                v,
+                main_,
+                bound,
+                search.sw,
+                if fail { "FAIL" } else { "ok" }
+            ));
+            if fail {
+                return (out, 1);
+            }
+            tests += 1;
+        }
+    }
+    out.push_str(&format!("PASS {} switches {}\n", tests, tsw));
+    (out, 0)
+}
