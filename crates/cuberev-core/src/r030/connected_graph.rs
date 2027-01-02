@@ -198,3 +198,103 @@ fn audit(g: &Graph, t: &Tree) -> AuditResult {
         for m in 0u32..=full {
             if (m >> bit) & 1 == 0 {
                 any[m as usize] |= any[(m | (1u32 << bit)) as usize];
+                same[m as usize] |= same[(m | (1u32 << bit)) as usize];
+            }
+        }
+    }
+    a.k_known = (2 * n) as i32;
+    a.k_unknown = (2 * n) as i32;
+    for m in 0u32..=full {
+        if same[m as usize] == 0 {
+            a.k_known = a.k_known.min(m.count_ones() as i32);
+        }
+        if any[m as usize] == 0 {
+            a.k_unknown = a.k_unknown.min(m.count_ones() as i32);
+        }
+    }
+    let forest = n as i32 == g.v as i32 - t.comps;
+    if t.comps == 1 || forest {
+        let expected_u = if forest { n as i32 - 1 } else { 2 * n as i32 - g.v as i32 };
+        let expected_k = expected_u - (!forest) as i32;
+        assert!(a.k_known == expected_k && a.k_unknown == expected_u);
+        let mut w = witness(g, t, false);
+        assert!(
+            any[w as usize] == 0
+                && same[w as usize] == 0
+                && w.count_ones() as i32 == expected_u
+        );
+        if !forest {
+            w = witness(g, t, true);
+            assert!(same[w as usize] == 0 && w.count_ones() as i32 == expected_k);
+        }
+    }
+    a
+}
+
+pub fn run() -> String {
+    let mut out = String::new();
+    let mut states: u64 = 0;
+    let mut connected = 0i32;
+    let mut forests = 0i32;
+    let mut cyclic = 0i32;
+    let mut disconnected = 0i32;
+    let mut all = 0i32;
+    for v in 2..=5usize {
+        let mut edges: Vec<Edge> = Vec::new();
+        for i in 0..v {
+            for j in i + 1..v {
+                edges.push((i, j));
+            }
+        }
+        let mut cv = 0i32;
+        let mut fv = 0i32;
+        let mut dv = 0i32;
+        let mut sv: u64 = 0;
+        for mask in 1u32..(1u32 << edges.len()) {
+            if mask.count_ones() > 7 {
+                continue;
+            }
+            let mut e: Vec<Edge> = Vec::new();
+            for j in 0..edges.len() {
+                if (mask >> j) & 1 == 1 {
+                    e.push(edges[j]);
+                }
+            }
+            let g = Graph::new(v, e);
+            if g.a.iter().any(|x| x.is_empty()) {
+                continue;
+            }
+            let t = spanning(&g);
+            let f = g.e.len() as i32 == v as i32 - t.comps;
+            if t.comps != 1 && !f {
+                continue;
+            }
+            let a = audit(&g, &t);
+            all += 1;
+            states += a.states;
+            sv += a.states;
+            if t.comps == 1 {
+                connected += 1;
+                cv += 1;
+                if !f {
+                    cyclic += 1;
+                }
+            } else {
+                disconnected += 1;
+                dv += 1;
+            }
+            if f {
+                forests += 1;
+                fv += 1;
+            }
+        }
+        out.push_str(&format!(
+            "vertices={v} connected={cv} forests={fv} disconnected_forests={dv} raw_states={sv}\n"
+        ));
+    }
+    out.push_str(&format!(
+        "graphs={all} connected={connected} cyclic_connected={cyclic} forests={forests} disconnected_forests={disconnected} raw_states={states}\n"
+    ));
+    out.push_str("PASS: raw signed observations and constructive masks agree\n");
+    out
+}
