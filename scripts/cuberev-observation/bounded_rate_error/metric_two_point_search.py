@@ -177,3 +177,60 @@ def ub_general(queries, a, b):
                for c, vecs in queries for ms in [min(u + v for u, v in vecs)])
 
 
+def assert_metric_query(vecs):
+    """Validate that reply hit vectors come from an integer pseudometric on the two
+    hypotheses: the sup pseudometric d(p, q) = max(|du|, |dv|) is a metric, hyp i
+    answers with its zero-hit reply x_i, and d(x_i, a) equals a's hit on i."""
+    k = len(vecs)
+    D = [[max(abs(vecs[p][0] - vecs[q][0]), abs(vecs[p][1] - vecs[q][1]))
+          for q in range(k)] for p in range(k)]
+    for p in range(k):
+        assert D[p][p] == 0
+        for q in range(k):
+            assert D[p][q] == D[q][p]
+            assert all(D[p][q] <= D[p][m] + D[m][q] for m in range(k))
+    x = [next(a for a in range(k) if vecs[a][i] == 0) for i in (0, 1)]
+    assert x[0] != x[1]
+    for i in (0, 1):
+        assert all(D[x[i]][a] == vecs[a][i] for a in range(k))
+    return D[x[0]][x[1]]
+
+
+def multi_types(Dlist, Clist, max_extra):
+    types = []
+    for D in Dlist:
+        base = [(0, D), (D, 0)]
+        extra = [(u, v) for u in range(0, D + 1) for v in range(0, D + 1)
+                 if (u, v) not in base and abs(u - v) <= D <= u + v]
+        maxr = len(extra) if max_extra is None else min(max_extra, len(extra))
+        for r in range(0, maxr + 1):
+            for sub in combinations(extra, r):
+                for c in Clist:
+                    types.append((c, tuple(sorted(set(base + list(sub))))))
+    return types
+
+
+def sweep_general(games, amax, bmax, label, best):
+    records = 0
+    for qs in games:
+        V = adaptive_general(qs, amax, bmax)
+        for a in range(2, amax + 1):
+            for b in range(a, bmax + 1):
+                A = V[a][b]
+                if A >= INF or A <= 0:
+                    continue
+                u = ub_general(qs, a, b)
+                if Fraction(u, A) <= best:
+                    continue
+                F = fixed_general(qs, a, b)
+                if F >= INF:
+                    continue
+                r = Fraction(F, A)
+                if r > best:
+                    best = r
+                    records += 1
+                    emit(f"  record [{label}] qs={qs} r=({a},{b}) A={A} F={F} "
+                         f"ratio={r} ({float(r):.4f})")
+    return best, records
+
+
