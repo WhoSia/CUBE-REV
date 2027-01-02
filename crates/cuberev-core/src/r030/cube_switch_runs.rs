@@ -265,3 +265,91 @@ fn play(
         if mode == 3 && t > 24 * k - 30 && ctx.rng.next_u32() % 3 != 0 {
             a = (z[qy] + 6) % 36;
             okz = le[0] + i32::from(a != x[qy]) <= e;
+        }
+        if !okz {
+            let c: Vec<usize> = (0..live.len()).filter(|&i| le[i] <= e).collect();
+            a = live[c[(ctx.rng.next_u32() as usize) % c.len()]][qy];
+        }
+        for i in 0..live.len() {
+            le[i] += i32::from(live[i][qy] != a);
+        }
+        *cnt[qy].entry(a).or_insert(0) += 1;
+        t += 1;
+        if !init[qy] || *cnt[qy].get(&a).unwrap_or(&0) > *cnt[qy].get(&w[qy]).unwrap_or(&0) {
+            w[qy] = a;
+            init[qy] = true;
+        }
+    }
+}
+
+/// Stdout of the reference program and its exit code.
+pub fn run() -> (String, i32) {
+    let mut ctx = Ctx::new();
+    let (mut out, _) = ctx.protocol();
+    ctx.s1 = 0;
+    ctx.s2 = 0;
+    let mut tails: HashMap<W, Vec<usize>> = HashMap::new();
+    let mut sw = 0i64;
+    let mut max_tau = 0i64;
+    let mut runs = 0i64;
+    let mut bad = false;
+    for e in [2, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 20, 21] {
+        let l = 12 * (e + 1) + 5 * ((e + 1) % 2);
+        out.push_str(&format!("switch e={} L {} observed", e, l));
+        for mode in 0..4 {
+            let mut mx = 0;
+            for t in 0..80 {
+                let x = ctx.legal();
+                let mut z = x;
+                let mut p: Vec<(usize, usize)> = Vec::new();
+                for i in 0..24 {
+                    for j in i + 1..24 {
+                        if i / 2 != j / 2 && x[i ^ 1] / 6 == x[j ^ 1] / 6 {
+                            p.push((i, j));
+                        }
+                    }
+                }
+                let (i, j) = p[(ctx.rng.next_u32() as usize) % p.len()];
+                if t % 4 != 0 {
+                    let a = z[i] / 6;
+                    let b = z[j] / 6;
+                    z[i] = b * 6 + z[i] % 6;
+                    z[j] = a * 6 + z[j] % 6;
+                } else {
+                    // C++17 sequences the right operand of `z[g()%24] = g()%36`
+                    // before the left: the symbol is drawn first, then the address.
+                    for _ in 0..2 {
+                        let v = (ctx.rng.next_u32() % 36) as i32;
+                        let i = (ctx.rng.next_u32() % 24) as usize;
+                        z[i] = v;
+                    }
+                }
+                mx = mx.max(play(
+                    &mut ctx,
+                    &x,
+                    &z,
+                    e,
+                    mode,
+                    &mut tails,
+                    &mut sw,
+                    &mut max_tau,
+                ));
+                runs += 1;
+            }
+            out.push_str(&format!(" m{}:{}", mode, mx));
+            if mx > l {
+                bad = true;
+            }
+        }
+        out.push_str(if bad { " FAIL\n" } else { "\n" });
+    }
+    out.push_str(&format!(
+        "{} runs={} switches={} max closing tail={}\n",
+        if bad { "FAIL" } else { "PASS" },
+        runs,
+        sw,
+        max_tau
+    ));
+    let code = i32::from(bad || max_tau > 17);
+    (out, code)
+}
