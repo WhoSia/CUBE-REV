@@ -81,3 +81,86 @@ impl Search {
             let mut t = 0;
             let a = s.c[i][s.w[i] as usize];
             let mut o = 0;
+            for b in 0..self.q {
+                t += s.c[i][b];
+                if b as i32 != s.w[i] {
+                    o = o.max(s.c[i][b]);
+                }
+            }
+            b_sum += t - a;
+            m.push((a - o, i as i32));
+        }
+        m.sort_unstable();
+        let r = self.e - b_sum;
+        let near = self.code.iter().any(|x| dist(x, &s.w) <= 1);
+        let mut qy = m[0].1 as usize;
+
+        if near && m[0].0 + m[1].0 + m[2].0 > r {
+            let mut cnt = 0;
+            for &k in &al {
+                let d = dist(&self.code[k], &s.w);
+                if d > 2 {
+                    self.bad = true;
+                }
+                if d == 2 {
+                    cnt += 1;
+                }
+            }
+            self.lam_seen = self.lam_seen.max(cnt);
+            for i in 0..self.n {
+                if self.code[al[0]][i] != self.code[al[1]][i] {
+                    qy = i;
+                    break;
+                }
+            }
+        } else if m[1].0 + m[2].0 > r {
+            let mut z = BTreeSet::new();
+            for &k in &al {
+                if dist(&self.code[k], &s.w) != 2
+                    || self.code[k][qy] == s.w[qy]
+                    || !z.insert(self.code[k][qy])
+                {
+                    self.bad = true;
+                }
+            }
+        }
+
+        let mut best = -1_000_000;
+        let keep = s.w[qy];
+        for a in 0..self.q {
+            s.c[qy][a] += 1;
+            if s.c[qy][a] > s.c[qy][s.w[qy] as usize] {
+                s.w[qy] = a as i32;
+            }
+            let v = self.go(s);
+            s.c[qy][a] -= 1;
+            s.w[qy] = keep;
+            if v > -900_000 {
+                best = best.max(v + 1);
+            }
+        }
+        self.memo.insert(key, best);
+        best
+    }
+}
+
+/// Stdout of the reference program and its exit code.
+pub fn run(arg: Option<&str>) -> (String, i32) {
+    let dmin = if arg.is_some() { 2 } else { 3 };
+    let mut g = Mt19937::new(20_261_223);
+    let mut out = String::new();
+    let mut tests = 0;
+    let configs: [[usize; 3]; 7] = [
+        [6, 2, 4],
+        [6, 2, 5],
+        [7, 2, 4],
+        [6, 3, 3],
+        [7, 3, 2],
+        [6, 3, 4],
+        [8, 2, 3],
+    ];
+    for cfg in configs {
+        for t in 0..6 {
+            let (n, q, e) = (cfg[0], cfg[1], cfg[2] as i32);
+            let big_n = q.pow(n as u32);
+            let mut order: Vec<usize> = (0..big_n).collect();
