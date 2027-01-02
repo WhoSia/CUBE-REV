@@ -98,3 +98,22 @@ pub fn run() -> String {
         p.clear();
         p.push(i);
         walk(1 << i, &l, &mut p, &mut paths);
+    }
+    // Independent direct parent-map enumeration; compare rooted forests and ancestor-path incidences.
+    let part = [0usize, 1, 2, 0, 1, 2];
+    let vv = [2usize, 3, 4, 5];
+    let mut par = [0usize; 6];
+    let mut raw = 0i32;
+    let mut raw_paths = [0i32; 4];
+    visit_raw(0, &part, &vv, &mut par, &mut raw, &mut raw_paths);
+    assert!(raw == forests && paths == raw_paths && forests == 160);
+    assert!(paths[1] == 328 && paths[2] == 80 && paths[3] == 12);
+    let dags = (12 * forests - paths[1] - paths[2] - paths[3]) / 2;
+    assert_eq!(dags, 750);
+    let duplicate = 12 * 2 * dags;
+    assert_eq!(duplicate, 18000);
+    format!(
+        "marked_triangle_tree_count={marked} rooted_forests={forests} path_incidence={},{},{} dags_per_sink_pair={dags} duplicate_signed_sectors={duplicate}\nPASS: determinant and raw parent-map counts agree\n",
+        paths[1], paths[2], paths[3]
+    )
+}
