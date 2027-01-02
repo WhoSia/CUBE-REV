@@ -231,3 +231,29 @@ Lemma: under this rule `h_1 <= k` and `h_2 <= 2k-1` hold after every prefix whos
 Proof: `h_1 <= k` holds by construction. Suppose the rule puts `D` on hypothesis 2, so `h_1 + D >= k+1`, and assume for contradiction `h_2 + D >= 2k`. The total cost after this query is `h_1 + h_2 + D <= 2k`, so `h_1 = 0` and `h_2 + D = 2k`. Because `h_1 = 0`, every earlier query was placed on hypothesis 2, hence by the rule every earlier query had distance `D' >= k+1` (a query with `D' <= k` would have been placed on hypothesis 1 while `h_1 = 0`). If an earlier query exists then `h_2 >= k+1`, so `D = 2k - h_2 <= k-1`, contradicting `h_1 + D >= k+1`. If none exists then `h_2 = 0` and `D = 2k`, impossible because `D <= 2k-1`. End of proof.
 
 Both hypotheses therefore stay alive through every play of total cost at most `2k`, so `A >= 2k+1`; with the strategy above, `A = 2k+1`.
+
+### Fixed upper bound: F_int <= 3k
+
+Every reply word splits the total distance `T` of the multiset between the two hypotheses (`h_1 + h_2 = T`). If `T >= a+b-1 = 3k`, both surviving would mean `h_1 <= a-1 = k` and `h_2 <= b-1 = 2k-1`, giving `T <= 3k-1`, impossible. So any multiset of total distance `3k` closes, for instance three copies of `(k,k)` or `3k` copies of `(1,1)`; its cost is `3k`.
+
+### Fixed lower bound: F_int >= 3k
+
+Let a multiset contain `x` copies of distance `2k-1`, `y` copies of `k` and `z` copies of `1`. Its total distance equals its cost, `T = (2k-1)x + ky + z`. The reachable hit pairs `(h_1, h_2)` are the splits `(s, T-s)` over subset sums `s` of the multiset, so the multiset closes iff no subset sum lies in the integer interval `[T-2k+1, k]` (survival needs `s <= k` and `T-s <= 2k-1`).
+
+Take `T <= 3k-1`, so `T-2k+1 <= k`. We exhibit a subset sum in that interval, i.e. a reply word leaving both hypotheses alive.
+
+- `y >= 1`: `s = k` from one `k`-query; then `T - s <= 3k-1-k = 2k-1`.
+- `y = 0, x = 0`: only unit queries. If `T <= k` take `s = T` (`T-s = 0`); if `T > k` take `s = k` (`T-s = T-k <= 2k-1`).
+- `y = 0, x = 1`: `T = 2k-1+z <= 3k-1` gives `z <= k`; take `s = z` (all unit queries), so `s <= k` and `T-s = 2k-1`.
+- `y = 0, x >= 2`: `T >= 2(2k-1) = 4k-2 > 3k-1` because `k >= 2`, impossible.
+
+So no multiset of cost at most `3k-1` closes and `F_int >= 3k`. With the upper bound, `F_int = 3k`. End of proof.
+
+### Remarks and checks
+
+- Every one of the three queries matters: dropping any single query gives `A = F_int = 3k` (ratio 1) for `k = 2..10` (computed). In particular the two-query set `{(1,1),(k,k)}` alone has `A = 3k`.
+- In this cost-equals-distance two-reply model `h_1 + h_2 = cost` always, so adaptive play is online placement of items of sizes in `{1,k,2k-1}` into bins of capacities `k` and `2k-1`, and `F_int <= a+b-1` holds for every such game. The family attains the maximal fixed cost `a+b-1 = 3k` while `A = 2k+1 < 3k`.
+- On the box `1 <= a <= k+1`, `1 <= b <= 2k` the family's query set has `A = F_int` at every cell except the corner `(k+1, 2k)` (computed for `k = 2..7`): the gap is a single-corner effect.
+- The family has two replies per query. The line-metric family above needs its third reply `(2, n-1)` on `E` (dropping it gives `A = F_int`), so the two-reply restriction is what caps this family at `3/2`.
+- Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_two_point_proof.py`, receipt `metric_two_point_proof_receipt.txt`. It checks `k = 2..40` by residual dynamic programming and subset-sum search; recomputes `k = 2..8` with the independent `metric_gap.solve` for `A` and a multiset search using `metric_gap.closes` for `F_int`; enumerates raw reply words for `k = 2..4` and confirms that no closing multiset of cost at most `3k-1` exists for `k = 2..5`; runs the negative controls and the box check; and certifies a three-reply metric game of ratio exactly `3/2`. No independent human review and no Lean formalisation.
+
