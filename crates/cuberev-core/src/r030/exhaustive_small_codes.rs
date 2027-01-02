@@ -164,3 +164,86 @@ pub fn run(arg: Option<&str>) -> (String, i32) {
             let (n, q, e) = (cfg[0], cfg[1], cfg[2] as i32);
             let big_n = q.pow(n as u32);
             let mut order: Vec<usize> = (0..big_n).collect();
+            g.shuffle_libstdcxx(&mut order);
+            let cap = if t < 3 {
+                1000
+            } else {
+                3 + (g.next_u32() % 6) as usize
+            };
+            let mut code: Vec<Vec<i32>> = Vec::new();
+            for v in order {
+                let x = word(v, n, q);
+                let ok = code.iter().all(|y| dist(&x, y) >= dmin);
+                if ok {
+                    code.push(x);
+                }
+                if code.len() >= cap {
+                    break;
+                }
+            }
+            let mut lam = 0;
+            for v in 0..big_n {
+                let x = word(v, n, q);
+                let (mut a, mut b) = (0, 0);
+                for y in &code {
+                    let d = dist(&x, y);
+                    if d <= 1 {
+                        a += 1;
+                    }
+                    if d == 2 {
+                        b += 1;
+                    }
+                }
+                if a > 0 {
+                    lam = lam.max(b);
+                }
+            }
+            let mut s = State {
+                c: vec![vec![0; q]; n],
+                w: vec![0; n],
+            };
+            let mut search = Search {
+                n,
+                q,
+                e,
+                code,
+                memo: HashMap::new(),
+                nodes: 0,
+                bad: false,
+                lam_seen: 0,
+            };
+            let v = search.go(&mut s);
+            let k = e / 2;
+            let b2 = if e % 2 == 1 {
+                n as i32 * (k + 1) + 2
+            } else {
+                n as i32 * (k + 1) - 1
+            };
+            let mut b1 = 0;
+            for kk in 1..=(e / 3 + 1) {
+                b1 = b1.max((n as i32 - 3 - 2 * lam) * kk + 2 * e + 2 + lam * (e + 3));
+            }
+            let bound = b1.max(b2);
+            let fail = search.bad || v > bound;
+            out.push_str(&format!(
+                "n{} q{} e{} |C|{} Lam{} worst {} S2bound {} bound {} nodes {} {}\n",
+                n,
+                q,
+                e,
+                search.code.len(),
+                lam,
+                v,
+                b2,
+                bound,
+                search.nodes,
+                if fail { "FAIL" } else { "ok" }
+            ));
+            if fail {
+                return (out, 1);
+            }
+            tests += 1;
+        }
+    }
+    out.push_str(&format!("PASS {}\n", tests));
+    (out, 0)
+}
