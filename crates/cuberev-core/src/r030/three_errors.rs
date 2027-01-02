@@ -333,3 +333,86 @@ pub fn run() -> (String, i32) {
             }
             let (mut lam, mut worst) = (0i32, 0i32);
             let mut lives: Vec<Vec<L>> = Vec::new();
+            let mut ws: Vec<Vec<i32>> = Vec::new();
+            for v in 0..tmax {
+                let w = word(v, n, q);
+                let mut l: Vec<L> = Vec::new();
+                let (mut nr, mut two) = (0, 0);
+                for y in &code {
+                    let d = hd(y, &w);
+                    if d <= 1 {
+                        nr += 1;
+                    }
+                    if d == 2 {
+                        two += 1;
+                    }
+                    if d <= 3 {
+                        l.push(L {
+                            x: y.clone(),
+                            r: 3 - d,
+                        });
+                    }
+                }
+                if nr > 0 {
+                    lam = lam.max(two);
+                }
+                lives.push(l);
+                ws.push(w);
+            }
+            let mut pairs = true;
+            for x in &code {
+                let mut free = false;
+                let mut a = 0;
+                while a < n && !free {
+                    let mut b = a + 1;
+                    while b < n && !free {
+                        let mut sup = false;
+                        for y in &code {
+                            if hd(x, y) == 3 && x[a] != y[a] && x[b] != y[b] {
+                                sup = true;
+                            }
+                        }
+                        free = !sup;
+                        b += 1;
+                    }
+                    a += 1;
+                }
+                pairs &= free;
+            }
+            if 2 * lam + 2 > n as i32 || !pairs {
+                skipped += 1;
+                continue;
+            }
+            let mut game = Game {
+                n,
+                reply: Reply::None,
+            };
+            for i in 0..ws.len() {
+                worst = worst.max(game.second(&mut g2, &lives[i], &ws[i]));
+            }
+            let ok = worst <= n as i32;
+            out.push_str(&format!(
+                "n{} q{} |C|{} Lam{} second-stage worst {} bound {} {}\n",
+                n,
+                q,
+                code.len(),
+                lam,
+                worst,
+                n,
+                if ok { "ok" } else { "FAIL" }
+            ));
+            if !ok {
+                return (out, 1);
+            }
+            tests += 1;
+        }
+    }
+    out.push_str(&format!(
+        "small codes PASS {} (outside the hypotheses: {})\n",
+        tests, skipped
+    ));
+    {
+        let c: Vec<Vec<i32>> = vec![
+            vec![0, 0, 0, 0, 0, 0, 0, 0],
+            vec![0, 0, 0, 0, 1, 1, 1, 0],
+            vec![0, 0, 0, 0, 1, 2, 0, 1],
