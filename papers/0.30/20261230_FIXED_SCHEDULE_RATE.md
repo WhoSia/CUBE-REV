@@ -175,6 +175,33 @@ Status: REFUTED for "the ratio is 1 when `M=2`", and therefore for `sup F_int/A 
 
 Take two hypotheses with true answers `0` and `1` to every query, so each reply to query `q` adds `d_q` hits to exactly one of them. This satisfies (A1)-(A4). With residuals `(3,4)` and three queries `(d, cost) = (1,1), (2,2), (3,3)`, the adaptive value is `A=5` and the cheapest fixed schedule costs `F=6`.
 
-The family with residuals `(k+1, 2k)` and `(d, cost)` equal to `(1,1), (k,k), (2k-1,2k-1)` has `A=2k+1` and `F=3k` for every `k=2..40` (computed, not proved). If the formulas hold for all `k`, the ratio tends to `3/2` (CONJECTURE). The proved upper bound `F_int <= M*A` gives `2` here, so `sup F_int/A` for `M=2` lies between the computed values (up to `40` in `k`: `120/81`) and `2`; its exact value is OPEN. No conclusion for `M>=3` follows.
+The family with residuals `(k+1, 2k)` and `(d, cost)` equal to `(1,1), (k,k), (2k-1,2k-1)` has `A=2k+1` and `F=3k` for every `k=2..40` (computed, not proved). If the formulas hold for all `k`, the ratio tends to `3/2` (CONJECTURE). The proved upper bound `F_int <= M*A` gives `2` here, so `sup F_int/A` for `M=2` lies between the computed values (up to `40` in `k`: `120/81`) and `2`; its exact value was left open here; the next section gives a family approaching `2`. No conclusion for `M>=3` follows.
 
 Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_two_point.py`, receipt `metric_two_point_receipt.txt`. The script checks `k=2..4` a second way, by enumerating every reply word.
+
+## Two hypotheses: a three-point line metric approaches ratio 2 (2027-01-02)
+
+Status: COMPUTATIONALLY VERIFIED for `n=2..40` (`metric_line_point.py`). The statement for every `n>=2` is a CONJECTURE pending independent review: a short written argument follows. Not in Lean, novelty unchecked.
+
+Family, for `n>=2`: residuals `(n+1, n)`, true answers at points `x0=0` and `x1` of a line, metric `|p-q|`.
+
+| query | cost | `x1` | replies as hits `(h0, h1)` |
+|---|---|---|---|
+| `U` | `1` | `1` | `(1,0)`, `(0,1)` |
+| `B` | `n-1` | `n` | `(n,0)`, `(0,n)` |
+| `E` | `n-1` | `n+1` | `(n+1,0)`, `(0,n+1)`, `(2,n-1)` (reply at point `2`) |
+
+Claim: `A = n` and `F_int = 2n-2`, so `F_int/A = 2 - 2/n`.
+
+- `A <= n`: ask `U`. After `(1,0)` the residuals are `(n,n)` and either reply to `B` kills one. After `(0,1)` they are `(n+1,n-1)` and every reply to `E` kills one.
+- `A >= n`: within cost `n-1` one can ask at most `n-1` copies of `U` (total hits `n-1 < 2n`), or exactly one `B` or `E`, which has a surviving reply (`(n,0)` and `(2,n-1)`).
+- `F_int <= 2n-2`: ask `E` and `B`. If `E` replies `(2,n-1)`, then `h1` needs one more hit and `h0` needs `n-1`; both replies to `B` give one of them `n`.
+- `F_int >= 2n-2`: a multiset of cost at most `2n-3` holds at most one of `B`, `E`. With neither it has at most `2n-3` unit hits, fewer than `r0+r1-1 = 2n`. With one `E` and `t <= n-2` copies of `U`, answer `E` by `(2,n-1)` and every `U` by `(1,0)`. With one `B` and `t <= n-2` copies of `U`, answer `B` by `(n,0)` and every `U` by `(0,1)`. Both hypotheses survive.
+
+Consequences, with the same statuses as above:
+
+- The third reply is what matters: without it `A = F_int`, and without `U` also `A = F_int` (negative controls at `n=10`). With two-point queries only, the searches of the previous section and of this run found nothing above `3/2`.
+- Together with the upper bound `F_int <= M*A` of the addendum, `sup F_int/A = 2 = M` at `M=2`, not `M-1`. This rests on that bound, which is itself pending independent review.
+- OPEN: whether `sup F_int/A = M` for `M>=3`.
+
+Replay: `python3 scripts/cuberev-observation/bounded_rate_error/metric_line_point.py`, receipt `metric_line_point_receipt.txt`. The script also enumerates every reply word for `n=2..7`.

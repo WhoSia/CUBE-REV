@@ -1,0 +1,9 @@
+n=2 residuals=(3,2) A=2 F=2 ratio=1.000000
+n=3 residuals=(4,3) A=3 F=4 ratio=1.333333
+n=5 residuals=(6,5) A=5 F=8 ratio=1.600000
+n=10 residuals=(11,10) A=10 F=18 ratio=1.800000
+n=20 residuals=(21,20) A=20 F=38 ratio=1.900000
+n=40 residuals=(41,40) A=40 F=78 ratio=1.950000
+family A=n F=2n-2 verified for n=2..40; reply-word enumeration agrees for n=2..7
+control n=10 without third reply: A=F=9
+control n=10 without U: A=F=18
