@@ -198,3 +198,56 @@ pub fn run() -> String {
     let mut out = String::new();
     for t in [16, 17] {
         for b in [0, 1] {
+            let n = 24 - t - b;
+            let mut st = Stats::default();
+            for m in 0u32..(1 << 12) {
+                if m.count_ones() as i32 == n {
+                    let labels: Vec<usize> =
+                        (0..12).filter(|j| (m >> j) & 1 == 1).collect();
+                    let mut rec: BTreeMap<Key, Rec> = BTreeMap::new();
+                    if b == 0 {
+                        for f in 0..(1i32 << n) {
+                            record(&labels, f, -1, &mut rec, &mut st);
+                        }
+                    } else {
+                        for blank in 0..n {
+                            for f in 0..(1i32 << n) {
+                                if (f >> blank) & 1 == 0 {
+                                    record(&labels, f, blank, &mut rec, &mut st);
+                                }
+                            }
+                        }
+                    }
+                    for (key, v) in &rec {
+                        let (h, _r, _p) = key;
+                        st.sectors += 1;
+                        if v.count == 1 {
+                            st.singles += 1;
+                        }
+                        if t == 16 {
+                            assert!(v.count > 1);
+                            continue;
+                        }
+                        let c = predict(&labels, h, v.flip, v.blank);
+                        assert_eq!(c != 0, v.count == 1);
+                        if c == 1 {
+                            st.b0 += 1;
+                        }
+                        if c == 2 {
+                            st.b1dup += 1;
+                        }
+                        if c == 3 {
+                            st.b1distinct += 1;
+                        }
+                    }
+                }
+            }
+            out.push_str(&format!(
+                "t={t} b={b} sectors={} raw={} singleton={} b0={} b1dup={} b1distinct={}\n",
+                st.sectors, st.raw, st.singles, st.b0, st.b1dup, st.b1distinct
+            ));
+        }
+    }
+    out.push_str("PASS: raw row assignments agree with cycle criteria\n");
+    out
+}
