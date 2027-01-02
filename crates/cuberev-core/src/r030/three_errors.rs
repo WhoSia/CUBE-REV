@@ -250,3 +250,86 @@ impl Game {
                 let mut bo = 0;
                 for bb in self.opts(g2, &o, j) {
                     let p = upd(&o, j, bb);
+                    if p.is_empty() {
+                        continue;
+                    }
+                    let v2 = if bb != w[j] {
+                        self.duel(g2, &p)
+                    } else {
+                        let mut i: i32 = -1;
+                        for t in 0..self.n as i32 {
+                            if i < 0 && t != j as i32 {
+                                let mut ok = true;
+                                for y in &p {
+                                    if hd(&y.x, w) == 2 && y.x[t as usize] != w[t as usize] {
+                                        ok = false;
+                                    }
+                                }
+                                if ok {
+                                    i = t;
+                                }
+                            }
+                        }
+                        if i < 0 {
+                            1000
+                        } else {
+                            let mut r = Vec::new();
+                            for t in 0..self.n as i32 {
+                                if t != j as i32 && t != i {
+                                    r.push(t);
+                                }
+                            }
+                            self.scan(g2, &p, r)
+                        }
+                    };
+                    bo = bo.max(1 + v2);
+                }
+                bo
+            };
+            bj = bj.max(1 + v);
+        }
+        bj
+    }
+}
+
+/// Stdout of the reference program and its exit code.
+pub fn run() -> (String, i32) {
+    let mut g2 = Mt19937::new(33);
+    let mut out = String::new();
+    let mut tests = 0;
+    let mut skipped = 0;
+    let configs: [[usize; 2]; 9] = [
+        [6, 2],
+        [7, 2],
+        [8, 2],
+        [9, 2],
+        [6, 3],
+        [7, 3],
+        [8, 3],
+        [6, 4],
+        [6, 5],
+    ];
+    for cfg in configs {
+        for t in 0..8 {
+            let (n, q) = (cfg[0], cfg[1]);
+            let tmax = q.pow(n as u32);
+            let mut order: Vec<usize> = (0..tmax).collect();
+            g2.shuffle_libstdcxx(&mut order);
+            let cap: usize = if t < 2 {
+                1 << 20
+            } else {
+                3 + (g2.next_u32() % 8) as usize
+            };
+            let mut code: Vec<Vec<i32>> = Vec::new();
+            for v in order {
+                let x = word(v, n, q);
+                let ok = code.iter().all(|y| hd(&x, y) >= 3);
+                if ok {
+                    code.push(x);
+                }
+                if code.len() >= cap {
+                    break;
+                }
+            }
+            let (mut lam, mut worst) = (0i32, 0i32);
+            let mut lives: Vec<Vec<L>> = Vec::new();
