@@ -87,3 +87,92 @@ fn closing(w: &W, order: &mut Vec<usize>) -> usize {
 }
 
 fn finish(live: &[W], le: &[i32], c: &W, t: i32, e: i32) -> i32 {
+    let mut ok = 0;
+    for i in 0..live.len() {
+        if le[i] <= e {
+            ok += 1;
+            if live[i] != *c {
+                panic!("abort: finish candidate differs");
+            }
+        }
+    }
+    if ok == 0 {
+        panic!("abort: finish with no live word");
+    }
+    t
+}
+
+/// `mode` 0: truth fixed, prefer z; 1: truth left open among words near z;
+/// 2: random lies; 3: z until late, then chase one coordinate.
+#[allow(clippy::too_many_arguments)]
+fn play(
+    ctx: &mut Ctx,
+    x: &W,
+    z: &W,
+    e: i32,
+    mode: i32,
+    tails: &mut HashMap<W, Vec<usize>>,
+    sw: &mut i64,
+    max_tau: &mut i64,
+) -> i32 {
+    let live: Vec<W> = if mode == 1 { ctx.n2(z) } else { vec![*x] };
+    let mut le: Vec<i32> = vec![0; live.len()];
+    let mut cnt: [BTreeMap<i32, i32>; 24] = std::array::from_fn(|_| BTreeMap::new());
+    let mut w: W = [0; 24];
+    let mut w0: W = [0; 24];
+    let mut init = [false; 24];
+    let mut t = 0i32;
+    let k = e / 2;
+    let mut phase = 0;
+    let mut fin = -2i32;
+    let mut pos = 0usize;
+    let mut order: Vec<usize> = Vec::new();
+    loop {
+        let mut qy: usize;
+        if phase != 0 {
+            let al: Vec<W> = ctx
+                .n2(&w0)
+                .into_iter()
+                .filter(|c| err_cnt(&cnt, c) <= e)
+                .collect();
+            if al.is_empty() {
+                panic!("abort: no live word in closing tail");
+            }
+            if al.len() == 1 {
+                return finish(&live, &le, &al[0], t, e);
+            }
+            if pos == order.len() {
+                panic!("abort: closing tail exhausted");
+            }
+            qy = order[pos];
+            pos += 1;
+        } else {
+            let mut b = 0i32;
+            let mut m: Vec<(i32, usize)> = Vec::with_capacity(24);
+            let mut full = true;
+            for i in 0..24 {
+                let mut tot = 0;
+                let a = if init[i] {
+                    *cnt[i].get(&w[i]).unwrap_or(&0)
+                } else {
+                    0
+                };
+                let mut o = 0;
+                if !init[i] {
+                    full = false;
+                }
+                for (kk, q) in &cnt[i] {
+                    tot += *q;
+                    if *kk != w[i] {
+                        o = o.max(*q);
+                    }
+                }
+                b += tot - a;
+                m.push((a - o, i));
+            }
+            m.sort_unstable();
+            let r = e - b;
+            qy = m[0].1;
+            if fin > -2 {
+                let al: Vec<W> = ctx
+                    .n2(&w0)
