@@ -1,0 +1,47 @@
+family k=2 r=(3,4) Q=[(1, 1), (2, 2), (3, 3)] A=5 F=6 ratio=6/5 (1.200000) PASS=True
+family k=3 r=(4,6) Q=[(1, 1), (3, 3), (5, 5)] A=7 F=9 ratio=9/7 (1.285714) PASS=True
+family k=4 r=(5,8) Q=[(1, 1), (4, 4), (7, 7)] A=9 F=12 ratio=4/3 (1.333333) PASS=True
+family k=10 r=(11,20) Q=[(1, 1), (10, 10), (19, 19)] A=21 F=30 ratio=10/7 (1.428571) PASS=True
+family k=20 r=(21,40) Q=[(1, 1), (20, 20), (39, 39)] A=41 F=60 ratio=60/41 (1.463415) PASS=True
+family k=40 r=(41,80) Q=[(1, 1), (40, 40), (79, 79)] A=81 F=120 ratio=40/27 (1.481481) PASS=True
+FAMILY_PROVED_RANGE k=2..40 A=2k+1 F=3k PASS=True
+limit_k 3k/(2k+1) = 3/2; sup_{M=2} F_int/A >= 3/2
+independent k=2 metric_gap_A=5 word_F=6 PASS=True
+independent k=3 metric_gap_A=7 word_F=9 PASS=True
+independent k=4 metric_gap_A=9 word_F=12 PASS=True
+independent k=5 metric_gap_A=11 word_F=15 PASS=True
+independent k=6 metric_gap_A=13 word_F=18 PASS=True
+independent k=7 metric_gap_A=15 word_F=21 PASS=True
+independent k=8 metric_gap_A=17 word_F=24 PASS=True
+raw_reply_words k=2 F=6 PASS=True
+raw_reply_words k=3 F=9 PASS=True
+raw_reply_words k=4 F=12 PASS=True
+raw_reply_words_no_cheaper k=2 cost<=3k-1 closes? False PASS=True
+raw_reply_words_no_cheaper k=3 cost<=3k-1 closes? False PASS=True
+raw_reply_words_no_cheaper k=4 cost<=3k-1 closes? False PASS=True
+raw_reply_words_no_cheaper k=5 cost<=3k-1 closes? False PASS=True
+gap_only_at_corner k=2 mismatch_cells=1 corner=(3, 4, 5, 6) PASS=True
+gap_only_at_corner k=3 mismatch_cells=1 corner=(4, 6, 7, 9) PASS=True
+gap_only_at_corner k=4 mismatch_cells=1 corner=(5, 8, 9, 12) PASS=True
+gap_only_at_corner k=5 mismatch_cells=1 corner=(6, 10, 11, 15) PASS=True
+gap_only_at_corner k=6 mismatch_cells=1 corner=(7, 12, 13, 18) PASS=True
+gap_only_at_corner k=7 mismatch_cells=1 corner=(8, 14, 15, 21) PASS=True
+control k=2 drop d=1 A=6 F=6 ratio=1 PASS=True
+control k=2 drop d=2 A=6 F=6 ratio=1 PASS=True
+control k=2 drop d=3 A=6 F=6 ratio=1 PASS=True
+control k=3 drop d=1 A=9 F=9 ratio=1 PASS=True
+control k=3 drop d=3 A=9 F=9 ratio=1 PASS=True
+control k=3 drop d=5 A=9 F=9 ratio=1 PASS=True
+control k=4 drop d=1 A=12 F=12 ratio=1 PASS=True
+control k=4 drop d=4 A=12 F=12 ratio=1 PASS=True
+control k=4 drop d=7 A=12 F=12 ratio=1 PASS=True
+control k=5 drop d=1 A=15 F=15 ratio=1 PASS=True
+control k=5 drop d=5 A=15 F=15 ratio=1 PASS=True
+control k=5 drop d=9 A=15 F=15 ratio=1 PASS=True
+control k=10 drop d=1 A=30 F=30 ratio=1 PASS=True
+control k=10 drop d=10 A=30 F=30 ratio=1 PASS=True
+control k=10 drop d=19 A=30 F=30 ratio=1 PASS=True
+multi_symbol r=(3, 5) replies=3-per-query A=2 F=3 ratio=3/2 PASS=True
+multi_symbol_control drop q1 A=3 F=3 ratio=1 PASS=True
+multi_symbol_control drop q2 A=3 F=3 ratio=1 PASS=True
+PASS=True
