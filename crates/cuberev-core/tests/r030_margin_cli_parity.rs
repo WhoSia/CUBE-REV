@@ -86,3 +86,91 @@ fn negative_controls_match_the_receipt_tails() {
     assert_eq!(
         last_line(out.as_bytes()),
         line_starting_with(
+            EXACT,
+            "n6 q2 e2 |C|6 Lam2 tau2 worst 9 main 11 bound 15 switches 18 FAIL"
+        )
+    );
+}
+
+#[test]
+fn reevaluated_finish_matches_the_receipt_and_the_latched_run() {
+    let switch = env!("CARGO_BIN_EXE_r030_exhaustive_switch_codes");
+    let (code, re, err) = run(switch, &["reevaluate"]);
+    assert_eq!(code, 0);
+    assert!(err.is_empty());
+    assert_eq!(
+        last_line(re.as_bytes()),
+        line_starting_with(EXACT, "PASS 66 switches 7045")
+    );
+    let (_, latched, _) = run(switch, &[]);
+    let trunc = |s: &str| -> Vec<String> {
+        s.lines()
+            .map(|l| l.split(" main").next().unwrap().to_string())
+            .collect()
+    };
+    assert_eq!(
+        trunc(&re),
+        trunc(&latched),
+        "codes whose worst case differs"
+    );
+}
+
+#[test]
+fn bins_ignore_argv_stdin_and_cwd_like_the_cpp_mains() {
+    let cases: [(&str, &str, &str); 6] = [
+        (
+            env!("CARGO_BIN_EXE_r030_margin_policy_dp"),
+            DYNAMIC,
+            "margin_policy_dp",
+        ),
+        (
+            env!("CARGO_BIN_EXE_r030_switch_policy_dp"),
+            EXACT,
+            "switch_policy_dp",
+        ),
+        (
+            env!("CARGO_BIN_EXE_r030_cube_adversary"),
+            DYNAMIC,
+            "cube_adversary",
+        ),
+        (
+            env!("CARGO_BIN_EXE_r030_cube_switch_runs"),
+            EXACT,
+            "cube_switch_runs",
+        ),
+        (
+            env!("CARGO_BIN_EXE_r030_three_errors"),
+            EXACT,
+            "three_errors",
+        ),
+        (
+            env!("CARGO_BIN_EXE_r030_exhaustive_switch_codes"),
+            EXACT,
+            "exhaustive_switch_codes",
+        ),
+    ];
+    for (bin, rel, name) in cases {
+        let mut child = Command::new(bin)
+            .args(["--help", "bogus", "-17", "x y"])
+            .current_dir("/")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("spawn binary");
+        child
+            .stdin
+            .as_mut()
+            .unwrap()
+            .write_all(b"not a cube\n17\n")
+            .unwrap();
+        let out = child.wait_with_output().expect("wait");
+        assert_eq!(out.status.code(), Some(0), "{name}");
+        assert!(out.stderr.is_empty(), "{name} stderr");
+        assert_eq!(
+            String::from_utf8(out.stdout).unwrap(),
+            section(rel, name),
+            "{name}"
+        );
+    }
+}
