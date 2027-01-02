@@ -75,3 +75,66 @@ def fixed_subset(Q, a, b):
     return best
 
 
+# ---------------------------------------------------------------- approach (2)
+
+def as_metric_game(Q):
+    """Two-reply game in metric_gap format: reply 0 is truthful for hyp 0."""
+    xs, ds, cs = [], [], []
+    for d, c in Q:
+        xs.append([0, 1])
+        ds.append([[0, d], [d, 0]])
+        cs.append(c)
+    return xs, ds, cs
+
+
+def fixed_words(Q, a, b, cap):
+    """Minimum cost of a closing multiset with cost <= cap, by words via mg.closes."""
+    xs, ds, cs = as_metric_game(Q)
+    best, n = None, len(Q)
+    counts = [0] * n
+
+    def rec(q, spent):
+        nonlocal best
+        if q == n:
+            if best is not None and spent >= best:
+                return
+            sched = [i for i, k in enumerate(counts) for _ in range(k)]
+            if mg.closes(xs, ds, sched, (a, b), (0, 1)):
+                best = spent
+            return
+        for k in range((cap - spent) // cs[q] + 1):
+            counts[q] = k
+            rec(q + 1, spent + k * cs[q])
+        counts[q] = 0
+
+    rec(0, 0)
+    return best
+
+
+def fixed_raw_words(Q, a, b, cap):
+    """Raw reply-word enumeration: every multiset, every word in {0,1}^copies."""
+    best, n = None, len(Q)
+    counts = [0] * n
+
+    def rec(q, spent):
+        nonlocal best
+        if q == n:
+            if best is not None and spent >= best:
+                return
+            dists = [Q[i][0] for i, k in enumerate(counts) for _ in range(k)]
+            for word in product((0, 1), repeat=len(dists)):
+                h0 = sum(d for d, w in zip(dists, word) if w == 1)
+                h1 = sum(d for d, w in zip(dists, word) if w == 0)
+                if h0 < a and h1 < b:
+                    return
+            best = spent
+            return
+        for k in range((cap - spent) // Q[q][1] + 1):
+            counts[q] = k
+            rec(q + 1, spent + k * Q[q][1])
+        counts[q] = 0
+
+    rec(0, 0)
+    return best
+
+
