@@ -198,3 +198,73 @@ pub fn run_cli<R: BufRead>(
             b"Usage: planner --audit OR planner PREFIX (11 colors in URFDLB).\nThen enter a reply color per recommended address, and 0/1 sign after read 14. Addresses are 0..23 in initial coordinates.\n",
         );
         return 2;
+    }
+    let s = args[0].as_bytes();
+    if s.len() != 11 {
+        let _ = err.write_all(b"invalid prefix\n");
+        return 2;
+    }
+    let mut p = [0u8; 11];
+    for i in 0..11 {
+        match COLORS.iter().position(|&c| c == s[i]) {
+            Some(k) => p[i] = k as u8,
+            None => {
+                let _ = err.write_all(b"invalid color\n");
+                return 2;
+            }
+        }
+    }
+    let states = enumerate(&p);
+    let mut ids: Vec<usize> = (0..states.len()).collect();
+    let ord = order(&p);
+    let mut used = FIRST_MASK;
+    let mut t = 11usize;
+    let mut known = false;
+    loop {
+        if ids.is_empty() {
+            let _ = err.write_all(b"INCONSISTENT observations\n");
+            return 1;
+        }
+        if t >= 14 && !known {
+            let _ = write!(out, "PERMUTATION_SIGN (0 even, 1 odd): ");
+            let _ = out.flush();
+            let a = match next_int(&mut scan) {
+                Some(a) if (0..=1).contains(&a) => a,
+                _ => return 2,
+            };
+            ids.retain(|&i| states[i].sign as i32 == a);
+            known = true;
+            continue;
+        }
+        if ids.len() == 1 {
+            let _ = write!(out, "IDENTIFIED after {} edge reads: ", t);
+            let bytes: Vec<u8> = states[ids[0]].c.iter().map(|&c| COLORS[c as usize]).collect();
+            let _ = out.write_all(&bytes);
+            let _ = out.write_all(b"\n");
+            let _ = out.flush();
+            return 0;
+        }
+        let q = choose(&states, &ids, used, t, &ord);
+        if q < 0 {
+            let _ = err.write_all(b"no separating address\n");
+            return 1;
+        }
+        let _ = write!(
+            out,
+            "candidates={} READ address {} (row {}, side {}): ",
+            ids.len(), q, q / 2, q % 2
+        );
+        let _ = out.flush();
+        let ch = match next_char(&mut scan) {
+            Some(c) => c,
+            None => return 2,
+        };
+        let col = match COLORS.iter().position(|&c| c == ch) {
+            Some(k) => k as u8,
+            None => return 2,
+        };
+        ids.retain(|&i| states[i].c[q as usize] == col);
+        used |= 1u32 << q;
+        t += 1;
+    }
+}
