@@ -198,3 +198,103 @@ fn tree_dp(
     for &(v, j) in &adj[u] {
         if v as i32 != p {
             let child = tree_dp(g, adj, v, u as i32, seen, rem);
+            let no = add(child[0], shift(child[1], (g.e[j].1 == v) as i32));
+            let yes = shift(child[0], (g.e[j].1 == u) as i32);
+            let mut next: Vec<Pair> = vec![[0, 0]; poly.len()];
+            for k in 0..poly.len() {
+                next[k] = add(next[k], mul(poly[k], no));
+                if k + 1 < poly.len() {
+                    next[k + 1] = add(next[k + 1], mul(poly[k], yes));
+                }
+            }
+            poly = next;
+        }
+    }
+    [poly[ru], if ru > 0 { poly[ru - 1] } else { [0, 0] }]
+}
+
+fn chords_enum(
+    f: &Forest,
+    g: &Graph,
+    i: usize,
+    flip: i32,
+    rem: &mut Hist,
+    adj: &[Vec<(usize, usize)>],
+    total: &mut Pair,
+) {
+    if i < f.chord.len() {
+        let j = f.chord[i];
+        let (u, v) = g.e[j];
+        chords_enum(f, g, i + 1, flip, rem, adj, total);
+        for s in 0..2 {
+            let x = if s != 0 { v } else { u };
+            if rem[x] > 0 {
+                rem[x] -= 1;
+                chords_enum(f, g, i + 1, flip ^ s, rem, adj, total);
+                rem[x] += 1;
+            }
+        }
+        return;
+    }
+    let mut seen = vec![false; g.v];
+    let mut ans: Pair = [1, 0];
+    for u in 0..g.v {
+        if !seen[u] {
+            ans = mul(ans, tree_dp(g, adj, u, -1, &mut seen, rem)[0]);
+        }
+    }
+    *total = add(*total, shift(ans, flip));
+}
+
+/// Ternary chord enumeration and tree DP: count partially oriented edges by parity.
+fn forest_coefficient(g: &Graph, h: &Hist) -> Pair {
+    let f = forest_of(g);
+    let mut adj: Vec<Vec<(usize, usize)>> = vec![Vec::new(); g.v];
+    for &j in &f.tree {
+        let (u, v) = g.e[j];
+        adj[u].push((v, j));
+        adj[v].push((u, j));
+    }
+    let mut total: Pair = [0, 0];
+    let mut rem: Hist = h.clone();
+    chords_enum(&f, g, 0, 0, &mut rem, &adj, &mut total);
+    total
+}
+
+fn general_count(g: &Graph, h: &Hist, b: i32) -> Counts {
+    let coeff = forest_coefficient(g, h);
+    let mut m = fact(b);
+    for &k in h {
+        m *= fact(k);
+    }
+    if b <= 1 {
+        let out = count_peel(g, h, b);
+        for r in 0..2usize {
+            let want = if b != 0 { (coeff[0] + coeff[1]) * m } else { coeff[r] * m };
+            assert!(out[2 * r] + out[2 * r + 1] == want);
+        }
+        return out;
+    }
+    let z = (coeff[0] + coeff[1]) * m * (1u64 << (b - 2));
+    [z, z, z, z]
+}
+
+/// Independent literal orientation + row permutation enumeration. For b=1 blank flip is
+/// forced by each r.
+fn raw_counts(g: &Graph, b: i32) -> BTreeMap<Hist, Counts> {
+    let n = g.e.len();
+    let mut p: Vec<usize> = (0..n).collect();
+    let mut out: BTreeMap<Hist, Counts> = BTreeMap::new();
+    loop {
+        let parity = inversion_parity(&p);
+        let nb = n as i32 - b;
+        for m in 0u32..(1u32 << nb) {
+            let mut h: Hist = vec![0; g.v];
+            let mut prev: i32 = -1;
+            let mut sorted = true;
+            for i in 0..nb as usize {
+                let (u, v) = g.e[p[i]];
+                let c = if (m >> i) & 1 != 0 { v } else { u };
+                if (c as i32) < prev {
+                    sorted = false;
+                    break;
