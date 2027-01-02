@@ -57,4 +57,52 @@ impl Mt19937 {
             a.swap(i, j);
         }
     }
+
+    /// libstdc++ `std::shuffle` with a 32-bit `std::mt19937`: paired
+    /// Fisher-Yates draws downscaled by Lemire's nearly divisionless method
+    /// (`uniform_int_distribution<unsigned long>` -> `_S_nd<uint64_t>`).
+    pub fn shuffle_libstdcxx<T>(&mut self, a: &mut [T]) {
+        let len = a.len();
+        if len == 0 {
+            return;
+        }
+        let urange = len as u64;
+        if 0xffff_ffffu64 / urange >= urange {
+            let mut i = 1;
+            if len % 2 == 0 {
+                let d = self.lemire(2) as usize;
+                a.swap(i, d);
+                i += 1;
+            }
+            while i != len {
+                let b0 = i as u64 + 1;
+                let b1 = b0 + 1;
+                let x = self.lemire((b0 * b1) as u32) as u64;
+                let (p0, p1) = ((x / b1) as usize, (x % b1) as usize);
+                a.swap(i, p0);
+                i += 1;
+                a.swap(i, p1);
+                i += 1;
+            }
+            return;
+        }
+        for i in 1..len {
+            let j = self.lemire(i as u32 + 1) as usize;
+            a.swap(i, j);
+        }
+    }
+
+    /// `_S_nd<uint64_t>`: unbiased value in `[0, range)` from 32-bit draws.
+    fn lemire(&mut self, range: u32) -> u32 {
+        let mut product = (self.next_u32() as u64) * (range as u64);
+        let mut low = product as u32;
+        if low < range {
+            let threshold = (0u32.wrapping_sub(range)) % range;
+            while low < threshold {
+                product = (self.next_u32() as u64) * (range as u64);
+                low = product as u32;
+            }
+        }
+        (product >> 32) as u32
+    }
 }
