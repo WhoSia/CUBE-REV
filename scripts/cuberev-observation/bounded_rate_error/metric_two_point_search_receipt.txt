@@ -1,0 +1,32 @@
+SEARCH M=2 metric-noise games above F_int/A = 3/2 and the two-reply frontier (exact computations)
+  record [cost=d] Q=((1, 1), (2, 2), (3, 3)) r=(3,4) A=5 F=6 ratio=6/5 (1.2000)
+  record [cost=d] Q=((1, 1), (3, 3), (5, 5)) r=(4,6) A=7 F=9 ratio=9/7 (1.2857)
+  record [cost=d] Q=((1, 1), (4, 4), (7, 7)) r=(5,8) A=9 F=12 ratio=4/3 (1.3333)
+  record [cost=d] Q=((1, 1), (5, 5), (9, 9)) r=(6,10) A=11 F=15 ratio=15/11 (1.3636)
+(1) cost=d two-reply: 256 coin sets x slack pairs 1<=p<=q<=12: max ratio 15/11 (1.3636)
+  record [3q-cost] Q=((1, 1), (2, 2), (3, 3)) r=(3,4) A=5 F=6 ratio=6/5 (1.2000)
+  record [3q-cost] Q=((1, 1), (3, 3), (5, 5)) r=(4,6) A=7 F=9 ratio=9/7 (1.2857)
+(2) 3-query (d,c)<=6, residuals<=10: 7140 games: max ratio 9/7 (1.2857)
+  record [4q-cost] Q=((1, 1), (1, 2), (2, 2), (3, 3)) r=(3,4) A=5 F=6 ratio=6/5 (1.2000)
+  record [4q-cost] Q=((1, 1), (1, 2), (3, 3), (5, 5)) r=(4,6) A=7 F=9 ratio=9/7 (1.2857)
+(3) 4-query (d,c)<=5, residuals<=9: 12650 games: max ratio 9/7 (1.2857)
+(4) multi-symbol D<=2, c<=3, 1..3 queries, residuals<=7: 54 types (54 + 1431 + 24804 games): max ratio 1 (1.0000)
+  record [rand2] Q=((3, 7), (8, 9), (8, 16), (10, 15)) r=(10,12) A=25 F=27 ratio=27/25
+  record [rand2] Q=((1, 12), (2, 1), (7, 3), (11, 4)) r=(9,13) A=7 F=8 ratio=8/7
+(5) random two-reply 4000 games (d,c<=16, residuals<=14): max ratio 8/7 (1.1429)
+(6) random multi-symbol 800 games (D<=3, c<=4, residuals<=8): max ratio 1 (1.0000)
+(7) three-reply witness r=(3,5) q1=(1:(0,3),(1,2),(3,0)) q2=(1:(0,3),(2,1),(3,0)): A=2 F=3 ratio=3/2
+    three-reply witness second r=(3,7): A=4 F=6 ratio=3/2
+(8) line family n=2 r=(3,2) A=2 F=2 ratio=1 (1.0000)
+(8) line family n=3 r=(4,3) A=3 F=4 ratio=4/3 (1.3333)
+(8) line family n=4 r=(5,4) A=4 F=6 ratio=3/2 (1.5000)
+(8) line family n=5 r=(6,5) A=5 F=8 ratio=8/5 (1.6000)
+(8) line family n=6 r=(7,6) A=6 F=10 ratio=5/3 (1.6667)
+(8) line family n=7 r=(8,7) A=7 F=12 ratio=12/7 (1.7143)
+(8) line family n=8 r=(9,8) A=8 F=14 ratio=7/4 (1.7500)
+(8) line family n=9 r=(10,9) A=9 F=16 ratio=16/9 (1.7778)
+(8) line family n=10 r=(11,10) A=10 F=18 ratio=9/5 (1.8000)
+NO_TWO_REPLY_M2_GAME_ABOVE_3_2_FOUND in ranges (1)-(3),(5); multi-symbol ranges (4),(6) max = 1
+line family (8) exceeds 3/2 from n=3 and tends to 2, so sup_{M=2} F_int/A = 2 = M with the upper bound F_int <= M*A
+CONJECTURE (not proved): two-reply M=2 games satisfy F_int <= (3/2)*A
+PASS=True
